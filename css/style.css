@@ -331,18 +331,28 @@ dd {
 }
 
 /* ---- IMAGE GALLERIES ----
-   .figs         = main images, 2 across
-   .figs.center  = also centers each row vertically (add to the div's class)
-   .figs.small   = small gallery, about 4 across (drawings, lab photos) */
+   .figs         = main images, 2 across (small)
+   .figs.medium  = 2 across, a bit bigger (Minerva)
+   .figs.large   = 2 across, bigger (Morse, cell counter)
+   .figs.three   = 3 across (Rover, EYE-Chip)
+   .figs.center  = also centers each row vertically
+   .figs.small   = small gallery, about 4 across (lab photos)
+   .figs.small.bigger = drawings gallery, about 3 across
+   Add the words to the div's class, like class="figs center medium" */
 
 .figs {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,340px));  /* 2 across, each up to 340px wide */
+  grid-template-columns:repeat(2,minmax(0,340px));  /* 2 across, each picture up to 340px wide (smaller = lower number) */
   justify-content:start;
   gap:18px;
   margin:28px 0;
 }
 
+.figs.center {
+  align-items:center;
+}
+
+/* Size options: add these words to the div's class, like class="figs three" */
 .figs.three {
   grid-template-columns:repeat(3,minmax(0,300px));  /* 3 across */
 }
@@ -351,10 +361,8 @@ dd {
   grid-template-columns:repeat(2,minmax(0,480px));  /* slightly bigger pictures */
 }
 
-.figs.four {
-  grid-template-columns:repeat(4,minmax(0,1fr));  /* 4 across in one row */
-  width:min(1240px,calc(100vw - 48px));  /* a bit wider than the text column so pictures stay big */
-  margin-left:calc(50% - min(620px,calc((100vw - 48px) / 2)));  /* keeps the row centered */
+.figs.medium {
+  grid-template-columns:repeat(2,minmax(0,420px));  /* 2 across, a bit smaller than full width (used on Minerva) */
 }
 
 .figs.small {
@@ -374,17 +382,23 @@ figure img {
   display:block;
 }
 
+.figs:not(.small) img {
+  max-height:320px;  /* tallest a picture can be; lower = smaller */
+  object-fit:contain;
+}
+
 .figs.small.bigger {
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));  /* bigger drawings */
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));  /* bigger drawings, about 3 across */
 }
 
 .figs.large img {
   max-height:460px;
 }
 
-.figs.four img {
-  max-height:360px;
+.figs.medium img {
+  max-height:380px;
 }
+
 .figs.small img {
   aspect-ratio:4/3;
   object-fit:cover;
@@ -478,17 +492,12 @@ footer h2 {
   }
 
   /* main images go 1 across on phones (small galleries keep their own layout) */
- .figs,
+  .figs,
   .figs.three,
-  .figs.large {
+  .figs.large,
+  .figs.medium {
     grid-template-columns:1fr;
   }
-    .figs.four {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    width:auto;
-    margin-left:0;
-  }
-  
 }
 
 /* ---- RESPECT 'REDUCE MOTION' SETTING ---- */
