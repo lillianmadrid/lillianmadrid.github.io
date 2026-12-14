@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,31 +38,38 @@
     <p class="sub">Kheradvar Research Group · May 2026–Present</p>
     <p class="lead">Research on how four sterilization treatments affect 11 candidate polymer biomaterials for cardiovascular devices, including polymeric heart valves. Contributing to a manuscript in preparation.</p>
 
-    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
+    <!-- ============================================================
+         MAIN IMAGES: 2 across (2 on top, 2 on bottom).
+         class "figs"   = gallery grid (defined in css/style.css)
+         class "center" = every picture sits in the same-size frame,
+                          so the pictures in each row line up
+                          horizontally with each other
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs center">
-        <!-- Image 1 -->
+        <!-- Image 1 (top left) -->
         <figure>
             <img src="../assets/img/poly-uv.jpg" alt="UV TREATMENT" loading="lazy">
             <figcaption>UV TREATMENT</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (top right) -->
         <figure>
             <img src="../assets/img/poly-glut.jpg" alt="GLUTARALDEHYDE TREATMENT" loading="lazy">
             <figcaption>GLUTARALDEHYDE TREATMENT</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (bottom left) -->
         <figure>
             <img src="../assets/img/poly-ftir.jpg" alt="FTIR CHARACTERIZATION" loading="lazy">
             <figcaption>FTIR CHARACTERIZATION</figcaption>
         </figure>
-        <!-- Image 4 -->
+        <!-- Image 4 (bottom right) -->
         <figure>
             <img src="../assets/img/poly-angle.jpg" alt="CONTACT-ANGLE MEASUREMENT" loading="lazy">
             <figcaption>CONTACT-ANGLE MEASUREMENT</figcaption>
         </figure>
     </div>
 
-    <!-- TEXT SECTION: My Contribution -->
+    <!-- TEXT SECTION: My Contribution (each <li> is one bullet point) -->
     <h2>My Contribution</h2>
     <ul>
         <li>Cast most polymer sheets, completed all UV and glutaraldehyde treatments including solution preparation, and tensile-tested most sheets and tubes across all five conditions.</li>
@@ -79,7 +87,7 @@
     <h2>Note</h2>
     <p>Material-specific results, datasets, and rankings are withheld pending laboratory approval. Images illustrate methods, not unpublished outcomes.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="cell-counter.html"><span>← PREV</span>Automated Cell Counter and Viability</a>
         <a href="rover.html" class="r"><span>NEXT →</span>Rock ’n’ Rover</a>

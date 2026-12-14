@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,24 +38,31 @@
     <p class="sub">BioMiNT Lab · May 2025–Nov 2026</p>
     <p class="lead">Research on parallel microfluidic channels to raise the throughput of acoustic-electric orbiting shear poration (AESOP), which uses acoustic-induced vortices and a mild electric field to deliver therapeutic molecules into cells.</p>
 
-    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
+    <!-- ============================================================
+         MAIN IMAGES: 2 across (2 on top, 2 on bottom).
+         class "figs"   = gallery grid (defined in css/style.css)
+         class "center" = every picture sits in the same-size frame,
+                          so the pictures in each row line up
+                          horizontally with each other
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs center">
-        <!-- Image 1 -->
+        <!-- Image 1 (top left) -->
         <figure>
             <img src="../assets/img/aesop-passage.jpg" alt="PASSAGING CELLS" loading="lazy">
             <figcaption>PASSAGING CELLS</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (top right) -->
         <figure>
             <img src="../assets/img/aesop-present.jpg" alt="RESEARCH PRESENTATION" loading="lazy">
             <figcaption>RESEARCH PRESENTATION</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (bottom left) -->
         <figure>
             <img src="../assets/img/aesop-urop.jpg" alt="UROP RESEARCH POSTER" loading="lazy">
             <figcaption>UROP RESEARCH POSTER</figcaption>
         </figure>
-        <!-- Image 4 -->
+        <!-- Image 4 (bottom right) -->
         <figure>
             <img src="../assets/img/aesop-bic.jpg" alt="BIC RESEARCH POSTER" loading="lazy">
             <figcaption>BIC RESEARCH POSTER</figcaption>
@@ -65,7 +73,7 @@
     <h2>My Contribution</h2>
     <p>Designed three parallel-channel microfluidic prototypes in AutoCAD, supported experiments, and presented the work with the team.</p>
 
-    <!-- TEXT SECTION: Methodology -->
+    <!-- TEXT SECTION: Methodology (each <li> is one bullet point) -->
     <h2>Methodology</h2>
     <ul>
         <li>Parallel channels aim to improve throughput and dose consistency for the acoustic-electric platform.</li>
@@ -79,7 +87,7 @@
         <li>Presented at the UCI Undergraduate Research Symposium and the Bioengineering Institute of California 2026 Symposium.</li>
     </ul>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="minerva.html"><span>← PREV</span>Minerva Four-Blade Speculum</a>
         <a href="cell-counter.html" class="r"><span>NEXT →</span>Automated Cell Counter and Viability</a>

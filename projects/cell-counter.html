@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,8 +38,13 @@
     <p class="sub">BME 130 · Dec 2026 · Team project</p>
     <p class="lead">MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.</p>
 
-    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
-    <div class="figs large">
+    <!-- ============================================================
+         MAIN IMAGE: one extra-large picture.
+         class "figs"   = gallery grid (defined in css/style.css)
+         class "single" = 1 picture, up to 760px wide
+         To make it bigger or smaller, change ".figs.single" in css/style.css.
+         ============================================================ -->
+    <div class="figs single">
         <!-- Image 1 -->
         <figure>
             <img src="../assets/img/cell-overview.jpg" alt="PROJECT OVERVIEW" loading="lazy">
@@ -50,7 +56,7 @@
     <h2>My Contribution</h2>
     <p>Helped write the preliminary MATLAB code, ran exploratory testing and troubleshooting, and wrote and presented the project summary covering methodology, validation, applications, and limitations.</p>
 
-    <!-- TEXT SECTION: Methodology -->
+    <!-- TEXT SECTION: Methodology (each <li> is one bullet point; <b> makes text bold) -->
     <h2>Methodology</h2>
     <ul>
         <li>Pipeline: Difference of Gaussians filtering, grid suppression, adaptive thresholds, watershed segmentation, intensity and geometry classification, and boundary exclusion.</li>
@@ -75,7 +81,7 @@
     </video>
     <p class="cap">Project demonstration.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="aesop.html"><span>← PREV</span>Parallel AESOP Cell Engineering</a>
         <a href="polymer.html" class="r"><span>NEXT →</span>Polymer Sterilization Research</a>

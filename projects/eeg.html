@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,34 +38,39 @@
     <p class="sub">BME 60B · Feb–Mar 2026 · MATLAB</p>
     <p class="lead">A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.</p>
 
-    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
+    <!-- ============================================================
+         MAIN IMAGES: 2 across (3 rows of 2).
+         class "figs" = gallery grid (defined in css/style.css)
+         Left column = non-seizure, right column = seizure.
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs">
-        <!-- Image 1 -->
+        <!-- Image 1 (row 1, left) -->
         <figure>
             <img src="../assets/img/eeg-pca-non.jpg" alt="NON-SEIZURE · PCA" loading="lazy">
             <figcaption>NON-SEIZURE · PCA</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (row 1, right) -->
         <figure>
             <img src="../assets/img/eeg-pca-seiz.jpg" alt="SEIZURE · PCA" loading="lazy">
             <figcaption>SEIZURE · PCA</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (row 2, left) -->
         <figure>
             <img src="../assets/img/eeg-wav-non.jpg" alt="NON-SEIZURE · WAVELET" loading="lazy">
             <figcaption>NON-SEIZURE · WAVELET</figcaption>
         </figure>
-        <!-- Image 4 -->
+        <!-- Image 4 (row 2, right) -->
         <figure>
             <img src="../assets/img/eeg-wav-seiz.jpg" alt="SEIZURE · WAVELET" loading="lazy">
             <figcaption>SEIZURE · WAVELET</figcaption>
         </figure>
-        <!-- Image 5 -->
+        <!-- Image 5 (row 3, left) -->
         <figure>
             <img src="../assets/img/eeg-t7-non.jpg" alt="NON-SEIZURE · T7 SIGNAL" loading="lazy">
             <figcaption>NON-SEIZURE · T7 SIGNAL</figcaption>
         </figure>
-        <!-- Image 6 -->
+        <!-- Image 6 (row 3, right) -->
         <figure>
             <img src="../assets/img/eeg-t7-seiz.jpg" alt="SEIZURE · T7 SIGNAL" loading="lazy">
             <figcaption>SEIZURE · T7 SIGNAL</figcaption>
@@ -79,7 +85,7 @@
     <h2>Signal Processing</h2>
     <p>EDF import → 0.5–40 Hz bandpass → 1-second epochs → delta, theta, alpha, and beta power → PCA → K-means.</p>
 
-    <!-- TEXT SECTION: Interpretation -->
+    <!-- TEXT SECTION: Interpretation (each <li> is one bullet point) -->
     <h2>Interpretation</h2>
     <ul>
         <li>Cluster IDs are arbitrary, and even non-seizure recordings yield two clusters, so epoch assignments should be compared with the known annotations.</li>
@@ -94,7 +100,7 @@
     </video>
     <p class="cap">Project demonstration.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="morse.html"><span>← PREV</span>Morse Code Learning Device</a>
         <a href="minerva.html" class="r"><span>NEXT →</span>Minerva Four-Blade Speculum</a>

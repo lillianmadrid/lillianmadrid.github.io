@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,24 +38,30 @@
     <p class="sub">BME 60C · Apr–Jun 2026 · Team project</p>
     <p class="lead">An academic mechanical prototype intended to improve cervical visibility and comfort. The team designed a four-blade assembly with an adjustable locking mechanism, with PEEK as the intended material and PLA for the printed prototype.</p>
 
-    <!-- MAIN IMAGES: 2 on top, 2 on bottom. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. Class "medium" sets the size. -->
+    <!-- ============================================================
+         MAIN IMAGES: 2 on top, 2 on bottom (like the EEG page).
+         class "figs"   = gallery grid (defined in css/style.css)
+         class "center" = pictures in each row line up with each other
+         class "medium" = 2 across, medium size
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs center medium">
-        <!-- Image 1 -->
+        <!-- Image 1 (top left) -->
         <figure>
             <img src="../assets/img/minerva-hero.jpg" alt="3D-PRINTED PROTOTYPE" loading="lazy">
             <figcaption>3D-PRINTED PROTOTYPE</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (top right) -->
         <figure>
             <img src="../assets/img/minerva-fea.jpg" alt="TEAM FEA · TOP BILL" loading="lazy">
             <figcaption>TEAM FEA · TOP BILL</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (bottom left) -->
         <figure>
             <img src="../assets/img/minerva-cap.jpg" alt="HANDLE CAP · LILLIAN MADRID" loading="lazy">
             <figcaption>HANDLE CAP · LILLIAN MADRID</figcaption>
         </figure>
-        <!-- Image 4 -->
+        <!-- Image 4 (bottom right) -->
         <figure>
             <img src="../assets/img/minerva-assembly.jpg" alt="ASSEMBLY · XIAN RONDARES" loading="lazy">
             <figcaption>ASSEMBLY · XIAN RONDARES</figcaption>
@@ -64,7 +71,11 @@
     <!-- DRAWINGS HEADING -->
     <h2>TEAM ENGINEERING DRAWINGS</h2>
 
-    <!-- DRAWINGS GALLERY: about 3 across on desktop ("bigger" makes the drawings larger; remove the word "bigger" for smaller drawings) -->
+    <!-- ============================================================
+         DRAWINGS GALLERY: about 3 across on desktop.
+         class "small"  = small gallery layout
+         class "bigger" = larger drawings (remove the word "bigger" for smaller ones)
+         ============================================================ -->
     <div class="figs small bigger">
         <!-- Image 1 -->
         <figure>
@@ -108,14 +119,14 @@
         </figure>
     </div>
 
-    <!-- TEXT SECTION: My Contribution -->
+    <!-- TEXT SECTION: My Contribution (each <li> is one bullet point) -->
     <h2>My Contribution</h2>
     <ul>
         <li>Designed the handle cap in SolidWorks and produced its dimensioned PEEK engineering drawing with ±0.01 in tolerances.</li>
         <li>Assisted with drawing preparation and background research on cervical screening and existing devices.</li>
     </ul>
 
-    <!-- TEXT SECTION: Design and Development -->
+    <!-- TEXT SECTION: Design and Development (<b> makes text bold) -->
     <h2>Design and Development</h2>
     <ul>
         <li><b>Prototype:</b> 9 parts. <b>Development cost:</b> $109.74 against a $215 budget. <b>Estimated unit cost:</b> $48.10.</li>
@@ -130,7 +141,7 @@
     <h2>Limitations</h2>
     <p>Academic prototype only. More mechanical testing, usability assessment, and formal verification are needed.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="eeg.html"><span>← PREV</span>EEG Seizure-Pattern Analysis</a>
         <a href="aesop.html" class="r"><span>NEXT →</span>Parallel AESOP Cell Engineering</a>

@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,19 +38,24 @@
     <p class="sub">ENGR 7B · Feb–Mar 2025 · Team project</p>
     <p class="lead">A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.</p>
 
-    <!-- MAIN IMAGES: 3 across (class "three"). Cut/paste a <figure> block to reorder or delete it. -->
+    <!-- ============================================================
+         MAIN IMAGES: 3 across.
+         class "figs"  = gallery grid (defined in css/style.css)
+         class "three" = 3 across
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs three">
-        <!-- Image 1 -->
+        <!-- Image 1 (left) -->
         <figure>
             <img src="../assets/img/eye-chip.jpg" alt="MICROFLUIDIC CHIP" loading="lazy">
             <figcaption>MICROFLUIDIC CHIP</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (middle) -->
         <figure>
             <img src="../assets/img/eye-drawing.jpg" alt="CHIP ENGINEERING DRAWING" loading="lazy">
             <figcaption>CHIP ENGINEERING DRAWING</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (right) -->
         <figure>
             <img src="../assets/img/eye-enclosure.jpg" alt="OPTICAL SENSOR ENCLOSURE" loading="lazy">
             <figcaption>OPTICAL SENSOR ENCLOSURE</figcaption>
@@ -60,7 +66,7 @@
     <h2>My Contribution</h2>
     <p>Fabricated the chip, assisted with Arduino programming, checked fluid flow, and assembled the optical sensing system, with plenty of trial and error to make sure the chip worked properly.</p>
 
-    <!-- TEXT SECTION: Design and Fabrication -->
+    <!-- TEXT SECTION: Design and Fabrication (each <li> is one bullet point; <b> makes text bold) -->
     <h2>Design and Fabrication</h2>
     <ul>
         <li><b>Chip:</b> 200 µm channel depth, 3 µL detection well, 275/400 µm channels.</li>
@@ -78,7 +84,7 @@
     <h2>Limitations</h2>
     <p>Residual moisture, light leakage, and the linear calibration model may contribute to error.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="rover.html"><span>← PREV</span>Rock ’n’ Rover</a>
         <a href="morse.html" class="r"><span>NEXT →</span>Morse Code Learning Device</a>

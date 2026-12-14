@@ -26,9 +26,10 @@
         </nav>
     </header>
 
+    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
     <main class="proj">
 
-    <!-- BACK LINK -->
+    <!-- BACK LINK: returns to the project cards on the home page -->
     <a class="back" href="../index.html#projects">← All projects</a>
 
     <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
@@ -37,19 +38,24 @@
     <p class="sub">ENGR 7A · Oct–Nov 2024 · Team project</p>
     <p class="lead">Remote-controlled rover built for a timed obstacle course. The team designed a custom plywood chassis with parallel steering and extended front wheels to avoid chassis interference, and finished in 38 seconds, placing 22nd of 56 teams.</p>
 
-    <!-- MAIN IMAGES: 3 across (class "three"). Cut/paste a <figure> block to reorder or delete it. -->
+    <!-- ============================================================
+         MAIN IMAGES: 3 across.
+         class "figs"  = gallery grid (defined in css/style.css)
+         class "three" = 3 across
+         Cut/paste a <figure> block to reorder or delete it.
+         ============================================================ -->
     <div class="figs three">
-        <!-- Image 1 -->
+        <!-- Image 1 (left) -->
         <figure>
             <img src="../assets/img/rover-cad.jpg" alt="TEAM CAD MODEL" loading="lazy">
             <figcaption>TEAM CAD MODEL</figcaption>
         </figure>
-        <!-- Image 2 -->
+        <!-- Image 2 (middle) -->
         <figure>
             <img src="../assets/img/rover-built.jpg" alt="ASSEMBLED ROVER" loading="lazy">
             <figcaption>ASSEMBLED ROVER</figcaption>
         </figure>
-        <!-- Image 3 -->
+        <!-- Image 3 (right) -->
         <figure>
             <img src="../assets/img/rover-course.jpg" alt="OBSTACLE COURSE" loading="lazy">
             <figcaption>OBSTACLE COURSE</figcaption>
@@ -60,7 +66,7 @@
     <h2>My Contribution</h2>
     <p>Contributed to project documentation and helped assemble the remote-controlled rover for the obstacle-course challenge.</p>
 
-    <!-- TEXT SECTION: Design Requirements -->
+    <!-- TEXT SECTION: Design Requirements (each <li> is one bullet point; <b> makes text bold) -->
     <h2>Design Requirements</h2>
     <ul>
         <li><b>Size:</b> final rover is 7 × 10 in (width × length) with 85 mm wheels; design envelope was under 10 × 16 in excluding off-the-shelf chassis parts.</li>
@@ -78,7 +84,7 @@
     <h2>Team</h2>
     <p>Lillian: documentation and assembly. Dylan: budget, testing, fabrication. Malia: budget, video, assembly. Oscar and Andrea: CAD. Enoch: electronics and team lead.</p>
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
     <div class="pn">
         <a href="polymer.html"><span>← PREV</span>Polymer Sterilization Research</a>
         <a href="eye-chip.html" class="r"><span>NEXT →</span>EYE-Chip Optical Sensor</a>
