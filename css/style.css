@@ -67,7 +67,7 @@ a:focus-visible,video:focus-visible {
   justify-content:space-between;
   align-items:center;
   padding:14px clamp(16px,5vw,56px);
-  background:rgba(13,17,23,.92);
+  background:rgba(20, 15, 26, 1);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--b);
   font:500 12px var(--mono);
