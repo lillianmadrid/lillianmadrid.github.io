@@ -1,3 +1,69 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EEG Seizure-Pattern Analysis — Lillian Madrid</title><meta name="description" content="A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clust"><meta name="theme-color" content="#0d1117"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"></head><body>
-<header class="nav"><a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a><nav><a href="../index.html#projects">PROJECTS</a><a href="../index.html#about">ABOUT</a><a href="../index.html#contact">CONTACT</a></nav></header><main class="proj"><a class="back" href="../index.html#projects">← All projects</a><p class="rec">REC-04 · SIGNAL ANALYSIS · NEURO</p><h1>EEG Seizure-Pattern Analysis</h1><p class="sub">BME 60B · Feb–Mar 2026 · MATLAB</p><p class="lead">A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.</p><div class="figs"><figure><img src="../assets/img/eeg-pca-non.jpg" alt="NON-SEIZURE · PCA" loading="lazy"><figcaption>NON-SEIZURE · PCA</figcaption></figure><figure><img src="../assets/img/eeg-pca-seiz.jpg" alt="SEIZURE · PCA" loading="lazy"><figcaption>SEIZURE · PCA</figcaption></figure><figure><img src="../assets/img/eeg-wav-non.jpg" alt="NON-SEIZURE · WAVELET" loading="lazy"><figcaption>NON-SEIZURE · WAVELET</figcaption></figure><figure><img src="../assets/img/eeg-wav-seiz.jpg" alt="SEIZURE · WAVELET" loading="lazy"><figcaption>SEIZURE · WAVELET</figcaption></figure><figure><img src="../assets/img/eeg-t7-non.jpg" alt="NON-SEIZURE · T7 SIGNAL" loading="lazy"><figcaption>NON-SEIZURE · T7 SIGNAL</figcaption></figure><figure><img src="../assets/img/eeg-t7-seiz.jpg" alt="SEIZURE · T7 SIGNAL" loading="lazy"><figcaption>SEIZURE · T7 SIGNAL</figcaption></figure></div><h2>My Contribution</h2><p>Located the EEG data files and contributed to seizure detection, artifact cleaning, visualizations, debugging, and the project demonstration.</p><h2>Signal Processing</h2><p>EDF import → 0.5–40 Hz bandpass → 1-second epochs → delta, theta, alpha, and beta power → PCA → K-means.</p><h2>Interpretation</h2><ul><li>Cluster IDs are arbitrary, and even non-seizure recordings yield two clusters, so epoch assignments should be compared with the known annotations.</li><li>Selected-file accuracy was 97.42% for non-seizure and 100% for seizure. These are recording-specific figures, not clinical accuracy.</li><li>PCA axes and wavelet scales are fitted independently, so compare corresponding plots with care.</li></ul><h2>Video Demonstration</h2><video controls preload="metadata" poster="../assets/img/eeg-seizure-detection-poster.jpg"><source src="../assets/video/eeg-seizure-detection.mp4" type="video/mp4"></video><p class="cap">Project demonstration.</p><div class="pn"><a href="morse.html"><span>← PREV</span>Morse Code Learning Device</a><a href="minerva.html" class="r"><span>NEXT →</span>Minerva Four-Blade Speculum</a></div></main>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>EEG Seizure-Pattern Analysis — Lillian Madrid</title>
+        <meta name="description" content="A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clust">
+        <meta name="theme-color" content="#0d1117">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../css/style.css">
+    </head>
+    <body>
+<header class="nav">
+    <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+    <nav>
+        <a href="../index.html#projects">PROJECTS</a>
+        <a href="../index.html#about">ABOUT</a>
+        <a href="../index.html#contact">CONTACT</a>
+    </nav>
+</header>
+<main class="proj">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <p class="rec">REC-04 · SIGNAL ANALYSIS · NEURO</p>
+    <h1>EEG Seizure-Pattern Analysis</h1>
+    <p class="sub">BME 60B · Feb–Mar 2026 · MATLAB</p>
+    <p class="lead">A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.</p>
+    <div class="figs">
+        <figure>
+            <img src="../assets/img/eeg-pca-non.jpg" alt="NON-SEIZURE · PCA" loading="lazy">
+            <figcaption>NON-SEIZURE · PCA</figcaption>
+        </figure>
+        <figure>
+            <img src="../assets/img/eeg-pca-seiz.jpg" alt="SEIZURE · PCA" loading="lazy"><figcaption>SEIZURE · PCA</figcaption>
+        </figure>
+        <figure>
+            <img src="../assets/img/eeg-wav-non.jpg" alt="NON-SEIZURE · WAVELET" loading="lazy">
+            <figcaption>NON-SEIZURE · WAVELET</figcaption>
+        </figure>
+        <figure>
+            <img src="../assets/img/eeg-wav-seiz.jpg" alt="SEIZURE · WAVELET" loading="lazy">
+            <figcaption>SEIZURE · WAVELET</figcaption>
+        </figure>
+        <figure>
+            <img src="../assets/img/eeg-t7-non.jpg" alt="NON-SEIZURE · T7 SIGNAL" loading="lazy">
+            <figcaption>NON-SEIZURE · T7 SIGNAL</figcaption>
+        </figure>
+        <figure>
+            <img src="../assets/img/eeg-t7-seiz.jpg" alt="SEIZURE · T7 SIGNAL" loading="lazy">
+            <figcaption>SEIZURE · T7 SIGNAL</figcaption>
+        </figure>
+    </div>
+    <h2>My Contribution</h2>
+    <p>Located the EEG data files and contributed to seizure detection, artifact cleaning, visualizations, debugging, and the project demonstration.</p>
+    <h2>Signal Processing</h2>
+    <p>EDF import → 0.5–40 Hz bandpass → 1-second epochs → delta, theta, alpha, and beta power → PCA → K-means.</p>
+    <h2>Interpretation</h2>
+    <ul><li>Cluster IDs are arbitrary, and even non-seizure recordings yield two clusters, so epoch assignments should be compared with the known annotations.</li>
+        <li>Selected-file accuracy was 97.42% for non-seizure and 100% for seizure. These are recording-specific figures, not clinical accuracy.</li>
+        <li>PCA axes and wavelet scales are fitted independently, so compare corresponding plots with care.</li>
+    </ul>
+    <h2>Video Demonstration</h2>
+    <video controls preload="metadata" poster="../assets/img/eeg-seizure-detection-poster.jpg">
+        <source src="../assets/video/eeg-seizure-detection.mp4" type="video/mp4">
+    </video>
+    <p class="cap">Project demonstration.</p>
+    <div class="pn"><a href="morse.html"><span>← PREV</span>Morse Code Learning Device</a><a href="minerva.html" class="r"><span>NEXT →</span>Minerva Four-Blade Speculum</a></div>
+        </main>
 <footer id="contact"><h2>Get in Touch</h2><p class="links"><a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a><a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a></p><p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p><p class="mut">Irvine, California</p></footer></body></html>
