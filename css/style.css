@@ -36,7 +36,7 @@ body {
   margin:0;
   background:var(--bg);
   color:var(--t);
-  font:16px/1.65 Inter,system-ui,sans-serif;
+  font:16px/1.65 Georgia,system-ui,serif;
 }
 
 /* Links are teal, underlined only on hover */
@@ -193,6 +193,8 @@ h4 {
     row-gap: 8px;
     align-items: start;
     text-align: left;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
 }
 
 .hero .focus b {
@@ -200,6 +202,7 @@ h4 {
     padding: 0;
     width: auto;
     text-align: left;
+    font-family: 'Georgia', serif;
 }
 
 /* Teal filled button; ".ghost" = outline-only version */
