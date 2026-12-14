@@ -1,10 +1,8 @@
 
 /* ============================================================
-   LILLIAN MADRID — ENGINEERING PORTFOLIO
-   Espresso & Cream Theme
+   ENGINEERING PORTFOLIO
+   Espresso & Cream — Full Width Layout
    ============================================================ */
-
-/* ---- COLORS AND FONTS ---- */
 
 :root {
     --bg: #fcfaf6;
@@ -20,10 +18,13 @@
 
     --font: Georgia, "Times New Roman", serif;
     --mono: Georgia, "Times New Roman", serif;
+
+    --page-padding: clamp(24px, 6vw, 100px);
+    --content-width: 1400px;
 }
 
 
-/* ---- PAGE BASICS ---- */
+/* ---- GENERAL PAGE STYLING ---- */
 
 * {
     box-sizing: border-box;
@@ -31,11 +32,12 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 90px;
 }
 
 body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--t);
     font-family: var(--font);
@@ -58,21 +60,26 @@ video:focus-visible {
     outline-offset: 3px;
 }
 
+img {
+    max-width: 100%;
+}
 
-/* ---- NAVIGATION BAR ---- */
+
+/* ---- FULL-WIDTH NAVIGATION ---- */
 
 .nav {
     position: sticky;
     top: 0;
-    z-index: 5;
+    z-index: 10;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px clamp(16px, 5vw, 56px);
+    width: 100%;
+    padding: 18px var(--page-padding);
     background: var(--white);
     border-bottom: 1px solid var(--b);
     font-size: 13px;
-    letter-spacing: .06em;
+    letter-spacing: .05em;
 }
 
 .nav .brand {
@@ -82,76 +89,74 @@ video:focus-visible {
 
 .nav nav {
     display: flex;
-    gap: 24px;
-}
-
-.nav a {
-    color: var(--t);
+    gap: 26px;
 }
 
 .nav nav a {
-    color: var(--m);
+    color: var(--a);
+    font-weight: bold;
 }
 
 .nav nav a:hover {
-    color: var(--a);
+    color: var(--hero);
     text-decoration: none;
 }
 
 
-/* ---- PAGE WIDTH ---- */
+/* ---- FULL-WIDTH PAGE STRUCTURE ---- */
 
-main,
-footer {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 clamp(16px, 5vw, 32px);
+main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
 }
 
 section {
-    padding: 48px 0 16px;
+    width: 100%;
+    padding: 48px var(--page-padding);
+}
+
+.section-inner {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
 }
 
 
 /* ---- HEADINGS ---- */
 
 h1 {
-    font-family: var(--font);
-    font-size: clamp(38px, 6vw, 64px);
-    line-height: 1.05;
-    margin: .2em 0;
-    letter-spacing: -.035em;
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -.025em;
 }
 
 h2 {
-    font-family: var(--font);
-    font-size: clamp(27px, 4vw, 36px);
+    font-size: clamp(28px, 3vw, 38px);
     font-weight: 500;
-    letter-spacing: -.02em;
     color: var(--t);
-    margin: 20px 0 24px;
+    margin: 0 0 26px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--b);
-    padding-bottom: 12px;
 }
 
 h3 {
-    font-family: var(--font);
-    font-size: 21px;
-    margin: .2em 0;
+    font-size: 22px;
+    margin: 4px 0 10px;
 }
 
 h4 {
-    font-family: var(--font);
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 500;
-    margin: 0 0 8px;
+    margin: 0 0 12px;
 }
 
 .rec {
-    font-family: var(--font);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: .09em;
+    letter-spacing: .07em;
     color: var(--a);
     margin: 0 0 8px;
     text-transform: uppercase;
@@ -162,83 +167,99 @@ h4 {
 }
 
 
-/* ---- HOMEPAGE HERO ---- */
+/* ---- NAME BANNER ---- */
 
-.hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 48px;
-    align-items: center;
-    padding: 48px 36px;
-    margin-top: 24px;
-    background-color: var(--hero);
-
-    /* Subtle engineering grid */
-
-    background-image:
-        linear-gradient(
-            rgba(233, 209, 183, .035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(233, 209, 183, .035) 1px,
-            transparent 1px
-        );
-
-    background-size: 32px 32px;
-    color: var(--white);
-    border-radius: 6px;
+.name-banner {
+    background: var(--soft);
+    padding: 28px var(--page-padding);
+    border-bottom: 1px solid var(--b);
 }
 
-.hero h1 {
+.name-banner h1 {
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--t);
+    margin-bottom: 8px;
+}
+
+.name-banner .rec {
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0;
+}
+
+
+/* ---- FULL-WIDTH HERO ---- */
+
+.hero {
+    width: 100%;
+    background: var(--hero);
     color: var(--white);
-    margin-bottom: 22px;
+    padding: 48px var(--page-padding);
+    margin: 0;
+    border-radius: 0;
+}
+
+.hero-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: center;
+    gap: clamp(30px, 6vw, 100px);
+}
+
+.hero h1,
+.hero h2 {
+    color: var(--white);
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.15;
+    margin: 0 0 28px;
+    padding: 0;
+    border: none;
 }
 
 .hero .rec {
     color: var(--lavender);
-    font-size: 12px;
-    letter-spacing: .09em;
+}
+
+.hero-description {
+    color: var(--white);
+    font-size: clamp(19px, 2.2vw, 28px);
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 0 32px;
 }
 
 .hero img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, .25);
-    padding: 4px;
+    border-radius: 0;
+    display: block;
 }
 
 
-/* ---- EMPHASIS SECTION ---- */
+/* ---- EMPHASIS ---- */
 
 .focus {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: 14px;
-    row-gap: 8px;
+    gap: 8px 14px;
     align-items: start;
-    text-align: left;
-    font-family: var(--font);
     font-size: 15px;
     line-height: 1.8;
-    color: var(--m);
     margin: 16px 0;
+    color: var(--m);
 }
 
 .focus b {
     margin: 0;
     padding: 0;
-    width: auto;
     color: var(--a);
-    font-weight: bold;
-    text-align: left;
 }
 
 .hero .focus {
-    color: #f1e9df;
+    color: var(--soft);
 }
 
 .hero .focus b {
@@ -251,26 +272,21 @@ h4 {
 .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 26px 0 0;
+    gap: 12px;
+    margin: 30px 0 0;
 }
 
 .btn {
     display: inline-block;
-    padding: 10px 17px;
+    padding: 12px 22px;
     border: 1px solid var(--a);
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--a);
     color: var(--white);
     font-family: var(--font);
-    font-size: 14px;
-    font-weight: 500;
-    transition: opacity .15s, background .15s;
-}
-
-.btn.ghost {
-    background: transparent;
-    color: var(--a);
+    font-size: 15px;
+    font-weight: bold;
+    transition: background .15s, opacity .15s;
 }
 
 .btn:hover {
@@ -278,38 +294,75 @@ h4 {
     opacity: .85;
 }
 
-.hero .btn {
+.btn.ghost {
+    background: transparent;
+    color: var(--a);
+}
+
+.hero .btn,
+.hero .btn.ghost {
     background: var(--lavender);
     border-color: var(--lavender);
     color: var(--hero);
+    text-align: center;
+    min-width: 125px;
 }
 
-.hero .btn.ghost {
-    background: transparent;
-    border-color: rgba(233, 209, 183, .6);
-    color: var(--white);
-}
-
-.hero .btn.ghost:hover {
-    background: rgba(233, 209, 183, .12);
+.hero .btn:hover {
+    background: var(--white);
+    border-color: var(--white);
 }
 
 
-/* ---- PROJECT CARDS ---- */
+/* ---- FULL-WIDTH QUICK FACTS STRIP ---- */
+
+.quick-facts {
+    width: 100%;
+    background: var(--soft);
+    border-bottom: 1px solid var(--b);
+    padding: 22px var(--page-padding);
+}
+
+.facts-inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.facts-inner span {
+    font-size: clamp(14px, 1.5vw, 19px);
+    color: var(--t);
+}
+
+.facts-inner span:not(:last-child) {
+    border-right: 1px solid var(--a);
+    padding-right: 24px;
+}
+
+
+/* ---- PROJECTS SECTION ---- */
+
+#projects {
+    background: var(--bg);
+}
 
 .grid {
     display: grid;
     grid-template-columns:
-        repeat(auto-fill, minmax(min(310px, 100%), 1fr));
-    gap: 20px;
+        repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 24px;
 }
 
 .card {
     display: flex;
     flex-direction: column;
-    background: var(--p);
+    background: var(--white);
     border: 1px solid var(--b);
-    border-radius: 6px;
+    border-radius: 3px;
     overflow: hidden;
     color: var(--t);
     transition:
@@ -327,9 +380,9 @@ h4 {
 
 .card img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
-    background: #ffffff;
+    background: var(--white);
     border-bottom: 1px solid var(--b);
 }
 
@@ -337,7 +390,7 @@ h4 {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 18px 20px 20px;
+    padding: 20px;
 }
 
 .card h3 {
@@ -346,44 +399,39 @@ h4 {
 
 .card p:not(.rec) {
     color: var(--m);
-    font-size: 14px;
-    margin: 8px 0 14px;
+    font-size: 15px;
+    margin: 8px 0 18px;
 }
 
 .more {
-    font-family: var(--font);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     color: var(--a);
     margin-top: auto;
 }
 
 
-/* ---- BACKGROUND / ABOUT SECTION ---- */
+/* ---- FULL-WIDTH BACKGROUND SECTION ---- */
 
 .about {
+    width: 100%;
     background: var(--soft);
-    border: 1px solid var(--b);
-    border-left: 3px solid var(--a);
-    border-radius: 4px;
-    padding: 28px;
-    margin-top: 48px;
-}
-
-.about h2 {
-    margin-top: 0;
+    border-top: 1px solid var(--b);
+    border-bottom: 1px solid var(--b);
+    border-radius: 0;
+    margin: 0;
+    padding: 48px var(--page-padding);
 }
 
 .abt {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
     align-items: start;
 }
 
 .abt img {
     width: 100%;
-    border-radius: 5px;
     border: 1px solid var(--b);
     background: var(--white);
     padding: 5px;
@@ -393,46 +441,38 @@ h4 {
     margin: 0 0 16px;
 }
 
-.abt p.rec {
-    color: var(--a);
-}
-
-.abt p.profile-intro {
+.abt .profile-intro {
     font-size: 21px;
     line-height: 1.5;
-    color: var(--t);
 }
 
 
-/* ---- QUICK FACTS ---- */
+/* ---- EDUCATION AND HONORS BOXES ---- */
 
 dl {
     display: grid;
     grid-template-columns:
         repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
+    gap: 12px;
     margin: 24px 0;
 }
 
 dl div {
     background: var(--white);
     border: 1px solid var(--b);
-    border-radius: 4px;
-    padding: 12px 14px;
+    padding: 14px;
 }
 
 dt {
-    font-family: var(--font);
     font-size: 11px;
     font-weight: bold;
     color: var(--a);
-    letter-spacing: .08em;
+    letter-spacing: .07em;
 }
 
 dd {
     margin: 4px 0 0;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 15px;
     color: var(--t);
 }
 
@@ -440,29 +480,26 @@ dd {
 /* ---- TECHNICAL TOOLKIT ---- */
 
 .toolkit-title {
-    font-family: var(--font);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 500;
-    margin: 30px 0 20px;
+    margin: 36px 0 22px;
 }
 
 .skills {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: 14px;
+        repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
 }
 
 .skills > div {
     background: var(--white);
     border: 1px solid var(--b);
-    border-radius: 5px;
-    padding: 18px;
+    padding: 20px;
 }
 
 .skills h4 {
     color: var(--t);
-    margin-bottom: 12px;
 }
 
 .skills p {
@@ -474,7 +511,7 @@ dd {
 .skills .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
     margin-top: 10px;
 }
 
@@ -482,27 +519,39 @@ dd {
     display: inline-block;
     background: var(--soft);
     color: var(--a);
-    padding: 4px 8px;
+    padding: 5px 9px;
     border-radius: 3px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.4;
 }
 
 
-/* ---- PROJECT PAGES ---- */
+/* ---- LAB SECTION ---- */
+
+#lab {
+    background: var(--bg);
+}
+
+
+/* ---- INDIVIDUAL PROJECT PAGES ---- */
 
 .proj {
-    padding-bottom: 40px;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 40px var(--page-padding);
 }
 
 .proj h1 {
     color: var(--t);
 }
 
+.proj section {
+    padding: 28px 0;
+}
+
 .back {
     display: inline-block;
-    margin: 32px 0 28px;
-    font-family: var(--font);
+    margin: 30px 0 24px;
     font-size: 14px;
     font-weight: bold;
 }
@@ -514,12 +563,12 @@ dd {
 
 .lead {
     font-size: 18px;
-    max-width: 75ch;
+    max-width: 80ch;
 }
 
 .proj p,
 .proj li {
-    max-width: 75ch;
+    max-width: 85ch;
 }
 
 .proj ul {
@@ -531,11 +580,7 @@ dd {
 }
 
 
-/* ============================================================
-   IMAGE GALLERIES
-   ============================================================ */
-
-/* Base gallery: two images across */
+/* ---- IMAGE GALLERIES ---- */
 
 .figs {
     display: grid;
@@ -545,53 +590,32 @@ dd {
     margin: 28px 0;
 }
 
-
-/* Three images across */
-
 .figs.three {
     grid-template-columns: repeat(3, minmax(0, 300px));
 }
-
-
-/* Two larger images */
 
 .figs.large {
     grid-template-columns: repeat(2, minmax(0, 480px));
 }
 
-
-/* Two medium images */
-
 .figs.medium {
     grid-template-columns: repeat(2, minmax(0, 420px));
 }
-
-
-/* One extra-large image */
 
 .figs.single {
     grid-template-columns: minmax(0, 760px);
 }
 
-
-/* Small lab photo gallery */
-
 .figs.small {
     grid-template-columns:
-        repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-    gap: 14px;
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 16px;
 }
-
-
-/* Larger drawing gallery */
 
 .figs.small.bigger {
     grid-template-columns:
-        repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+        repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
-
-
-/* Individual images */
 
 figure {
     margin: 0;
@@ -599,10 +623,9 @@ figure {
 
 figure img {
     width: 100%;
-    border: 1px solid var(--b);
-    border-radius: 5px;
-    background: #ffffff;
     display: block;
+    background: var(--white);
+    border: 1px solid var(--b);
 }
 
 .figs:not(.small) img {
@@ -627,9 +650,6 @@ figure img {
     object-fit: cover;
 }
 
-
-/* Centered image galleries */
-
 .figs.center {
     align-items: center;
 }
@@ -643,12 +663,8 @@ figure img {
     height: 380px;
 }
 
-
-/* Image captions */
-
 figcaption,
 .cap {
-    font-family: var(--font);
     font-size: 11px;
     letter-spacing: .06em;
     color: var(--m);
@@ -656,15 +672,14 @@ figcaption,
 }
 
 
-/* ---- VIDEO PLAYER ---- */
+/* ---- VIDEOS ---- */
 
 video {
     width: 100%;
     max-width: 900px;
-    border: 1px solid var(--b);
-    border-radius: 6px;
-    background: #000000;
     display: block;
+    background: #000000;
+    border: 1px solid var(--b);
 }
 
 
@@ -691,7 +706,6 @@ video {
 
 .pn span {
     display: block;
-    font-family: var(--font);
     font-size: 11px;
     color: var(--a);
     letter-spacing: .08em;
@@ -702,22 +716,22 @@ video {
 }
 
 
-/* ---- FOOTER / CONTACT ---- */
+/* ---- FULL-WIDTH CONTACT FOOTER ---- */
 
 footer {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 40px var(--page-padding);
     background: var(--hero);
     color: var(--white);
-    border-top: 1px solid var(--b);
-    border-radius: 6px 6px 0 0;
-    margin-top: 64px;
-    padding: 30px 36px 40px;
+    border-radius: 0;
 }
 
 footer h2 {
     color: var(--white);
-    border: 0;
-    margin-top: 0;
-    margin-bottom: 12px;
+    border: none;
+    margin: 0 0 14px;
 }
 
 footer a {
@@ -730,46 +744,90 @@ footer .mut {
 
 .links a {
     display: inline-block;
-    margin-right: 22px;
+    margin-right: 24px;
 }
 
 
-/* ---- TABLETS AND SMALLER SCREENS ---- */
+/* ---- TABLET FORMATTING ---- */
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
 
-    .hero,
+    .hero-inner {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 28px;
+    }
+
+    .abt {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 24px;
+    }
+
+    .facts-inner {
+        justify-content: flex-start;
+    }
+
+    .facts-inner span:not(:last-child) {
+        padding-right: 14px;
+    }
+}
+
+
+/* ---- MOBILE FORMATTING ---- */
+
+@media (max-width: 700px) {
+
+    :root {
+        --page-padding: 22px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .nav nav {
+        gap: 16px;
+    }
+
+    .hero-inner,
     .abt {
         grid-template-columns: 1fr;
     }
 
-    .hero {
-        padding: 28px 24px;
-        gap: 24px;
-    }
-
     .hero img {
         max-width: 260px;
-        order: -1;
     }
 
-    .about {
-        padding: 22px;
+    .hero-description {
+        font-size: 20px;
     }
 
-    .nav nav {
+    .hero,
+    .about,
+    section {
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .name-banner {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .facts-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 12px;
     }
 
-    .nav {
-        font-size: 11px;
-    }
-
-    .pn a {
-        max-width: 48%;
+    .facts-inner span:not(:last-child) {
+        border: none;
+        padding: 0;
     }
 
     .figs,
+    .figs.three,
     .figs.large,
     .figs.medium,
     .figs.single {
@@ -777,8 +835,7 @@ footer .mut {
     }
 
     .figs.small {
-        grid-template-columns:
-            repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .figs.center img,
@@ -788,39 +845,21 @@ footer .mut {
     }
 }
 
+@media (max-width: 420px) {
 
-/* ---- PHONES ---- */
-
-@media (max-width: 520px) {
-
-    .nav {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .hero {
-        padding: 24px 20px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
+    .skills,
+    .grid,
+    .figs.small,
+    .figs.small.bigger {
+        grid-template-columns: 1fr;
     }
 
     .focus {
         grid-template-columns: 1fr;
-        gap: 4px;
     }
 
-    .figs.three {
-        grid-template-columns: 1fr;
-    }
-
-    .skills {
-        grid-template-columns: 1fr;
-    }
-
-    footer {
-        padding: 24px;
+    .cta .btn {
+        flex: 1;
     }
 }
 
@@ -834,3 +873,5 @@ footer .mut {
         scroll-behavior: auto !important;
     }
 }
+
+
