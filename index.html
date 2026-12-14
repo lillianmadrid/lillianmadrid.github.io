@@ -1,242 +1,704 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Lillian Madrid — Biomedical Engineering</title>
+
     <meta name="description" content="Engineering portfolio of Lillian Madrid, a Biomedical Engineering student at UC Irvine focused on biomaterials, medical-device prototyping, and signal processing.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#21162f">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- =====================================================
+         NAVIGATION BAR
+         ===================================================== -->
+
     <header class="nav">
-        <a class="brand" href="index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <a class="brand" href="index.html">
+            LILLIAN MADRID // PORTFOLIO
+        </a>
+
         <nav>
             <a href="index.html#projects">PROJECTS</a>
-            <a href="index.html#about">ABOUT</a>
+            <a href="index.html#about">BACKGROUND</a>
             <a href="index.html#contact">CONTACT</a>
         </nav>
+
     </header>
+
 
     <main>
 
-    <!-- ===== HERO: name, focus line, buttons, headshot ===== -->
-    <section class="hero">
-        <div>
-            <p class="rec"> Biomedical Engineering · UC Irvine</p>
-            <h1>Lillian Madrid</h1>
-<div class="focus">
-    <b>EMPHASIS:  </b>
-    <span>Biomaterials · medical-device prototyping · biomedical signal processing</span>
-</div>
-            <p class="cta">
-                <a href="#projects" class="btn">Projects ▾</a>
-                <a href="#about" class="btn ghost">Background </a>
-                <a href="#contact" class="btn ghost">Contact</a>
+        <!-- =================================================
+             HERO SECTION
+             ================================================= -->
+
+        <section class="hero">
+
+            <div>
+
+                <p class="rec">
+                    Biomedical Engineering · UC Irvine
+                </p>
+
+                <h1>Lillian Madrid</h1>
+
+                <div class="focus">
+
+                    <b>EMPHASIS:</b>
+
+                    <span>
+                        Biomaterials · medical-device prototyping · biomedical signal processing
+                    </span>
+
+                </div>
+
+                <p class="cta">
+
+                    <a href="#projects" class="btn">
+                        Projects ▾
+                    </a>
+
+                    <a href="#about" class="btn ghost">
+                        Background
+                    </a>
+
+                    <a href="#contact" class="btn ghost">
+                        Contact
+                    </a>
+
+                </p>
+
+            </div>
+
+            <img
+                src="assets/img/headshot.jpg"
+                alt="Lillian Madrid"
+            >
+
+        </section>
+
+
+        <!-- =================================================
+             ENGINEERING PROJECTS
+             ================================================= -->
+
+        <section id="projects">
+
+            <h2>Projects</h2>
+
+            <div class="grid">
+
+
+                <!-- PROJECT 1: ROCK 'N' ROVER -->
+
+                <a class="card" href="projects/rover.html">
+
+                    <img
+                        src="assets/img/rover-course.jpg"
+                        alt="Rock ’n’ Rover"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-01 · ROBOTICS · PROTOTYPE
+                        </p>
+
+                        <h3>Rock ’n’ Rover</h3>
+
+                        <p>
+                            Remote-controlled rover built for a timed obstacle course.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 2: EYE-CHIP OPTICAL SENSOR -->
+
+                <a class="card" href="projects/eye-chip.html">
+
+                    <img
+                        src="assets/img/eye-chip.jpg"
+                        alt="EYE-Chip Optical Sensor"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-02 · MICROFLUIDICS · OPTICAL SENSING
+                        </p>
+
+                        <h3>EYE-Chip Optical Sensor</h3>
+
+                        <p>
+                            A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 3: MORSE CODE LEARNING DEVICE -->
+
+                <a class="card" href="projects/morse.html">
+
+                    <img
+                        src="assets/img/morse-wiring.jpg"
+                        alt="Morse Code Learning Device"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-03 · EMBEDDED SYSTEMS
+                        </p>
+
+                        <h3>Morse Code Learning Device</h3>
+
+                        <p>
+                            An Arduino-based device that teaches Morse code and supports two-person communication.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 4: EEG SEIZURE-PATTERN ANALYSIS -->
+
+                <a class="card" href="projects/eeg.html">
+
+                    <img
+                        src="assets/img/eeg-pca-non.jpg"
+                        alt="EEG Seizure-Pattern Analysis"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-04 · SIGNAL ANALYSIS · NEURO
+                        </p>
+
+                        <h3>EEG Seizure-Pattern Analysis</h3>
+
+                        <p>
+                            A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 5: MINERVA -->
+
+                <a class="card" href="projects/minerva.html">
+
+                    <img
+                        src="assets/img/minerva-hero.jpg"
+                        alt="Minerva Four-Blade Speculum"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-05 · MECHANICAL · CAD
+                        </p>
+
+                        <h3>Minerva Four-Blade Speculum</h3>
+
+                        <p>
+                            An academic mechanical prototype intended to improve cervical visibility and comfort.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 6: PARALLEL AESOP -->
+
+                <a class="card" href="projects/aesop.html">
+
+                    <img
+                        src="assets/img/aesop-setup.jpg"
+                        alt="Parallel AESOP Cell Engineering"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-06 · RESEARCH · MICROFLUIDICS
+                        </p>
+
+                        <h3>Parallel AESOP Cell Engineering</h3>
+
+                        <p>
+                            Research on parallel microfluidic channels to raise the throughput of acoustic-electric orbiting shear poration (AESOP), which uses acoustic-induced vortices and a mild electric field to deliver therapeutic molecules into cells.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 7: AUTOMATED CELL COUNTER -->
+
+                <a class="card" href="projects/cell-counter.html">
+
+                    <img
+                        src="assets/img/cell-overview.jpg"
+                        alt="Automated Cell Counter and Viability"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-07 · IMAGE PROCESSING · MATLAB
+                        </p>
+
+                        <h3>Automated Cell Counter and Viability</h3>
+
+                        <p>
+                            MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PROJECT 8: POLYMER STERILIZATION -->
+
+                <a class="card" href="projects/polymer.html">
+
+                    <img
+                        src="assets/img/poly-uv.jpg"
+                        alt="Polymer Sterilization Research"
+                        loading="lazy"
+                    >
+
+                    <div>
+
+                        <p class="rec">
+                            REC-08 · BIOMATERIALS · RESEARCH
+                        </p>
+
+                        <h3>Polymer Sterilization Research</h3>
+
+                        <p>
+                            Research on how four sterilization treatments affect 11 candidate polymer biomaterials for cardiovascular devices, including polymeric heart valves.
+                        </p>
+
+                        <span class="more">Project →</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             BACKGROUND SECTION
+             ================================================= -->
+
+        <section id="about" class="about">
+
+            <h2>Background</h2>
+
+            <div class="abt">
+
+                <div>
+
+                    <p class="rec">PROFILE</p>
+
+                    <p class="profile-intro">
+
+                        <b>
+                            I’m a Biomedical Engineering student at UC Irvine
+                        </b>
+
+                        who likes the research, development, and quality side of engineering, and making devices that help people and serve the greater good.
+
+                    </p>
+
+                    <p>
+                        I have worked in two labs: the Kheradvar Research Group, screening and sterilizing polymer biomaterials for heart-valve applications, and previously the BioMiNT Lab, designing microfluidic prototypes for acoustic-electric cell poration.
+                    </p>
+
+                    <p>
+
+                        My toolset spans
+
+                        <b>CAD and fabrication</b>
+                        (SolidWorks, AutoCAD, 3D printing, laser cutting),
+
+                        <b>mechanical and chemical characterization</b>
+                        (Instron, FTIR, DMA, STA), and
+
+                        <b>data analysis and embedded prototyping</b>
+                        (MATLAB, Arduino).
+
+                    </p>
+
+
+                    <!-- QUICK FACTS -->
+
+                    <dl>
+
+                        <div>
+                            <dt>DEGREE</dt>
+                            <dd>B.S. Biomedical Eng.</dd>
+                        </div>
+
+                        <div>
+                            <dt>MINOR</dt>
+                            <dd>Biological Sciences</dd>
+                        </div>
+
+                        <div>
+                            <dt>SCHOOL</dt>
+                            <dd>UC Irvine</dd>
+                        </div>
+
+                        <div>
+                            <dt>GRAD</dt>
+                            <dd>June 2028</dd>
+                        </div>
+
+                        <div>
+                            <dt>GPA</dt>
+                            <dd>3.686</dd>
+                        </div>
+
+                        <div>
+                            <dt>HONORS</dt>
+                            <dd>Alpha Eta Mu Beta · Dean’s Honors</dd>
+                        </div>
+
+                    </dl>
+
+                </div>
+
+
+                <!-- BACKGROUND PHOTO -->
+
+                <img
+                    src="assets/img/about.jpg"
+                    alt="Lillian working in the lab"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <!-- =============================================
+                 TECHNICAL TOOLKIT
+                 ============================================= -->
+
+            <h3 class="toolkit-title">Technical toolkit</h3>
+
+            <div class="skills">
+
+
+                <!-- SKILL CATEGORY 1 -->
+
+                <div>
+
+                    <h4>CAD and prototyping</h4>
+
+                    <p class="tags">
+
+                        <span>SolidWorks</span>
+                        <span>AutoCAD</span>
+                        <span>3D printing</span>
+                        <span>Laser cutting</span>
+                        <span>Polymer casting</span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY 2 -->
+
+                <div>
+
+                    <h4>Testing and characterization</h4>
+
+                    <p class="tags">
+
+                        <span>Tensile testing</span>
+                        <span>Tear testing</span>
+                        <span>Cyclic testing</span>
+                        <span>FTIR</span>
+                        <span>Contact angle</span>
+                        <span>DMA</span>
+                        <span>STA</span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY 3 -->
+
+                <div>
+
+                    <h4>Manufacturing and quality</h4>
+
+                    <p class="tags">
+
+                        <span>Material inspection</span>
+                        <span>Inspection protocols</span>
+                        <span>Supplier specifications</span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY 4 -->
+
+                <div>
+
+                    <h4>Biomedical research</h4>
+
+                    <p class="tags">
+
+                        <span>Biomaterials</span>
+                        <span>Microfluidics</span>
+                        <span>Mammalian cell culture</span>
+                        <span>Electrode fabrication</span>
+                        <span>Wafer fabrication</span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY 5 -->
+
+                <div>
+
+                    <h4>Programming and analysis</h4>
+
+                    <p class="tags">
+
+                        <span>MATLAB</span>
+                        <span>Arduino</span>
+                        <span>Excel</span>
+                        <span>Signal processing</span>
+                        <span>PCA</span>
+                        <span>K-means</span>
+
+                    </p>
+
+                </div>
+
+
+                <!-- SKILL CATEGORY 6 -->
+
+                <div>
+
+                    <h4>Lab software</h4>
+
+                    <p class="tags">
+
+                        <span>Instron</span>
+                        <span>OMNIC Paradigm</span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             LAB PHOTO GALLERY
+             ================================================= -->
+
+        <section>
+
+            <h2>In the lab</h2>
+
+            <p class="mut">
+                Hands-on research and engineering
             </p>
-        </div>
-        <img src="assets/img/headshot.jpg" alt="Lillian Madrid">
-    </section>
 
-    <!-- ===== PROJECT CARDS: click a card to open that project's page ===== -->
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="grid">
-            <!-- Project card 1: Rock ’n’ Rover (change the picture with the card= image name) -->
-            <a class="card" href="projects/rover.html">
-                <img src="assets/img/rover-course.jpg" alt="Rock ’n’ Rover" loading="lazy">
-                <div>
-                    <p class="rec">REC-01 · ROBOTICS · PROTOTYPE</p>
-                    <h3>Rock ’n’ Rover</h3>
-                    <p>Remote-controlled rover built for a timed obstacle course.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 2: EYE-Chip Optical Sensor (change the picture with the card= image name) -->
-            <a class="card" href="projects/eye-chip.html">
-                <img src="assets/img/eye-chip.jpg" alt="EYE-Chip Optical Sensor" loading="lazy">
-                <div>
-                    <p class="rec">REC-02 · MICROFLUIDICS · OPTICAL SENSING</p>
-                    <h3>EYE-Chip Optical Sensor</h3>
-                    <p>A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 3: Morse Code Learning Device (change the picture with the card= image name) -->
-            <a class="card" href="projects/morse.html">
-                <img src="assets/img/morse-wiring.jpg" alt="Morse Code Learning Device" loading="lazy">
-                <div>
-                    <p class="rec">REC-03 · EMBEDDED SYSTEMS</p>
-                    <h3>Morse Code Learning Device</h3>
-                    <p>An Arduino-based device that teaches Morse code and supports two-person communication.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 4: EEG Seizure-Pattern Analysis (change the picture with the card= image name) -->
-            <a class="card" href="projects/eeg.html">
-                <img src="assets/img/eeg-pca-non.jpg" alt="EEG Seizure-Pattern Analysis" loading="lazy">
-                <div>
-                    <p class="rec">REC-04 · SIGNAL ANALYSIS · NEURO</p>
-                    <h3>EEG Seizure-Pattern Analysis</h3>
-                    <p>A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 5: Minerva Four-Blade Speculum (change the picture with the card= image name) -->
-            <a class="card" href="projects/minerva.html">
-                <img src="assets/img/minerva-hero.jpg" alt="Minerva Four-Blade Speculum" loading="lazy">
-                <div>
-                    <p class="rec">REC-05 · MECHANICAL · CAD</p>
-                    <h3>Minerva Four-Blade Speculum</h3>
-                    <p>An academic mechanical prototype intended to improve cervical visibility and comfort.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 6: Parallel AESOP Cell Engineering (change the picture with the card= image name) -->
-            <a class="card" href="projects/aesop.html">
-                <img src="assets/img/aesop-setup.jpg" alt="Parallel AESOP Cell Engineering" loading="lazy">
-                <div>
-                    <p class="rec">REC-06 · RESEARCH · MICROFLUIDICS</p>
-                    <h3>Parallel AESOP Cell Engineering</h3>
-                    <p>Research on parallel microfluidic channels to raise the throughput of acoustic-electric orbiting shear poration (AESOP), which uses acoustic-induced vortices and a mild electric field to deliver therapeutic molecules into cells.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 7: Automated Cell Counter and Viability (change the picture with the card= image name) -->
-            <a class="card" href="projects/cell-counter.html">
-                <img src="assets/img/cell-overview.jpg" alt="Automated Cell Counter and Viability" loading="lazy">
-                <div>
-                    <p class="rec">REC-07 · IMAGE PROCESSING · MATLAB</p>
-                    <h3>Automated Cell Counter and Viability</h3>
-                    <p>MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-            <!-- Project card 8: Polymer Sterilization Research (change the picture with the card= image name) -->
-            <a class="card" href="projects/polymer.html">
-                <img src="assets/img/poly-uv.jpg" alt="Polymer Sterilization Research" loading="lazy">
-                <div>
-                    <p class="rec">REC-08 · BIOMATERIALS · RESEARCH</p>
-                    <h3>Polymer Sterilization Research</h3>
-                    <p>Research on how four sterilization treatments affect 11 candidate polymer biomaterials for cardiovascular devices, including polymeric heart valves.</p>
-                    <span class="more">Project →</span>
-                </div>
-            </a>
-        </div>
-    </section>
+            <div class="figs small">
 
-    <!-- ===== ABOUT: bio text, quick facts, photo, skills ===== -->
-    <section id="about" class="about">
-        <h2>Background </h2>
-        <div class="abt">
-            <div>
-                <p class="rec">PROFILE</p>
-                <p><b>I’m a Biomedical Engineering student at UC Irvine</b> who likes the research, development, and quality side of engineering, and making devices that help people and serve the greater good.</p>
-                <p>I have worked in two labs: the Kheradvar Research Group, screening and sterilizing polymer biomaterials for heart-valve applications, and previously the BioMiNT Lab, designing microfluidic prototypes for acoustic-electric cell poration.</p>
-                <p>My toolset spans <b>CAD and fabrication</b> (SolidWorks, AutoCAD, 3D printing, laser cutting), <b>mechanical and chemical characterization</b> (Instron, FTIR, DMA, STA), and <b>data analysis and embedded prototyping</b> (MATLAB, Arduino).</p>
 
-                <!-- Quick facts boxes -->
-                <dl>
-                    <div><dt>DEGREE</dt><dd>B.S. Biomedical Eng.</dd></div>
-                    <div><dt>MINOR</dt><dd>Biological Sciences</dd></div>
-                    <div><dt>SCHOOL</dt><dd>UC Irvine</dd></div>
-                    <div><dt>GRAD</dt><dd>June 2028</dd></div>
-                    <div><dt>GPA</dt><dd>3.686</dd></div>
-                    <div><dt>HONORS</dt><dd>Alpha Eta Mu Beta · Dean’s Honors</dd></div>
-                </dl>
-            </div>
-            <img src="assets/img/about.jpg" alt="Lillian working in the lab">
-        </div>
+                <!-- IMAGE 1 -->
 
-        <!-- Skills boxes -->
-        <h3>Technical toolkit</h3>
-        <div class="skills">
-            <div>
-                <h4>CAD and prototyping</h4>
-                <p>SolidWorks · AutoCAD · 3D printing · laser cutting · polymer casting</p>
-            </div>
-            <div>
-                <h4>Testing and characterization</h4>
-                <p>Tensile, tear, and cyclic testing · FTIR · contact angle · DMA · STA</p>
-            </div>
-            <div>
-                <h4>Manufacturing and quality</h4>
-                <p>Material inspection · inspection protocols · supplier specifications</p>
-            </div>
-            <div>
-                <h4>Biomedical research</h4>
-                <p>Biomaterials · microfluidics · mammalian cell culture · electrode and wafer fabrication</p>
-            </div>
-            <div>
-                <h4>Programming and analysis</h4>
-                <p>MATLAB · Arduino · Excel · signal processing · PCA · K-means</p>
-            </div>
-            <div>
-                <h4>Lab software</h4>
-                <p>Instron · OMNIC Paradigm</p>
-            </div>
-        </div>
-    </section>
+                <figure>
 
-    <!-- ===== LAB PHOTO GALLERY (small gallery, 4 across on desktop) ===== -->
-    <section>
-        <h2>In the lab</h2>
-        <p class="mut">Hands-on research and engineering</p>
-        <!-- Lab photos: cut/paste a <figure> block to reorder or delete -->
-        <div class="figs small">
-            <!-- Image 1 -->
-            <figure>
-                <img src="assets/img/lab-cells.jpg" alt="COUNTING CELLS" loading="lazy">
-                <figcaption>COUNTING CELLS</figcaption>
-            </figure>
-            <!-- Image 2 -->
-            <figure>
-                <img src="assets/img/lab-samples.jpg" alt="POLYMER SAMPLES" loading="lazy">
-                <figcaption>POLYMER SAMPLES</figcaption>
-            </figure>
-            <!-- Image 3 -->
-            <figure>
-                <img src="assets/img/lab-silicone.jpg" alt="SILICONE CASTING" loading="lazy">
-                <figcaption>SILICONE CASTING</figcaption>
-            </figure>
-            <!-- Image 4 -->
-            <figure>
-                <img src="assets/img/lab-angle.jpg" alt="CONTACT ANGLE MEASUREMENTS" loading="lazy">
-                <figcaption>CONTACT ANGLE MEASUREMENTS</figcaption>
-            </figure>
-            <!-- Image 5 -->
-            <figure>
-                <img src="assets/img/lab-silicone2.jpg" alt="SILICONE CASTING" loading="lazy">
-                <figcaption>SILICONE CASTING</figcaption>
-            </figure>
-            <!-- Image 6 -->
-            <figure>
-                <img src="assets/img/lab-laser.jpg" alt="LASER CUTTING" loading="lazy">
-                <figcaption>LASER CUTTING</figcaption>
-            </figure>
-        </div>
-    </section>
+                    <img
+                        src="assets/img/lab-cells.jpg"
+                        alt="Counting cells"
+                        loading="lazy"
+                    >
+
+                    <figcaption>COUNTING CELLS</figcaption>
+
+                </figure>
+
+
+                <!-- IMAGE 2 -->
+
+                <figure>
+
+                    <img
+                        src="assets/img/lab-samples.jpg"
+                        alt="Polymer samples"
+                        loading="lazy"
+                    >
+
+                    <figcaption>POLYMER SAMPLES</figcaption>
+
+                </figure>
+
+
+                <!-- IMAGE 3 -->
+
+                <figure>
+
+                    <img
+                        src="assets/img/lab-silicone.jpg"
+                        alt="Silicone casting"
+                        loading="lazy"
+                    >
+
+                    <figcaption>SILICONE CASTING</figcaption>
+
+                </figure>
+
+
+                <!-- IMAGE 4 -->
+
+                <figure>
+
+                    <img
+                        src="assets/img/lab-angle.jpg"
+                        alt="Contact angle measurements"
+                        loading="lazy"
+                    >
+
+                    <figcaption>
+                        CONTACT ANGLE MEASUREMENTS
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- IMAGE 5 -->
+
+                <figure>
+
+                    <img
+                        src="assets/img/lab-silicone2.jpg"
+                        alt="Silicone casting"
+                        loading="lazy"
+                    >
+
+                    <figcaption>SILICONE CASTING</figcaption>
+
+                </figure>
+
+
+                <!-- IMAGE 6 -->
+
+                <figure>
+
+                    <img
+                        src="assets/img/lab-laser.jpg"
+                        alt="Laser cutting"
+                        loading="lazy"
+                    >
+
+                    <figcaption>LASER CUTTING</figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- =====================================================
+         CONTACT / FOOTER
+         ===================================================== -->
+
     <footer id="contact">
+
         <h2>Contact</h2>
+
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
+
+        <p>
+
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+
+        </p>
+
         <p class="mut">Irvine, California</p>
+
     </footer>
 
 </body>
+
 </html>

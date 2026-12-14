@@ -1,661 +1,835 @@
+
 /* ============================================================
-   LILLIAN MADRID PORTFOLIO STYLES
-   Sections: variables, page basics, nav, headings, home page,
-   project pages, image galleries, video, prev/next, footer, mobile
+   LILLIAN MADRID — ENGINEERING PORTFOLIO
+   Lavender & Plum Theme
    ============================================================ */
 
-
-/* ---- COLOR + FONT VARIABLES (change colors here) ---- */
+/* ---- COLORS AND FONTS ---- */
 
 :root {
-  --bg:#faf8fc;
-  --p:#ffffff;
-  --b:#e2d9e9;
-  --t:#292033;
-  --m:#6e6379;
-  --a:#7953a0;
-  --soft:#f0eaf5;
-  --hero:#21162f;
-  --lavender:#d9c5ef;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --bg: #faf8fc;
+    --p: #ffffff;
+    --b: #e2d9e9;
+    --t: #292033;
+    --m: #6e6379;
+    --a: #7953a0;
+    --soft: #f0eaf5;
+    --hero: #21162f;
+    --lavender: #d9c5ef;
+    --white: #ffffff;
+
+    --font: Georgia, "Times New Roman", serif;
+    --mono: Georgia, "Times New Roman", serif;
 }
 
 
 /* ---- PAGE BASICS ---- */
 
-/* Makes width/padding math simpler: padding never makes a box wider than set */
 * {
-  box-sizing:border-box;
+    box-sizing: border-box;
 }
 
-/* Smooth scrolling when clicking nav links; leaves room for the sticky nav bar */
 html {
-  scroll-behavior:smooth;
-  scroll-padding-top:70px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
-/* Default text look for the whole site */
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--t);
-  font:16px/1.65 Georgia,serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--t);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
 }
 
-/* Links are purple, underlined only on hover */
 a {
-  color:var(--a);
-  text-decoration:none;
+    color: var(--a);
+    text-decoration: none;
 }
 
 a:hover {
-  text-decoration:underline;
+    text-decoration: underline;
 }
 
-/* Visible outline when navigating with the keyboard */
-a:focus-visible,video:focus-visible {
-  outline:2px solid var(--a);
-  outline-offset:3px;
+a:focus-visible,
+video:focus-visible {
+    outline: 2px solid var(--a);
+    outline-offset: 3px;
 }
 
 
-/* ---- TOP NAVIGATION BAR ---- */
+/* ---- NAVIGATION BAR ---- */
 
-/* Sticky bar that stays at the top while scrolling */
 .nav {
-  position:sticky;
-  top:0;
-  z-index:5;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px clamp(16px,5vw,56px);
-  background:#ffffff;
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--b);
-  font:500 12px var(--mono);
-  letter-spacing:.08em;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px clamp(16px, 5vw, 56px);
+    background: var(--white);
+    border-bottom: 1px solid var(--b);
+    font-size: 13px;
+    letter-spacing: .06em;
 }
 
-/* The row of links on the right (PROJECTS / ABOUT / CONTACT) */
+.nav .brand {
+    color: var(--t);
+    font-weight: bold;
+}
+
 .nav nav {
-  display:flex;
-  gap:22px;
+    display: flex;
+    gap: 24px;
 }
 
 .nav a {
-  color:var(--t);
+    color: var(--t);
 }
 
 .nav nav a {
-  color:var(--m);
+    color: var(--m);
 }
 
 .nav nav a:hover {
-  color:var(--a);
-  text-decoration:none;
+    color: var(--a);
+    text-decoration: none;
 }
 
 
-/* ---- PAGE WIDTH (centers content, max 1080px) ---- */
+/* ---- PAGE WIDTH ---- */
 
-main,footer {
-  max-width:1080px;
-  margin:0 auto;
-  padding:0 clamp(16px,5vw,32px);
+main,
+footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 5vw, 32px);
 }
 
 section {
-  padding:56px 0 8px;
+    padding: 48px 0 16px;
 }
 
 
-/* ---- HEADINGS + SMALL LABELS ---- */
+/* ---- HEADINGS ---- */
 
-/* Big project title */
 h1 {
-  font-size:clamp(38px,6vw,64px);
-  line-height:1.05;
-  margin:.2em 0;
-  letter-spacing:-.02em;
+    font-family: var(--font);
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.05;
+    margin: .2em 0;
+    letter-spacing: -.035em;
 }
 
-/* Section headings like "MY CONTRIBUTION" (small purple caps with a line under) */
 h2 {
-  font:500 13px var(--mono);
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:var(--a);
-  margin:44px 0 14px;
-  border-bottom:1px solid var(--b);
-  padding-bottom:8px;
+    font-family: var(--font);
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 500;
+    letter-spacing: -.02em;
+    color: var(--t);
+    margin: 20px 0 24px;
+    border-bottom: 1px solid var(--b);
+    padding-bottom: 12px;
 }
 
 h3 {
-  font-size:19px;
-  margin:.2em 0;
+    font-family: var(--font);
+    font-size: 21px;
+    margin: .2em 0;
 }
 
 h4 {
-  margin:0 0 4px;
-  font-size:15px;
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 8px;
 }
 
-/* The "REC-01 · ROBOTICS" tag above each project title */
 .rec {
-  font:400 12px var(--mono);
-  letter-spacing:.08em;
-  color:var(--m);
-  margin:0 0 4px;
-  text-transform:uppercase;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .09em;
+    color: var(--a);
+    margin: 0 0 8px;
+    text-transform: uppercase;
 }
 
-/* Gray text helper */
 .mut {
-  color:var(--m);
+    color: var(--m);
 }
 
 
-/* ---- HOME PAGE: hero (name + headshot) and buttons ---- */
+/* ---- HOMEPAGE HERO ---- */
 
 .hero {
-  display:grid;
-  grid-template-columns:1fr 280px;   /* text on the left, headshot on the right */
-  gap:48px;
-  align-items:center;
-  padding:48px clamp(20px,4vw,44px);
-  margin-top:24px;
-  background:var(--hero);
-  color:#ffffff;
-  border-radius:6px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: center;
+    padding: 48px 36px;
+    margin-top: 24px;
+    background-color: var(--hero);
+
+    /* Subtle engineering grid */
+    background-image:
+        linear-gradient(
+            rgba(217, 197, 239, .035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(217, 197, 239, .035) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+    color: var(--white);
+    border-radius: 6px;
+}
+
+.hero h1 {
+    color: var(--white);
+    margin-bottom: 22px;
+}
+
+.hero .rec {
+    color: var(--lavender);
+    font-size: 12px;
+    letter-spacing: .09em;
 }
 
 .hero img {
-  width:100%;
-  aspect-ratio:4/5;
-  object-fit:cover;
-  border-radius:6px;
-  border:1px solid var(--b);
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    padding: 4px;
 }
+
+
+/* ---- EMPHASIS SECTION ---- */
 
 .focus {
-  font:400 13px/1.9 var(--mono);
-  color:var(--m);
-}
-
-.focus b {
-  color:var(--a);
-  font-weight:500;
-  margin:0 8px 0 0;
-}
-
-.hero .focus {
     display: grid;
-    grid-template-columns: 65px 1fr;
-    column-gap: 15px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 14px;
     row-gap: 8px;
     align-items: start;
     text-align: left;
-    font-family: 'Georgia', serif;
+    font-family: var(--font);
     font-size: 15px;
+    line-height: 1.8;
+    color: var(--m);
+    margin: 16px 0;
 }
 
-.hero .focus b {
+.focus b {
     margin: 0;
     padding: 0;
     width: auto;
+    color: var(--a);
+    font-weight: bold;
     text-align: left;
-    font-family: 'Georgia', serif;
 }
 
-/* Purple filled button; ".ghost" = outline-only version */
+.hero .focus {
+    color: #eee7f0;
+}
+
+.hero .focus b {
+    color: var(--lavender);
+}
+
+
+/* ---- BUTTONS ---- */
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 0;
+}
+
 .btn {
-  display:inline-block;
-  padding:9px 16px;
-  margin:0 10px 10px 0;
-  border:1px solid var(--a);
-  border-radius:4px;
-  background:var(--a);
-  color:#ffffff;
-  font:500 13px var(--mono);
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid var(--a);
+    border-radius: 4px;
+    background: var(--a);
+    color: var(--white);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity .15s, background .15s;
 }
 
 .btn.ghost {
-  background:none;
-  color:var(--a);
+    background: transparent;
+    color: var(--a);
 }
 
 .btn:hover {
-  text-decoration:none;
-  opacity:.85;
+    text-decoration: none;
+    opacity: .85;
+}
+
+.hero .btn {
+    background: var(--lavender);
+    border-color: var(--lavender);
+    color: var(--hero);
+}
+
+.hero .btn.ghost {
+    background: transparent;
+    border-color: rgba(217, 197, 239, .6);
+    color: var(--white);
+}
+
+.hero .btn.ghost:hover {
+    background: rgba(217, 197, 239, .12);
 }
 
 
-/* ---- HOME PAGE: project cards ---- */
+/* ---- PROJECT CARDS ---- */
 
-/* Cards fill the row automatically (each at least 310px wide) */
 .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
-  gap:20px;
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+    gap: 20px;
 }
 
 .card {
-  display:flex;
-  flex-direction:column;
-  background:var(--p);
-  border:1px solid var(--b);
-  border-radius:6px;
-  overflow:hidden;
-  color:var(--t);
-  transition:border-color .15s;
+    display: flex;
+    flex-direction: column;
+    background: var(--p);
+    border: 1px solid var(--b);
+    border-radius: 6px;
+    overflow: hidden;
+    color: var(--t);
+    transition:
+        border-color .15s,
+        box-shadow .15s,
+        transform .15s;
 }
 
 .card:hover {
-  border-color:var(--a);
-  text-decoration:none;
+    border-color: var(--a);
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(41, 32, 51, .08);
 }
 
 .card img {
-  width:100%;
-  height:200px;
-  object-fit:cover;
-  background:#fff;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #ffffff;
+    border-bottom: 1px solid var(--b);
 }
 
-.card>div {
-  padding:16px 18px 18px;
+.card > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+}
+
+.card h3 {
+    color: var(--t);
 }
 
 .card p:not(.rec) {
-  color:var(--m);
-  font-size:14px;
-  margin:6px 0 10px;
+    color: var(--m);
+    font-size: 14px;
+    margin: 8px 0 14px;
 }
 
 .more {
-  font:500 12px var(--mono);
-  color:var(--a);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--a);
+    margin-top: auto;
 }
 
 
-/* ---- HOME PAGE: About section, quick-facts boxes, skills boxes ---- */
+/* ---- BACKGROUND / ABOUT SECTION ---- */
+
+.about {
+    background: var(--soft);
+    border: 1px solid var(--b);
+    border-left: 3px solid var(--a);
+    border-radius: 4px;
+    padding: 28px;
+    margin-top: 48px;
+}
+
+.about h2 {
+    margin-top: 0;
+}
 
 .abt {
-  display:grid;
-  grid-template-columns:1fr 300px;   /* text on the left, photo on the right */
-  gap:40px;
-  align-items:start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
+    align-items: start;
 }
 
 .abt img {
-  width:100%;
-  border-radius:6px;
-  border:1px solid var(--b);
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid var(--b);
+    background: var(--white);
+    padding: 5px;
 }
 
-/* Quick-facts boxes */
+.abt p {
+    margin: 0 0 16px;
+}
+
+.abt p.rec {
+    color: var(--a);
+}
+
+.abt p.profile-intro {
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--t);
+}
+
+
+/* ---- QUICK FACTS ---- */
+
 dl {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:10px;
-  margin:24px 0;
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 24px 0;
 }
 
 dl div {
-  background:var(--p);
-  border:1px solid var(--b);
-  border-radius:4px;
-  padding:10px 12px;
+    background: var(--white);
+    border: 1px solid var(--b);
+    border-radius: 4px;
+    padding: 12px 14px;
 }
 
 dt {
-  font:400 11px var(--mono);
-  color:var(--m);
-  letter-spacing:.08em;
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--a);
+    letter-spacing: .08em;
 }
 
 dd {
-  margin:2px 0 0;
-  font-weight:500;
-  font-size:14px;
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t);
 }
 
-/* Skills boxes */
+
+/* ---- TECHNICAL TOOLKIT ---- */
+
+.toolkit-title {
+    font-family: var(--font);
+    font-size: 28px;
+    font-weight: 500;
+    margin: 30px 0 20px;
+}
+
 .skills {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:14px;
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 14px;
 }
 
-.skills div {
-  background:var(--p);
-  border:1px solid var(--b);
-  border-radius:6px;
-  padding:14px 16px;
+.skills > div {
+    background: var(--white);
+    border: 1px solid var(--b);
+    border-radius: 5px;
+    padding: 18px;
+}
+
+.skills h4 {
+    color: var(--t);
+    margin-bottom: 12px;
 }
 
 .skills p {
-  margin:0;
-  color:var(--m);
-  font-size:14px;
+    margin: 0;
+    color: var(--m);
+    font-size: 14px;
+}
+
+.skills .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.skills .tags span {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--a);
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.4;
 }
 
 
-/* ---- PROJECT PAGES: back link, subtitle, summary, text ---- */
+/* ---- PROJECT PAGES ---- */
 
 .proj {
-  padding-bottom:40px;
+    padding-bottom: 40px;
+}
+
+.proj h1 {
+    color: var(--t);
 }
 
 .back {
-  display:inline-block;
-  margin:32px 0 28px;
-  font:500 13px var(--mono);
+    display: inline-block;
+    margin: 32px 0 28px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: bold;
 }
 
 .sub {
-  color:var(--m);
-  margin:0 0 20px;
+    color: var(--m);
+    margin: 0 0 20px;
 }
 
-/* The bigger summary paragraph under the title */
 .lead {
-  font-size:18px;
-  max-width:75ch;
+    font-size: 18px;
+    max-width: 75ch;
 }
 
-/* Keeps paragraphs and bullets from getting too wide to read comfortably */
-.proj p,.proj li {
-  max-width:75ch;
+.proj p,
+.proj li {
+    max-width: 75ch;
 }
 
 .proj ul {
-  padding-left:20px;
+    padding-left: 20px;
 }
 
 .proj li {
-  margin:6px 0;
+    margin: 6px 0;
 }
 
 
 /* ============================================================
    IMAGE GALLERIES
-   ------------------------------------------------------------
-   Add words to the gallery div's class to pick a layout.
-   Example: <div class="figs center medium">
-
-   LAYOUT WORDS (how many across + how big):
-     figs                 2 across, small          (EEG)
-     figs medium          2 across, medium         (Minerva)
-     figs large           2 across, large
-     figs three           3 across                 (Rover, EYE-Chip)
-     figs single          1 picture, extra large   (Cell Counter)
-     figs small           small gallery, about 4 across (lab photos)
-     figs small bigger    drawings gallery, about 3 across (Minerva drawings)
-
-   ALIGNMENT WORD:
-     center               puts every picture in the same size frame
-                          and centers it, so the pictures in a row
-                          line up with each other (AESOP, Polymer,
-                          Minerva). Combine with a layout word,
-                          like "figs center medium".
    ============================================================ */
 
-/* BASE GALLERY: 2 across, each picture up to 340px wide */
+/* Base gallery: two images across */
+
 .figs {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,340px));  /* 2 columns (smaller number = smaller pictures) */
-  justify-content:start;                            /* pictures start at the left edge of the page */
-  gap:18px;                                         /* space between pictures */
-  margin:28px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: start;
+    gap: 18px;
+    margin: 28px 0;
 }
 
-/* ---- LAYOUT OPTIONS (how many across + width) ---- */
 
-/* 3 across (Rover, EYE-Chip) */
+/* Three images across */
+
 .figs.three {
-  grid-template-columns:repeat(3,minmax(0,300px));
+    grid-template-columns: repeat(3, minmax(0, 300px));
 }
 
-/* 2 across, bigger pictures */
+
+/* Two larger images */
+
 .figs.large {
-  grid-template-columns:repeat(2,minmax(0,480px));
+    grid-template-columns: repeat(2, minmax(0, 480px));
 }
 
-/* 2 across, medium pictures (Minerva: 2 on top, 2 on bottom) */
+
+/* Two medium images */
+
 .figs.medium {
-  grid-template-columns:repeat(2,minmax(0,420px));
+    grid-template-columns: repeat(2, minmax(0, 420px));
 }
 
-/* ONE extra-large picture (Cell Counter overview).
-   To make it even bigger, raise 760px here and the max-height below. */
+
+/* One extra-large image */
+
 .figs.single {
-  grid-template-columns:minmax(0,760px);
+    grid-template-columns: minmax(0, 760px);
 }
 
-/* Small gallery (lab photos): as many 220px+ columns as fit */
+
+/* Small lab photo gallery */
+
 .figs.small {
-  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  gap:14px;
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: 14px;
 }
 
-/* Drawings gallery: bigger tiles, about 3 across */
+
+/* Larger drawing gallery */
+
 .figs.small.bigger {
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
 
-/* ---- INDIVIDUAL PICTURES ---- */
+
+/* Individual images */
 
 figure {
-  margin:0;
+    margin: 0;
 }
 
 figure img {
-  width:100%;
-  border:1px solid var(--b);
-  border-radius:6px;
-  background:#fff;   /* white behind pictures so transparent/odd-shaped images look clean */
-  display:block;
+    width: 100%;
+    border: 1px solid var(--b);
+    border-radius: 5px;
+    background: #ffffff;
+    display: block;
 }
 
-/* Tallest a normal picture can be (lower number = smaller pictures) */
 .figs:not(.small) img {
-  max-height:320px;
-  object-fit:contain;   /* shows the whole picture, never crops it */
+    max-height: 320px;
+    object-fit: contain;
 }
 
 .figs.large img {
-  max-height:460px;
+    max-height: 460px;
 }
 
 .figs.medium img {
-  max-height:380px;
+    max-height: 380px;
 }
 
-/* Cell Counter picture: tallest it can be (raise for an even bigger picture) */
 .figs.single img {
-  max-height:560px;
+    max-height: 560px;
 }
 
-/* Small lab photos / drawings are cropped to a neat 4:3 box */
 .figs.small img {
-  aspect-ratio:4/3;
-  object-fit:cover;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-/* ---- "CENTER" OPTION: lines up the pictures in each row ----
-   Every picture gets the SAME fixed-height frame, and the picture
-   is centered inside it. That way the two pictures in a row always
-   share the same horizontal center line, even if they have
-   different shapes. (Frame height: change 320px / 380px below.)
-   These rules come AFTER the size rules above so they win. */
+
+/* Centered image galleries */
+
 .figs.center {
-  align-items:center;       /* centers each picture's block within its row */
+    align-items: center;
 }
 
 .figs.center img {
-  height:320px;             /* fixed frame height for normal galleries */
-  object-fit:contain;       /* picture sits centered inside the frame */
+    height: 320px;
+    object-fit: contain;
 }
 
 .figs.center.medium img {
-  height:380px;             /* fixed frame height for medium galleries (Minerva) */
+    height: 380px;
 }
 
-/* Captions under pictures, and the small "cap" line under videos */
-figcaption,.cap {
-  font:400 11px var(--mono);
-  letter-spacing:.08em;
-  color:var(--m);
-  margin-top:8px;
+
+/* Image captions */
+
+figcaption,
+.cap {
+    font-family: var(--font);
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--m);
+    margin-top: 8px;
 }
 
 
 /* ---- VIDEO PLAYER ---- */
 
 video {
-  width:100%;
-  max-width:900px;
-  border:1px solid var(--b);
-  border-radius:6px;
-  background:#000;
-  display:block;
+    width: 100%;
+    max-width: 900px;
+    border: 1px solid var(--b);
+    border-radius: 6px;
+    background: #000000;
+    display: block;
 }
 
 
 /* ---- PREVIOUS / NEXT PROJECT LINKS ---- */
 
 .pn {
-  display:flex;
-  justify-content:space-between;
-  gap:16px;
-  margin-top:56px;
-  padding-top:24px;
-  border-top:1px solid var(--b);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--b);
 }
 
 .pn a {
-  display:block;
-  color:var(--t);
-  max-width:46%;
+    display: block;
+    color: var(--t);
+    max-width: 46%;
+}
+
+.pn a:hover {
+    color: var(--a);
 }
 
 .pn span {
-  display:block;
-  font:400 11px var(--mono);
-  color:var(--m);
-  letter-spacing:.08em;
+    display: block;
+    font-family: var(--font);
+    font-size: 11px;
+    color: var(--a);
+    letter-spacing: .08em;
 }
 
-/* Right-aligned "NEXT" link */
 .pn .r {
-  text-align:right;
+    text-align: right;
 }
 
 
 /* ---- FOOTER / CONTACT ---- */
 
 footer {
-  border-top:1px solid var(--b);
-  margin-top:64px;
-  padding-top:8px;
-  padding-bottom:48px;
+    background: var(--hero);
+    color: var(--white);
+    border-top: 1px solid var(--b);
+    border-radius: 6px 6px 0 0;
+    margin-top: 64px;
+    padding: 30px 36px 40px;
 }
 
 footer h2 {
-  border:0;
+    color: var(--white);
+    border: 0;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+footer a {
+    color: var(--lavender);
+}
+
+footer .mut {
+    color: #c9bfd3;
 }
 
 .links a {
-  margin-right:22px;
+    display: inline-block;
+    margin-right: 22px;
 }
 
 
-/* ---- TABLETS / NARROW WINDOWS (760px and under) ---- */
+/* ---- TABLETS AND SMALLER SCREENS ---- */
 
-@media(max-width:760px) {
-  /* Home page: stack text and photos */
-  .hero,.abt {
-    grid-template-columns:1fr;
-  }
+@media (max-width: 760px) {
 
-  .hero img {
-    max-width:260px;
-    order:-1;   /* headshot goes above the text */
-  }
+    .hero,
+    .abt {
+        grid-template-columns: 1fr;
+    }
 
-  .nav nav {
-    gap:12px;
-  }
+    .hero {
+        padding: 28px 24px;
+        gap: 24px;
+    }
 
-  .nav {
-    font-size:11px;
-  }
+    .hero img {
+        max-width: 260px;
+        order: -1;
+    }
 
-  .pn a {
-    max-width:48%;
-  }
+    .about {
+        padding: 22px;
+    }
 
-  /* 2-across galleries go 1 across (3-across galleries stay 3 across until 520px) */
-  .figs,
-  .figs.large,
-  .figs.medium,
-  .figs.single {
-    grid-template-columns:1fr;
-  }
+    .nav nav {
+        gap: 12px;
+    }
 
-  /* Small galleries (lab photos, drawings) keep their own layout */
-  .figs.small {
-    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-  }
+    .nav {
+        font-size: 11px;
+    }
 
-  /* Centered galleries: let the picture size itself on small screens */
-  .figs.center img,
-  .figs.center.medium img {
-    height:auto;
-    max-height:320px;
-  }
+    .pn a {
+        max-width: 48%;
+    }
+
+    .figs,
+    .figs.large,
+    .figs.medium,
+    .figs.single {
+        grid-template-columns: 1fr;
+    }
+
+    .figs.small {
+        grid-template-columns:
+            repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    }
+
+    .figs.center img,
+    .figs.center.medium img {
+        height: auto;
+        max-height: 320px;
+    }
 }
 
 
-/* ---- PHONES (520px and under): 3-across galleries finally go 1 across ---- */
+/* ---- PHONES ---- */
 
-@media(max-width:520px) {
-  .figs.three {
-    grid-template-columns:1fr;
-  }
+@media (max-width: 520px) {
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 24px 20px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .focus {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .figs.three {
+        grid-template-columns: 1fr;
+    }
+
+    .skills {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 24px;
+    }
 }
 
 
-/* ---- RESPECT 'REDUCE MOTION' SETTING ---- */
+/* ---- REDUCED MOTION ---- */
 
-@media(prefers-reduced-motion:reduce) {
-  * {
-    transition:none!important;
-    scroll-behavior:auto!important;
-  }
-}
+@media (prefers-reduced-motion: reduce) {
 
-* {
-    font-family: Georgia, serif !important;
-}
-
-/* ---- LIGHT PURPLE THEME: HERO AND SECTION ACCENTS ---- */
-.hero .rec, .hero .focus b { color:var(--lavender); }
-.hero .focus { color:#eee7f0; }
-.hero img { border-color:#79678b; }
-.hero .btn { background:var(--lavender); color:var(--hero); border-color:var(--lavender); }
-.hero .btn.ghost { background:transparent; color:#ffffff; }
-#about { background:var(--soft); padding:28px clamp(16px,3vw,28px); margin-top:40px; border-radius:6px; }
-#about h2 { margin-top:0; }
-h2 { font-size:clamp(24px,3vw,34px); letter-spacing:-.02em; text-transform:none; color:var(--t); }
-.card:hover { box-shadow:0 4px 18px #7953a015; }
-dt, .rec { color:var(--a); }
-footer { background:var(--soft); border-radius:6px 6px 0 0; }
-@media(max-width:520px) {
-  .grid, .skills, .figs.small, .figs.small.bigger { grid-template-columns:minmax(0,1fr); }
-  .hero { gap:24px; }
-  .hero .focus { grid-template-columns:50px minmax(0,1fr); column-gap:10px; }
-  .nav { flex-wrap:wrap; gap:10px; }
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
