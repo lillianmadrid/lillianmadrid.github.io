@@ -351,6 +351,12 @@ dd {
   grid-template-columns:repeat(2,minmax(0,480px));  /* slightly bigger pictures */
 }
 
+.figs.four {
+  grid-template-columns:repeat(4,minmax(0,1fr));  /* 4 across in one row */
+  width:min(1240px,calc(100vw - 48px));  /* a bit wider than the text column so pictures stay big */
+  margin-left:calc(50% - min(620px,calc((100vw - 48px) / 2)));  /* keeps the row centered */
+}
+
 .figs.small {
   grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:14px;
@@ -376,6 +382,9 @@ figure img {
   max-height:460px;
 }
 
+.figs.four img {
+  max-height:360px;
+}
 .figs.small img {
   aspect-ratio:4/3;
   object-fit:cover;
@@ -473,6 +482,11 @@ footer h2 {
   .figs.three,
   .figs.large {
     grid-template-columns:1fr;
+  }
+    .figs.four {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:auto;
+    margin-left:0;
   }
   
 }
