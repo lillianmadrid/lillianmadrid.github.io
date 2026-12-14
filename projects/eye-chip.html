@@ -1,3 +1,101 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EYE-Chip Optical Sensor — Lillian Madrid</title><meta name="description" content="A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillar"><meta name="theme-color" content="#0d1117"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"></head><body>
-<header class="nav"><a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a><nav><a href="../index.html#projects">PROJECTS</a><a href="../index.html#about">ABOUT</a><a href="../index.html#contact">CONTACT</a></nav></header><main class="proj"><a class="back" href="../index.html#projects">← All projects</a><p class="rec">REC-02 · MICROFLUIDICS · OPTICAL SENSING</p><h1>EYE-Chip Optical Sensor</h1><p class="sub">ENGR 7B · Feb–Mar 2025 · Team project</p><p class="lead">A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.</p><div class="figs"><figure><img src="../assets/img/eye-chip.jpg" alt="MICROFLUIDIC CHIP" loading="lazy"><figcaption>MICROFLUIDIC CHIP</figcaption></figure><figure><img src="../assets/img/eye-drawing.jpg" alt="CHIP ENGINEERING DRAWING" loading="lazy"><figcaption>CHIP ENGINEERING DRAWING</figcaption></figure><figure><img src="../assets/img/eye-enclosure.jpg" alt="OPTICAL SENSOR ENCLOSURE" loading="lazy"><figcaption>OPTICAL SENSOR ENCLOSURE</figcaption></figure></div><h2>My Contribution</h2><p>Fabricated the chip, assisted with Arduino programming, checked fluid flow, and assembled the optical sensing system, with plenty of trial and error to make sure the chip worked properly.</p><h2>Design and Fabrication</h2><ul><li><b>Chip:</b> 200 µm channel depth, 3 µL detection well, 275/400 µm channels.</li><li><b>Sensing:</b> the RGB sensor reads green emission from fluorescein excited by the LED.</li></ul><h2>Testing and Results</h2><ul><li>Four known concentrations were tested three times each, with water flushes between trials.</li><li>Calibration error was <b>3.45%</b> for the darker sample and <b>30%</b> for the lighter sample.</li></ul><h2>Limitations</h2><p>Residual moisture, light leakage, and the linear calibration model may contribute to error.</p><div class="pn"><a href="rover.html"><span>← PREV</span>Rock ’n’ Rover</a><a href="morse.html" class="r"><span>NEXT →</span>Morse Code Learning Device</a></div></main>
-<footer id="contact"><h2>Get in Touch</h2><p class="links"><a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a><a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a></p><p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p><p class="mut">Irvine, California</p></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EYE-Chip Optical Sensor — Lillian Madrid</title>
+    <meta name="description" content="A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.">
+    <meta name="theme-color" content="#0d1117">
+
+    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <header class="nav">
+        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+        <nav>
+            <a href="../index.html#projects">PROJECTS</a>
+            <a href="../index.html#about">ABOUT</a>
+            <a href="../index.html#contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="proj">
+
+    <!-- BACK LINK -->
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
+    <p class="rec">REC-02 · MICROFLUIDICS · OPTICAL SENSING</p>
+    <h1>EYE-Chip Optical Sensor</h1>
+    <p class="sub">ENGR 7B · Feb–Mar 2025 · Team project</p>
+    <p class="lead">A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.</p>
+
+    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
+    <div class="figs">
+        <!-- Image 1 -->
+        <figure>
+            <img src="../assets/img/eye-chip.jpg" alt="MICROFLUIDIC CHIP" loading="lazy">
+            <figcaption>MICROFLUIDIC CHIP</figcaption>
+        </figure>
+        <!-- Image 2 -->
+        <figure>
+            <img src="../assets/img/eye-drawing.jpg" alt="CHIP ENGINEERING DRAWING" loading="lazy">
+            <figcaption>CHIP ENGINEERING DRAWING</figcaption>
+        </figure>
+        <!-- Image 3 -->
+        <figure>
+            <img src="../assets/img/eye-enclosure.jpg" alt="OPTICAL SENSOR ENCLOSURE" loading="lazy">
+            <figcaption>OPTICAL SENSOR ENCLOSURE</figcaption>
+        </figure>
+    </div>
+
+    <!-- TEXT SECTION: My Contribution -->
+    <h2>My Contribution</h2>
+    <p>Fabricated the chip, assisted with Arduino programming, checked fluid flow, and assembled the optical sensing system, with plenty of trial and error to make sure the chip worked properly.</p>
+
+    <!-- TEXT SECTION: Design and Fabrication -->
+    <h2>Design and Fabrication</h2>
+    <ul>
+        <li><b>Chip:</b> 200 µm channel depth, 3 µL detection well, 275/400 µm channels.</li>
+        <li><b>Sensing:</b> the RGB sensor reads green emission from fluorescein excited by the LED.</li>
+    </ul>
+
+    <!-- TEXT SECTION: Testing and Results -->
+    <h2>Testing and Results</h2>
+    <ul>
+        <li>Four known concentrations were tested three times each, with water flushes between trials.</li>
+        <li>Calibration error was <b>3.45%</b> for the darker sample and <b>30%</b> for the lighter sample.</li>
+    </ul>
+
+    <!-- TEXT SECTION: Limitations -->
+    <h2>Limitations</h2>
+    <p>Residual moisture, light leakage, and the linear calibration model may contribute to error.</p>
+
+    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <div class="pn">
+        <a href="rover.html"><span>← PREV</span>Rock ’n’ Rover</a>
+        <a href="morse.html" class="r"><span>NEXT →</span>Morse Code Learning Device</a>
+    </div>
+
+    </main>
+
+    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+    <footer id="contact">
+        <h2>Get in Touch</h2>
+        <p class="links">
+            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
+            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+        </p>
+        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
+        <p class="mut">Irvine, California</p>
+    </footer>
+
+</body>
+</html>

@@ -1,40 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Automated Cell Counter and Viability — Lillian Madrid</title>
-        <meta name="description" content="MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.">
-        <meta name="theme-color" content="#0d1117">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/style.css">
-    </head>
-    <body>
-<header class="nav">
-    <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
-    <nav>
-        <a href="../index.html#projects">PROJECTS</a>
-        <a href="../index.html#about">ABOUT</a>
-        <a href="../index.html#contact">CONTACT</a>
-    </nav>
-</header>
-<main class="proj">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automated Cell Counter and Viability — Lillian Madrid</title>
+    <meta name="description" content="MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.">
+    <meta name="theme-color" content="#0d1117">
+
+    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <header class="nav">
+        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+        <nav>
+            <a href="../index.html#projects">PROJECTS</a>
+            <a href="../index.html#about">ABOUT</a>
+            <a href="../index.html#contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <main class="proj">
+
+    <!-- BACK LINK -->
     <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
     <p class="rec">REC-07 · IMAGE PROCESSING · MATLAB</p>
     <h1>Automated Cell Counter and Viability</h1>
     <p class="sub">BME 130 · Dec 2026 · Team project</p>
     <p class="lead">MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.</p>
+
+    <!-- MAIN IMAGES: shown 2 across. Cut/paste a <figure> block to reorder or delete it. Class "center" vertically centers each row. -->
     <div class="figs">
+        <!-- Image 1 -->
         <figure>
             <img src="../assets/img/cell-overview.jpg" alt="PROJECT OVERVIEW" loading="lazy">
             <figcaption>PROJECT OVERVIEW</figcaption>
         </figure>
     </div>
+
+    <!-- TEXT SECTION: My Contribution -->
     <h2>My Contribution</h2>
     <p>Helped write the preliminary MATLAB code, ran exploratory testing and troubleshooting, and wrote and presented the project summary covering methodology, validation, applications, and limitations.</p>
+
+    <!-- TEXT SECTION: Methodology -->
     <h2>Methodology</h2>
     <ul>
         <li>Pipeline: Difference of Gaussians filtering, grid suppression, adaptive thresholds, watershed segmentation, intensity and geometry classification, and boundary exclusion.</li>
-        <li><b>Output:</b> live count, dead count, and viability = live / (live + dead) × 100%.</li></ul><h2>Testing and Validation</h2><ul><li>25 evaluation images (16 lab, 9 external) and two cell types.</li><li>Nested cross-validation tuned six parameters, with MAE and RMSE comparing predicted counts against reference counts.</li></ul><h2>Team</h2><p>Eve Wang, Breanne De La Pena, Lillian Madrid, Madeline Chu, Maryam Alfares, and Elvira Solano.</p><h2>Video Demonstration</h2><video controls preload="metadata" poster="../assets/img/cell-counter-demo-poster.jpg"><source src="../assets/video/cell-counter-demo.mp4" type="video/mp4"></video><p class="cap">Project demonstration.</p><div class="pn"><a href="aesop.html"><span>← PREV</span>Parallel AESOP Cell Engineering</a><a href="polymer.html" class="r"><span>NEXT →</span>Polymer Sterilization Research</a></div></main>
-<footer id="contact"><h2>Get in Touch</h2><p class="links"><a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a><a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a></p><p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p><p class="mut">Irvine, California</p></footer></body></html>
+        <li><b>Output:</b> live count, dead count, and viability = live / (live + dead) × 100%.</li>
+    </ul>
+
+    <!-- TEXT SECTION: Testing and Validation -->
+    <h2>Testing and Validation</h2>
+    <ul>
+        <li>25 evaluation images (16 lab, 9 external) and two cell types.</li>
+        <li>Nested cross-validation tuned six parameters, with MAE and RMSE comparing predicted counts against reference counts.</li>
+    </ul>
+
+    <!-- TEXT SECTION: Team -->
+    <h2>Team</h2>
+    <p>Eve Wang, Breanne De La Pena, Lillian Madrid, Madeline Chu, Maryam Alfares, and Elvira Solano.</p>
+
+    <!-- VIDEO: file is assets/video/cell-counter-demo.mp4, preview picture is assets/img/cell-counter-demo-poster.jpg -->
+    <h2>Video Demonstration</h2>
+    <video controls preload="metadata" poster="../assets/img/cell-counter-demo-poster.jpg">
+        <source src="../assets/video/cell-counter-demo.mp4" type="video/mp4">
+    </video>
+    <p class="cap">Project demonstration.</p>
+
+    <!-- PREVIOUS / NEXT PROJECT LINKS -->
+    <div class="pn">
+        <a href="aesop.html"><span>← PREV</span>Parallel AESOP Cell Engineering</a>
+        <a href="polymer.html" class="r"><span>NEXT →</span>Polymer Sterilization Research</a>
+    </div>
+
+    </main>
+
+    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+    <footer id="contact">
+        <h2>Get in Touch</h2>
+        <p class="links">
+            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
+            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+        </p>
+        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
+        <p class="mut">Irvine, California</p>
+    </footer>
+
+</body>
+</html>
