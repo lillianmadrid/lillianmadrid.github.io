@@ -9,11 +9,11 @@
 
 :root {
   --bg:#0d1117;   /* page background (dark navy) */
-  --p:#161b22;    /* panel / card background */
-  --b:#30363d;    /* border color */
-  --t:#e6edf3;    /* main text color */
-  --m:#8b949e;    /* muted (gray) text color */
-  --a:#3fb9a5;    /* accent color (teal) */
+  --p:#1a1622;    /* panel / card background */
+  --b:#3a303d;    /* border color */
+  --t:#f0e6f3;    /* main text color */
+  --m:#968b9e;    /* muted (gray) text color */
+  --a:#453b53;    /* accent color (teal) */
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;  /* font for small labels */
 }
 
