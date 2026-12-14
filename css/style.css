@@ -633,3 +633,7 @@ footer h2 {
     scroll-behavior:auto!important;
   }
 }
+
+* {
+    font-family: Georgia, serif !important;
+}
