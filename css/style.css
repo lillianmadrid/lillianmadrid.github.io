@@ -39,7 +39,7 @@ body {
   font:16px/1.65 Georgia,system-ui,serif;
 }
 
-/* Links are teal, underlined only on hover */
+/* Links are purple, underlined only on hover */
 a {
   color:var(--a);
   text-decoration:none;
@@ -117,7 +117,7 @@ h1 {
   letter-spacing:-.02em;
 }
 
-/* Section headings like "MY CONTRIBUTION" (small teal caps with a line under) */
+/* Section headings like "MY CONTRIBUTION" (small purple caps with a line under) */
 h2 {
   font:500 13px var(--mono);
   letter-spacing:.1em;
@@ -205,7 +205,7 @@ h4 {
     font-family: 'Georgia', serif;
 }
 
-/* Teal filled button; ".ghost" = outline-only version */
+/* Purple filled button; ".ghost" = outline-only version */
 .btn {
   display:inline-block;
   padding:9px 16px;
@@ -213,7 +213,7 @@ h4 {
   border:1px solid var(--a);
   border-radius:4px;
   background:var(--a);
-  color:#06201b;
+  color:#160620;
   font:500 13px var(--mono);
 }
 
