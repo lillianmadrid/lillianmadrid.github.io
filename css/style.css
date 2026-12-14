@@ -1,21 +1,21 @@
 
 /* ============================================================
    LILLIAN MADRID — ENGINEERING PORTFOLIO
-   Lavender & Plum Theme
+   Espresso & Cream Theme
    ============================================================ */
 
 /* ---- COLORS AND FONTS ---- */
 
 :root {
-    --bg: #faf8fc;
+    --bg: #fcfaf6;
     --p: #ffffff;
-    --b: #e2d9e9;
-    --t: #292033;
-    --m: #6e6379;
-    --a: #7953a0;
-    --soft: #f0eaf5;
-    --hero: #21162f;
-    --lavender: #d9c5ef;
+    --b: #e2d8cd;
+    --t: #382e28;
+    --m: #786b61;
+    --a: #896447;
+    --soft: #f1e9df;
+    --hero: #382b25;
+    --lavender: #e9d1b7;
     --white: #ffffff;
 
     --font: Georgia, "Times New Roman", serif;
@@ -174,14 +174,15 @@ h4 {
     background-color: var(--hero);
 
     /* Subtle engineering grid */
+
     background-image:
         linear-gradient(
-            rgba(217, 197, 239, .035) 1px,
+            rgba(233, 209, 183, .035) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(217, 197, 239, .035) 1px,
+            rgba(233, 209, 183, .035) 1px,
             transparent 1px
         );
 
@@ -237,7 +238,7 @@ h4 {
 }
 
 .hero .focus {
-    color: #eee7f0;
+    color: #f1e9df;
 }
 
 .hero .focus b {
@@ -285,12 +286,12 @@ h4 {
 
 .hero .btn.ghost {
     background: transparent;
-    border-color: rgba(217, 197, 239, .6);
+    border-color: rgba(233, 209, 183, .6);
     color: var(--white);
 }
 
 .hero .btn.ghost:hover {
-    background: rgba(217, 197, 239, .12);
+    background: rgba(233, 209, 183, .12);
 }
 
 
@@ -321,7 +322,7 @@ h4 {
     border-color: var(--a);
     text-decoration: none;
     transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(41, 32, 51, .08);
+    box-shadow: 0 5px 18px rgba(56, 46, 40, .08);
 }
 
 .card img {
@@ -724,7 +725,7 @@ footer a {
 }
 
 footer .mut {
-    color: #c9bfd3;
+    color: #d4c4b5;
 }
 
 .links a {
