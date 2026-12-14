@@ -10,7 +10,7 @@
 :root {
   --bg:#140f1a;   /* page background (dark purple) */ 
   --p:#22172c;    /* panel / card background (lighter dark purple) */ 
-  --b:#473758;    /* border color (light purple) */
+  --b:#22172c;    /* border color (same) */
   --t:#eee7f0;    /* main text color (white purple) */
   --m:#968b9e;    /* muted (gray-purple) text color */
   --a:#473758;    /* accent color (light purple) */
