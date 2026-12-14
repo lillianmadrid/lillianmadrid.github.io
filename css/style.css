@@ -186,6 +186,22 @@ h4 {
   margin-left:16px;
 }
 
+.hero .focus {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    column-gap: 15px;
+    row-gap: 8px;
+    align-items: start;
+    text-align: left;
+}
+
+.hero .focus b {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    text-align: left;
+}
+
 /* Teal filled button; ".ghost" = outline-only version */
 .btn {
   display:inline-block;
