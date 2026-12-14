@@ -337,13 +337,18 @@ dd {
 
 .figs {
   display:grid;
-  grid-template-columns:repeat(2,1fr);
+  grid-template-columns:repeat(2,minmax(0,340px));  /* 2 across, each up to 340px wide */
+  justify-content:start;
   gap:18px;
   margin:28px 0;
 }
 
-.figs.center {
-  align-items:center;
+.figs.three {
+  grid-template-columns:repeat(3,minmax(0,300px));  /* 3 across */
+}
+
+.figs.large {
+  grid-template-columns:repeat(2,minmax(0,480px));  /* slightly bigger pictures */
 }
 
 .figs.small {
@@ -363,9 +368,12 @@ figure img {
   display:block;
 }
 
-.figs:not(.small) img {
+.figs.small.bigger {
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));  /* bigger drawings */
+}
+
+.figs.large img {
   max-height:460px;
-  object-fit:contain;
 }
 
 .figs.small img {
@@ -461,9 +469,12 @@ footer h2 {
   }
 
   /* main images go 1 across on phones (small galleries keep their own layout) */
-  .figs {
+ .figs,
+  .figs.three,
+  .figs.large {
     grid-template-columns:1fr;
   }
+  
 }
 
 /* ---- RESPECT 'REDUCE MOTION' SETTING ---- */
