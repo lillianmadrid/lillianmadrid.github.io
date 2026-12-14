@@ -8,8 +8,8 @@
 /* ---- COLOR + FONT VARIABLES (change colors here) ---- */
 
 :root {
-  --bg:#1c1424;   /* page background (dark purple) */
-  --p:#140f1a;    /* panel / card background */
+  --bg:#140f1a;   /* page background (dark purple) */ 
+  --p:#1c1424;    /* panel / card background */ 
   --b:#473758;    /* border color */
   --t:#f0e6f3;    /* main text color */
   --m:#968b9e;    /* muted (gray) text color */
