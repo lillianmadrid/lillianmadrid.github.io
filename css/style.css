@@ -8,12 +8,12 @@
 /* ---- COLOR + FONT VARIABLES (change colors here) ---- */
 
 :root {
-  --bg:#0d1117;   /* page background (dark navy) */
-  --p:#1a1622;    /* panel / card background */
-  --b:#3a303d;    /* border color */
+  --bg:#1c1424;   /* page background (dark purple) */
+  --p:#140f1a;    /* panel / card background */
+  --b:#473758;    /* border color */
   --t:#f0e6f3;    /* main text color */
   --m:#968b9e;    /* muted (gray) text color */
-  --a:#453b53;    /* accent color (teal) */
+  --a:#473758;    /* accent color (teal) */
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;  /* font for small labels */
 }
 
