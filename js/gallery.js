@@ -1,134 +1,147 @@
 
 // ============================================================
-// PORTFOLIO IMAGE GALLERY
-// ============================================================
+// LILLIAN MADRID — ENGINEERING PORTFOLIO
+// Shared image gallery and zoom viewer
 //
-// I use this script across the homepage and all project pages
-// so that I only have to maintain one image viewer.
+// This script handles the enlarged images on:
+//   1. Individual engineering project pages
+//   2. The homepage Design Gallery
+//   3. The homepage In the Lab section
 //
-// The viewer allows visitors to:
-// - Click on a gallery image to enlarge it
-// - Zoom in on CAD models and engineering drawings
-// - Move between images without leaving the viewer
-// - Read the original image captions
-// - Navigate using their keyboard
-// - Close the viewer and return to the original image
-//
-// The appearance of the viewer is controlled in css/style.css.
-// This file handles its functionality and user interactions.
-//
+// Keeping everything in one JavaScript file makes it easier
+// to update the viewer without editing every project page.
 // ============================================================
 
-
-// Keep everything inside this function so the variables do not
-// interfere with other JavaScript that I might add later.
 (() => {
 
     // --------------------------------------------------------
-    // 1. FIND THE IMAGES THAT SHOULD BE CLICKABLE
+    // 1. FIND THE GALLERY IMAGES
     // --------------------------------------------------------
 
-    // Only select images that belong to an actual gallery.
-    //
-    // .proj .figs:
-    // Images on individual engineering project pages.
-    //
-    // #lab .figs:
-    // Laboratory photographs on the homepage.
-    //
-    // #design-gallery .figs:
-    // CAD models and engineering drawings on the homepage.
-    //
-    // I intentionally leave the headshot and homepage project
-    // thumbnails alone. Project thumbnails already link to
-    // their corresponding project pages.
+    // Only select images that belong to the actual galleries.
+    // The homepage project cards and headshot are intentionally
+    // excluded because they serve a different purpose.
 
     const images = [
         ...document.querySelectorAll(
-            '.proj .figs img, ' +
-            '#lab .figs img, ' +
-            '#design-gallery .figs img'
+            '.proj .figs img, #lab .figs img, #design-gallery .figs img'
         )
     ];
 
-    // There is no reason to create an image viewer if the
-    // current page does not contain any gallery images.
+    // If a page does not contain a gallery, there is no reason
+    // to create an image viewer or attach extra event listeners.
+
     if (!images.length) return;
 
 
     // --------------------------------------------------------
-    // 2. CREATE THE IMAGE VIEWER
+    // 2. ZOOM SETTINGS
     // --------------------------------------------------------
 
-    // A native HTML dialog works well here because the browser
-    // already handles modal behavior, keyboard focus and Escape.
+    // 100% represents the image fitted inside the viewer.
+    // It does not necessarily represent its original pixel size.
     //
-    // Creating the dialog through JavaScript also means I do
-    // not need to copy the viewer's HTML into every project.
+    // I chose 500% as the maximum so visitors can inspect small
+    // details in CAD drawings, graphs and engineering figures.
+
+    const MIN_ZOOM = 100;
+    const MAX_ZOOM = 500;
+    const ZOOM_STEP = 25;
+
+
+    // --------------------------------------------------------
+    // 3. CREATE THE IMAGE VIEWER
+    // --------------------------------------------------------
+
+    // Instead of adding the same viewer HTML to every page,
+    // create it once whenever this script loads.
+    //
+    // A native dialog also provides built-in support for
+    // keyboard focus and closing the viewer with Escape.
 
     const dialog = document.createElement('dialog');
 
-    // This class connects the dialog to its styles in style.css.
     dialog.className = 'image-viewer';
 
-    // Give the dialog an accessible name for screen readers.
     dialog.setAttribute(
         'aria-label',
-        'Enlarged project image'
+        'Enlarged gallery image'
     );
 
-
-    // --------------------------------------------------------
-    // VIEWER CONTENT AND TOOLBAR
-    // --------------------------------------------------------
-
-    // The toolbar contains six controls:
-    //
-    // prev  = previous image
-    // next  = next image
-    // out   = decrease zoom
-    // in    = increase zoom
-    // reset = fit the image back inside the viewer
-    // close = close the entire viewer
-    //
-    // Each button has a data-act attribute that identifies
-    // which action it should perform.
-    //
-    // Keeping the controls together makes it easier to add
-    // or rearrange buttons later.
+    // The toolbar contains both image navigation and zoom
+    // controls. The slider and number input will stay in sync
+    // regardless of which control the visitor uses.
 
     dialog.innerHTML = `
         <div class="viewer-toolbar">
 
             <button
+                type="button"
                 data-act="prev"
                 aria-label="Previous image">
                 ←
             </button>
 
             <button
+                type="button"
                 data-act="next"
                 aria-label="Next image">
                 →
             </button>
 
             <button
+                type="button"
                 data-act="out"
                 aria-label="Zoom out">
                 −
             </button>
 
+            <div class="viewer-zoom-controls">
+
+                <input
+                    class="zoom-slider"
+                    type="range"
+                    min="${MIN_ZOOM}"
+                    max="${MAX_ZOOM}"
+                    step="5"
+                    value="100"
+                    aria-label="Image zoom percentage"
+                >
+
+                <div class="zoom-percentage">
+
+                    <input
+                        class="zoom-number"
+                        type="number"
+                        min="${MIN_ZOOM}"
+                        max="${MAX_ZOOM}"
+                        step="5"
+                        value="100"
+                        aria-label="Enter zoom percentage"
+                    >
+
+                    <span>%</span>
+
+                </div>
+
+            </div>
+
             <button
+                type="button"
                 data-act="in"
                 aria-label="Zoom in">
                 +
             </button>
 
-            <button data-act="reset">
+            <button
+                type="button"
+                data-act="reset"
+                aria-label="Fit image to viewer">
                 Fit
             </button>
 
             <button
+                type="button"
                 data-act="close"
                 aria-label="Close image">
                 ✕
@@ -144,435 +157,550 @@
             class="viewer-caption"
             aria-live="polite">
         </p>
+
+        <p class="viewer-help">
+            Drag the slider or enter a zoom percentage.
+            Scroll over the image to zoom.
+            Press Esc to close.
+        </p>
     `;
 
-    // The viewer-stage is the area where the enlarged image
-    // appears. Its CSS allows scrolling when an image is
-    // larger than the available viewing area.
-    //
-    // The caption uses aria-live so screen readers can announce
-    // updated captions when visitors switch between images.
+    // Add the finished viewer to the page.
+    // It remains hidden until showModal() is called.
 
     document.body.append(dialog);
 
 
     // --------------------------------------------------------
-    // 3. STORE REFERENCES TO THE VIEWER ELEMENTS
+    // 4. STORE REFERENCES TO THE VIEWER ELEMENTS
     // --------------------------------------------------------
 
-    // Save these elements once instead of repeatedly searching
-    // through the document every time a button is pressed.
+    // Store these elements once so we do not have to search
+    // through the HTML every time the zoom level changes.
 
     const stage = dialog.querySelector('.viewer-stage');
-
     const viewerImage = stage.querySelector('img');
 
     const caption = dialog.querySelector('.viewer-caption');
 
+    const zoomSlider = dialog.querySelector('.zoom-slider');
+    const zoomNumber = dialog.querySelector('.zoom-number');
+
+    const previousButton = dialog.querySelector(
+        '[data-act="prev"]'
+    );
+
+    const nextButton = dialog.querySelector(
+        '[data-act="next"]'
+    );
+
+    const closeButton = dialog.querySelector(
+        '[data-act="close"]'
+    );
+
 
     // --------------------------------------------------------
-    // 4. KEEP TRACK OF THE CURRENT VIEWER STATE
+    // 5. KEEP TRACK OF THE CURRENT IMAGE
     // --------------------------------------------------------
 
-    // The active group contains images from the same section.
-    // For example, opening a lab photo should not also cycle
-    // through the engineering drawings on the homepage.
+    // The group contains images from the current project
+    // or homepage gallery, rather than the entire website.
+
     let group = [];
 
-    // The index identifies the image currently being displayed.
-    // JavaScript starts counting at zero, so index 0 is the
-    // first image in the active gallery.
+    // JavaScript arrays start at zero, so index 0 is the
+    // first image in the current gallery.
+
     let index = 0;
 
-    // A scale of 1 means the image fits inside the viewer.
-    // Larger values represent increasing levels of zoom.
-    let scale = 1;
+    // Every newly opened image starts at the fitted size.
+
+    let zoom = MIN_ZOOM;
 
     // Remember which thumbnail opened the viewer so keyboard
-    // focus can return to it when the viewer closes.
-    let trigger;
+    // focus can return to that exact image when it closes.
+
+    let trigger = null;
 
 
     // --------------------------------------------------------
-    // 5. FIT AN IMAGE INSIDE THE VIEWER
+    // 6. CALCULATE THE FITTED IMAGE SIZE
     // --------------------------------------------------------
 
-    function fit() {
+    function resizeImage() {
 
-        // Reset any zoom applied to the previous image.
-        scale = 1;
+        // Wait until the image has loaded before trying to
+        // calculate its dimensions.
 
-        // Recalculate the displayed image dimensions.
-        resize();
-    }
+        if (!viewerImage.naturalWidth ||
+            !viewerImage.naturalHeight) {
+            return;
+        }
 
+        // Leave a small amount of breathing room between
+        // the image and the edges of the viewing area.
 
-    // --------------------------------------------------------
-    // 6. CALCULATE THE DISPLAYED IMAGE SIZE
-    // --------------------------------------------------------
+        const availableWidth = Math.max(
+            1,
+            stage.clientWidth - 24
+        );
 
-    function resize() {
+        const availableHeight = Math.max(
+            1,
+            stage.clientHeight - 24
+        );
 
-        // Leave a little space around the image so it does not
-        // sit directly against the edges of the viewer.
-        const availableWidth = stage.clientWidth - 24;
-        const availableHeight = stage.clientHeight - 24;
+        // Preserve the original width-to-height ratio.
+        // This prevents engineering drawings from becoming
+        // stretched or distorted when enlarged.
 
-        // Use the original image dimensions to calculate its
-        // aspect ratio. This prevents photographs and drawings
-        // from becoming stretched or distorted.
-        //
-        // The fallback of 1 avoids dividing by zero if the
-        // image has not finished loading yet.
         const aspectRatio =
             viewerImage.naturalWidth /
-            (viewerImage.naturalHeight || 1);
+            viewerImage.naturalHeight;
 
-        // Calculate the width that would allow the image to fit
-        // within the available vertical space.
-        const widthBasedOnHeight =
-            availableHeight * aspectRatio;
+        // Choose the smaller of the two possible widths
+        // so the complete image fits at 100% zoom.
 
-        // Choose the smaller width so the image initially fits
-        // both horizontally and vertically.
         const fittedWidth = Math.min(
             availableWidth,
-            widthBasedOnHeight
+            availableHeight * aspectRatio
         );
 
-        // Apply the current zoom level.
-        //
-        // Math.max prevents the calculated width from becoming
-        // zero or negative during loading or window resizing.
-        const displayedWidth = Math.max(
-            1,
-            fittedWidth * scale
-        );
+        // Convert the percentage into a scale multiplier.
+        // For example, 200% is twice the fitted width.
 
-        viewerImage.style.width = displayedWidth + 'px';
+        const displayedWidth =
+            fittedWidth * (zoom / 100);
+
+        viewerImage.style.width =
+            `${displayedWidth}px`;
+
+        viewerImage.style.height = 'auto';
     }
 
 
     // --------------------------------------------------------
-    // 7. DISPLAY THE SELECTED IMAGE
+    // 7. UPDATE THE ZOOM LEVEL
     // --------------------------------------------------------
 
-    function show() {
+    function setZoom(value) {
 
-        // Get the image at the current position in the gallery.
+        // Convert the input into a number because HTML input
+        // elements normally return their values as strings.
+
+        const requestedZoom = Number(value);
+
+        // Ignore invalid values instead of breaking the viewer.
+
+        if (!Number.isFinite(requestedZoom)) return;
+
+        // Prevent the visitor from zooming below 100%
+        // or above the maximum supported percentage.
+
+        zoom = Math.round(
+            Math.min(
+                MAX_ZOOM,
+                Math.max(MIN_ZOOM, requestedZoom)
+            )
+        );
+
+        // Remember the approximate center of the current view.
+        // This helps the image stay in a similar position
+        // when the visitor changes its magnification.
+
+        const centerX =
+            (stage.scrollLeft + stage.clientWidth / 2) /
+            Math.max(stage.scrollWidth, 1);
+
+        const centerY =
+            (stage.scrollTop + stage.clientHeight / 2) /
+            Math.max(stage.scrollHeight, 1);
+
+        // Update both controls so they always display
+        // the same percentage.
+
+        zoomSlider.value = zoom;
+        zoomNumber.value = zoom;
+
+        resizeImage();
+
+        // Restore the approximate viewing position after
+        // the image has changed size.
+
+        stage.scrollLeft =
+            centerX * stage.scrollWidth -
+            stage.clientWidth / 2;
+
+        stage.scrollTop =
+            centerY * stage.scrollHeight -
+            stage.clientHeight / 2;
+    }
+
+
+    // --------------------------------------------------------
+    // 8. RESET THE IMAGE TO ITS FITTED SIZE
+    // --------------------------------------------------------
+
+    function fitImage() {
+
+        setZoom(MIN_ZOOM);
+
+        // Reset scrolling so the visitor sees the full image
+        // instead of remaining in a previously enlarged area.
+
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+    }
+
+
+    // --------------------------------------------------------
+    // 9. DISPLAY THE SELECTED IMAGE
+    // --------------------------------------------------------
+
+    function showImage() {
+
         const item = group[index];
 
-        // Reuse the original image file rather than creating
-        // a separate enlarged copy of every photograph.
-        viewerImage.src = item.src;
+        if (!item) return;
 
-        // Preserve the original alternative text for accessibility.
+        // Reuse the original image file and its alternative
+        // text instead of creating duplicate image assets.
+
+        viewerImage.src = item.currentSrc || item.src;
         viewerImage.alt = item.alt;
 
-        // Look for the caption belonging to this particular
-        // image. Each gallery image is contained in a figure.
-        const figure = item.closest('figure');
+        // Use the original figure caption whenever possible.
+        // If there is no caption, use the image's alt text.
 
-        const originalCaption = figure
+        const originalCaption = item
+            .closest('figure')
             ?.querySelector('figcaption')
             ?.textContent.trim();
 
-        // If the image does not have a figcaption, use its
-        // alternative text instead.
-        const captionText = originalCaption || item.alt;
+        const imageDescription =
+            originalCaption || item.alt || 'Gallery image';
 
-        // Add an image counter, such as "2 / 4", so visitors
-        // know where they are within the current gallery.
-        //
-        // Add 1 because the internal index starts at zero.
+        // Include the image number so visitors know where
+        // they are within the current gallery.
+
         caption.textContent =
-            captionText +
-            ' · ' +
-            (index + 1) +
-            ' / ' +
-            group.length;
+            `${imageDescription} · ${index + 1} / ${group.length}`;
 
-        // Each new image should start at its fitted size.
-        // This avoids carrying zoom over from another image.
-        fit();
+        // Navigation is unnecessary for single-image galleries.
+
+        previousButton.disabled = group.length <= 1;
+        nextButton.disabled = group.length <= 1;
+
+        // Each new image should start at its fitted size,
+        // even if the previous image was highly magnified.
+
+        fitImage();
     }
 
 
-    // --------------------------------------------------------
-    // 8. HANDLE IMAGE LOADING AND WINDOW RESIZING
-    // --------------------------------------------------------
+    // Recalculate the fitted size once the image finishes
+    // loading and its original dimensions become available.
 
-    // The original image dimensions may not be available until
-    // the file has loaded. Fit the image again once it is ready.
-    viewerImage.addEventListener('load', fit);
+    viewerImage.addEventListener('load', fitImage);
 
-    // Recalculate the image size when the browser window changes.
-    // This is particularly useful on smaller screens or when
-    // a phone is rotated between portrait and landscape.
+    // Keep the image responsive if the browser window changes
+    // size or a visitor rotates their phone.
+
     window.addEventListener('resize', () => {
 
-        // Only resize the image when the viewer is actually open.
         if (dialog.open) {
-            resize();
+            resizeImage();
         }
+
     });
 
 
     // --------------------------------------------------------
-    // 9. HANDLE TOOLBAR ACTIONS
+    // 10. CONNECT THE SLIDER AND NUMBER INPUT
     // --------------------------------------------------------
 
-    // All toolbar buttons use this same function.
-    // Keeping the actions in one place also allows the keyboard
-    // shortcuts to reuse the exact same functionality.
+    // The input event fires continuously while the slider
+    // moves, giving the visitor a live zoom preview.
 
-    function action(selectedAction) {
+    zoomSlider.addEventListener('input', () => {
 
-        // CLOSE THE VIEWER
-        // The dialog's close event handles the remaining cleanup.
-        if (selectedAction === 'close') {
-            dialog.close();
+        setZoom(zoomSlider.value);
+
+    });
+
+    // Wait until the visitor finishes typing a percentage
+    // before applying it. This makes entering numbers like
+    // 250 easier without immediately resetting partial input.
+
+    zoomNumber.addEventListener('change', () => {
+
+        if (zoomNumber.value.trim() === '') {
+            zoomNumber.value = zoom;
+            return;
         }
 
+        setZoom(zoomNumber.value);
 
-        // MOVE TO THE PREVIOUS OR NEXT IMAGE
-        if (
-            selectedAction === 'prev' ||
-            selectedAction === 'next'
-        ) {
+    });
 
-            // Moving backward subtracts one from the index.
-            // Moving forward adds one.
-            const direction =
-                selectedAction === 'prev' ? -1 : 1;
+    // Allow Enter to confirm a manually entered percentage.
 
-            // The modulo operator (%) allows the gallery to
-            // wrap around instead of stopping at either end.
-            //
-            // Previous from the first image opens the last image.
-            // Next from the last image opens the first image.
-            index = (
-                index +
-                direction +
-                group.length
-            ) % group.length;
+    zoomNumber.addEventListener('keydown', event => {
 
-            show();
+        if (event.key === 'Enter') {
+
+            event.preventDefault();
+
+            if (zoomNumber.value.trim() !== '') {
+                setZoom(zoomNumber.value);
+            }
+
+            zoomNumber.blur();
         }
 
-
-        // ZOOM IN OR OUT
-        if (
-            selectedAction === 'in' ||
-            selectedAction === 'out'
-        ) {
-
-            // Each zoom-in click increases the scale by 40%.
-            // Zooming out reverses that same multiplication.
-            //
-            // This is useful for inspecting small dimensions,
-            // annotations and details in engineering drawings.
-            const zoomFactor =
-                selectedAction === 'in'
-                    ? 1.4
-                    : 1 / 1.4;
-
-            // Limit zoom to between 1x and 5x the fitted size.
-            // Change 5 here if I ever want a higher zoom limit.
-            scale = Math.min(
-                5,
-                Math.max(1, scale * zoomFactor)
-            );
-
-            resize();
-        }
+    });
 
 
-        // RESET THE IMAGE TO ITS ORIGINAL FITTED SIZE
-        if (selectedAction === 'reset') {
-            fit();
+    // --------------------------------------------------------
+    // 11. MOUSE-WHEEL ZOOM
+    // --------------------------------------------------------
+
+    // Scrolling upward over the image increases magnification.
+    // Scrolling downward decreases it.
+    //
+    // Shift + scroll retains normal browser scrolling, which
+    // is useful when moving around a highly enlarged drawing.
+
+    stage.addEventListener('wheel', event => {
+
+        if (!dialog.open || event.shiftKey) return;
+
+        // Prevent the default scrolling behavior because
+        // this particular wheel movement controls zoom.
+
+        event.preventDefault();
+
+        const direction = event.deltaY < 0 ? 1 : -1;
+
+        setZoom(zoom + direction * 10);
+
+    }, { passive: false });
+
+
+    // --------------------------------------------------------
+    // 12. HANDLE TOOLBAR BUTTONS
+    // --------------------------------------------------------
+
+    // Keep all toolbar actions in one function.
+    // The keyboard shortcuts can reuse this same function
+    // rather than repeating the zoom and navigation logic.
+
+    function handleAction(action) {
+
+        switch (action) {
+
+            case 'close':
+
+                dialog.close();
+                break;
+
+            case 'prev':
+
+                if (group.length > 1) {
+
+                    // Adding the group length prevents
+                    // negative array indices.
+
+                    index =
+                        (index - 1 + group.length) %
+                        group.length;
+
+                    showImage();
+                }
+
+                break;
+
+            case 'next':
+
+                if (group.length > 1) {
+
+                    // Return to the first image after
+                    // reaching the end of the gallery.
+
+                    index =
+                        (index + 1) % group.length;
+
+                    showImage();
+                }
+
+                break;
+
+            case 'in':
+
+                setZoom(zoom + ZOOM_STEP);
+                break;
+
+            case 'out':
+
+                setZoom(zoom - ZOOM_STEP);
+                break;
+
+            case 'reset':
+
+                fitImage();
+                break;
         }
     }
 
 
     // --------------------------------------------------------
-    // 10. MAKE EACH GALLERY IMAGE CLICKABLE
+    // 13. MAKE THE ORIGINAL GALLERY IMAGES CLICKABLE
     // --------------------------------------------------------
-
-    // Wrap every gallery image in a real HTML button.
-    //
-    // Using buttons instead of click events directly on images
-    // allows visitors to open the viewer using Tab and Enter,
-    // even if they are not using a mouse.
 
     images.forEach(item => {
 
+        // Wrap each thumbnail in a real button rather than
+        // attaching a click event directly to the image.
+        //
+        // This allows visitors using a keyboard to reach
+        // the image and open it with Enter or Space.
+
         const button = document.createElement('button');
 
-        // This class adds the zoom cursor and the small plus
-        // symbol defined in the shared stylesheet.
         button.className = 'image-zoom';
-
-        // Prevent the button from accidentally submitting a
-        // form if the gallery is placed inside one later.
         button.type = 'button';
 
-        // Describe what the button does to screen readers.
         button.setAttribute(
             'aria-label',
-            'Enlarge ' + item.alt
+            `Enlarge ${item.alt || 'gallery image'}`
         );
 
-        // Insert the button where the original image was.
+        // Move the existing image inside the new button.
+        // The original figure caption remains untouched.
+
         item.before(button);
-
-        // Move the existing image inside the button.
-        // The image source, alt text and figure remain intact.
         button.append(item);
-
-
-        // ----------------------------------------------------
-        // OPEN THE VIEWER WHEN A THUMBNAIL IS SELECTED
-        // ----------------------------------------------------
 
         button.addEventListener('click', () => {
 
-            // Save the selected button so focus can be restored
-            // after the visitor closes the enlarged image.
             trigger = button;
 
-            // Identify which gallery contains this image.
-            //
-            // All images on one project page belong to the
-            // same group, including separate drawing sections.
-            //
-            // On the homepage, the lab gallery and design
-            // gallery remain separate groups.
-            const gallerySelector =
-                'main.proj, #lab, #design-gallery';
+            // Identify which gallery the selected image
+            // belongs to.
 
-            const currentGallery =
-                item.closest(gallerySelector);
+            const currentGallery = item.closest(
+                'main.proj, #lab, #design-gallery'
+            );
 
-            // Include only images that belong to the same
-            // project or homepage gallery.
+            // Only include images from that gallery.
+            // This prevents the lab gallery from mixing
+            // with the CAD gallery on the homepage.
+
             group = images.filter(image => {
 
-                return image.closest(gallerySelector) ===
-                    currentGallery;
+                return image.closest(
+                    'main.proj, #lab, #design-gallery'
+                ) === currentGallery;
+
             });
 
-            // Start with the exact image the visitor selected.
             index = group.indexOf(item);
 
-            // Open the dialog as a modal above the webpage.
+            // Open the viewer before calculating image sizes
+            // so its available dimensions can be measured.
+
             dialog.showModal();
 
-            // Prevent the background page from scrolling while
-            // the visitor is looking at an enlarged image.
-            //
-            // The viewer-open class is defined in style.css.
+            // Stop the page behind the viewer from scrolling.
+
             document.body.classList.add('viewer-open');
 
-            // Display the selected image and its caption.
-            show();
+            showImage();
 
-            // Move keyboard focus to the close button so the
-            // visitor can immediately exit if needed.
-            dialog
-                .querySelector('[data-act="close"]')
-                .focus();
+            // Give keyboard users an obvious starting point.
+
+            closeButton.focus();
         });
+
     });
 
 
     // --------------------------------------------------------
-    // 11. LISTEN FOR TOOLBAR CLICKS
+    // 14. LISTEN FOR TOOLBAR CLICKS
     // --------------------------------------------------------
-
-    // Instead of adding a separate event listener to every
-    // toolbar button, listen for clicks on the entire dialog.
-    //
-    // This approach is called event delegation.
 
     dialog.addEventListener('click', event => {
 
-        // Check whether the clicked element belongs to one
-        // of the buttons with a data-act attribute.
         const button = event.target.closest('[data-act]');
 
         if (button) {
 
-            // Read the button's assigned action and pass it
-            // to the shared action function.
-            action(button.dataset.act);
+            handleAction(button.dataset.act);
 
         } else if (event.target === dialog) {
 
-            // Allow visitors to close the viewer by clicking
-            // the dialog's outer area.
+            // Clicking the backdrop closes the viewer.
+
             dialog.close();
         }
+
     });
 
 
     // --------------------------------------------------------
-    // 12. KEYBOARD SHORTCUTS
+    // 15. KEYBOARD SHORTCUTS
     // --------------------------------------------------------
-
-    // These shortcuts provide another way to navigate the
-    // gallery without having to click the toolbar buttons.
-    //
-    // Left arrow  = previous image
-    // Right arrow = next image
-    // Plus        = zoom in
-    // Minus       = zoom out
-    // Zero        = fit image
-    // Escape      = close viewer (native dialog behavior)
 
     dialog.addEventListener('keydown', event => {
 
-        const keyboardActions = {
+        // Do not intercept the arrow keys while someone
+        // is editing the percentage or using the slider.
+
+        if (event.target instanceof HTMLInputElement) {
+            return;
+        }
+
+        const shortcuts = {
+
             ArrowLeft: 'prev',
             ArrowRight: 'next',
             '+': 'in',
+            '=': 'in',
             '-': 'out',
             '0': 'reset'
+
         };
 
-        const selectedAction = keyboardActions[event.key];
+        const action = shortcuts[event.key];
 
-        // Ignore keys that are not assigned to a viewer action.
-        if (selectedAction) {
+        if (action) {
 
-            // Prevent the browser's default behavior for these
-            // keys, such as scrolling with the arrow keys.
             event.preventDefault();
+            handleAction(action);
 
-            action(selectedAction);
         }
+
+        // Escape is already handled by the native dialog,
+        // so there is no need to implement it again.
+
     });
 
 
     // --------------------------------------------------------
-    // 13. CLEAN UP WHEN THE VIEWER CLOSES
+    // 16. CLEAN UP WHEN THE VIEWER CLOSES
     // --------------------------------------------------------
-
-    // This event runs regardless of how the dialog was closed:
-    // the close button, Escape or a click on the outer area.
 
     dialog.addEventListener('close', () => {
 
-        // Restore normal scrolling on the underlying webpage.
+        // Restore normal scrolling on the original page.
+
         document.body.classList.remove('viewer-open');
 
-        // Return keyboard focus to the image that originally
-        // opened the viewer.
-        //
-        // Optional chaining prevents an error if no trigger
-        // has been assigned.
+        // Return keyboard focus to the thumbnail that
+        // originally opened the viewer.
+
         trigger?.focus();
+
     });
 
 })();
-

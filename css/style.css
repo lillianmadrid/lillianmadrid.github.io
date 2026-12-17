@@ -2625,3 +2625,199 @@ pre {
     }
 }
 
+/* =========================================================
+   THREE-COLUMN PROJECT GALLERIES
+   Currently used for Rock 'n' Rover and EYE-Chip.
+
+   I wanted these two projects to show all three images
+   together without leaving one image alone on a second row.
+   This class lets me do that without changing other projects.
+   ========================================================= */
+
+.proj .case-gallery.three-across {
+    display: grid;
+
+    /* Give each image an equal amount of horizontal space. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* Keep the image cards and captions aligned. */
+.proj .case-gallery.three-across figure {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Use the same image height without stretching or cropping.
+   This is especially important for engineering drawings. */
+.proj .case-gallery.three-across figure img {
+    width: 100%;
+    height: clamp(180px, 23vw, 280px);
+    object-fit: contain;
+    background: var(--white);
+}
+
+/* Allow captions to fill any remaining vertical space. */
+.proj .case-gallery.three-across figcaption {
+    flex: 1;
+}
+
+/* On phones, stack the images so the drawings and photos
+   remain large enough to see comfortably. */
+@media (max-width: 650px) {
+    .proj .case-gallery.three-across {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .proj .case-gallery.three-across figure img {
+        height: 240px;
+    }
+}
+
+
+/* =========================================================
+   IMAGE VIEWER — SLIDER AND PERCENTAGE CONTROLS
+
+   These styles extend the existing image viewer.
+   They use the same brown and cream colors as the rest
+   of the portfolio so the viewer feels like part of the site.
+   ========================================================= */
+
+/* Keep the slider and percentage input next to each other. */
+
+.viewer-zoom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/* The slider provides continuous control over magnification.
+   Accent-color keeps the native slider consistent with
+   the portfolio's existing color palette. */
+
+.zoom-slider {
+    width: clamp(100px, 20vw, 240px);
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+
+/* Group the numerical input and percentage symbol. */
+
+.zoom-percentage {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--cream);
+    font-size: 14px;
+}
+
+
+/* Allow visitors to type an exact zoom percentage.
+   Keep the input compact so it fits inside the toolbar. */
+
+.zoom-number {
+    width: 72px;
+    padding: 7px 8px;
+    background: var(--brown-light);
+    color: var(--white);
+    border: 1px solid #b59a80;
+    border-radius: 4px;
+    font-family: var(--font);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* Make keyboard focus visible on the new controls. */
+
+.zoom-number:focus-visible,
+.zoom-slider:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* Dim navigation buttons when there is only one image
+   available in the current gallery. */
+
+.viewer-toolbar button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* Keep enlarged images scrollable in both directions.
+   This is useful for detailed CAD drawings and plots. */
+
+.viewer-stage {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+}
+
+
+/* Do not let the normal responsive image rules restrict
+   the width of an enlarged image. */
+
+.viewer-stage img {
+    display: block;
+    max-width: none;
+    height: auto;
+    margin: 12px auto;
+}
+
+
+/* A short explanation underneath the image helps visitors
+   discover the available zoom controls. */
+
+.viewer-help {
+    margin: 0;
+    padding: 3px 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   MOBILE VIEWER ADJUSTMENTS
+
+   Smaller screens need more compact controls.
+   Allow the toolbar to wrap rather than forcing the
+   entire viewer beyond the width of the phone.
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .viewer-toolbar {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .viewer-zoom-controls {
+        gap: 8px;
+    }
+
+    .zoom-slider {
+        width: 110px;
+    }
+
+    .zoom-number {
+        width: 62px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .viewer-help {
+        font-size: 10px;
+    }
+
+}
+
