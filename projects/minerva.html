@@ -1,164 +1,630 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     MINERVA FOUR-BLADE SPECULUM
+     BME 60C | April – June 2026
+
+     This is the first project in my engineering portfolio
+     because it directly demonstrates mechanical design,
+     SolidWorks modeling, engineering drawings, material
+     selection, and medical-device product development.
+
+     My individual design contribution was the handle cap.
+
+     The complete assembly, additional component drawings,
+     and finite element simulations were team contributions.
+     I have kept the appropriate credits throughout this page.
+
+     This was an academic prototype, not a clinically
+     validated medical device.
+     ========================================================== -->
+
 <head>
+
+    <!-- Support special characters, including ± and arrows. -->
     <meta charset="utf-8">
+
+    <!-- Responsive layout for phones, tablets, and desktops. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Minerva Four-Blade Speculum — Lillian Madrid</title>
+
+    <!-- Describe the design objective and distinguish the
+         intended material from the printed prototype material. -->
     <meta name="description" content="An academic mechanical prototype intended to improve cervical visibility and comfort. The team designed a four-blade assembly with an adjustable locking mechanism, with PEEK as the intended material and PLA for the printed prototype.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Match the portfolio's brown color palette. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources retained from the original site. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Shared CSS controls the project layout, image galleries,
+         typography, navigation, and contact footer. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         SHARED WEBSITE NAVIGATION
+         ====================================================== -->
+
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
+        <!-- Return to the relevant sections of the homepage. -->
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         PROJECT HEADER
+         ====================================================== -->
+
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-05 · MECHANICAL · CAD</p>
-    <h1>Minerva Four-Blade Speculum</h1>
-    <p class="sub">BME 60C · Apr–Jun 2026 · Team project</p>
-    <p class="lead">An academic mechanical prototype intended to improve cervical visibility and comfort. The team designed a four-blade assembly with an adjustable locking mechanism, with PEEK as the intended material and PLA for the printed prototype.</p>
+        <!-- REC-01 identifies Minerva as the first project
+             in the current homepage showcase. -->
+        <p class="rec">
+            REC-01 · MECHANICAL · CAD
+        </p>
 
-    <!-- ============================================================
-         MAIN IMAGES: 2 on top, 2 on bottom (like the EEG page).
-         class "figs"   = gallery grid (defined in css/style.css)
-         class "center" = pictures in each row line up with each other
-         class "medium" = 2 across, medium size
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs center medium">
-        <!-- Image 1 (top left) -->
-        <figure>
-            <img src="../assets/img/minerva-hero.jpg" alt="3D-PRINTED PROTOTYPE" loading="lazy">
-            <figcaption>3D-PRINTED PROTOTYPE</figcaption>
-        </figure>
-        <!-- Image 2 (top right) -->
-        <figure>
-            <img src="../assets/img/minerva-fea.jpg" alt="TEAM FEA · TOP BILL" loading="lazy">
-            <figcaption>TEAM FEA · TOP BILL</figcaption>
-        </figure>
-        <!-- Image 3 (bottom left) -->
-        <figure>
-            <img src="../assets/img/minerva-cap.jpg" alt="HANDLE CAP · LILLIAN MADRID" loading="lazy">
-            <figcaption>HANDLE CAP · LILLIAN MADRID</figcaption>
-        </figure>
-        <!-- Image 4 (bottom right) -->
-        <figure>
-            <img src="../assets/img/minerva-assembly.jpg" alt="ASSEMBLY · XIAN RONDARES" loading="lazy">
-            <figcaption>ASSEMBLY · XIAN RONDARES</figcaption>
-        </figure>
-    </div>
+        <h1>Minerva Four-Blade Speculum</h1>
 
-    <!-- DRAWINGS HEADING -->
-    <h2>TEAM ENGINEERING DRAWINGS</h2>
+        <p class="sub">
+            BME 60C · Apr–Jun 2026 · Team project
+        </p>
 
-    <!-- ============================================================
-         DRAWINGS GALLERY: about 3 across on desktop.
-         class "small"  = small gallery layout
-         class "bigger" = larger drawings (remove the word "bigger" for smaller ones)
-         ============================================================ -->
-    <div class="figs small bigger">
-        <!-- Image 1 -->
-        <figure>
-            <img src="../assets/img/minerva-handle-bottom.jpg" alt="HANDLE BOTTOM · LAYLA HARVEY" loading="lazy">
-            <figcaption>HANDLE BOTTOM · LAYLA HARVEY</figcaption>
-        </figure>
-        <!-- Image 2 -->
-        <figure>
-            <img src="../assets/img/minerva-rack.jpg" alt="RACK · EVE WANG" loading="lazy">
-            <figcaption>RACK · EVE WANG</figcaption>
-        </figure>
-        <!-- Image 3 -->
-        <figure>
-            <img src="../assets/img/minerva-top-back.jpg" alt="TOP BACK · XIAN RONDARES" loading="lazy">
-            <figcaption>TOP BACK · XIAN RONDARES</figcaption>
-        </figure>
-        <!-- Image 4 -->
-        <figure>
-            <img src="../assets/img/minerva-top-front.jpg" alt="TOP FRONT · XIAN RONDARES" loading="lazy">
-            <figcaption>TOP FRONT · XIAN RONDARES</figcaption>
-        </figure>
-        <!-- Image 5 -->
-        <figure>
-            <img src="../assets/img/minerva-handle-top.jpg" alt="HANDLE TOP · LIAN XU" loading="lazy">
-            <figcaption>HANDLE TOP · LIAN XU</figcaption>
-        </figure>
-        <!-- Image 6 -->
-        <figure>
-            <img src="../assets/img/minerva-right.jpg" alt="RIGHT SIDE · NILLHA BINOOJ" loading="lazy">
-            <figcaption>RIGHT SIDE · NILLHA BINOOJ</figcaption>
-        </figure>
-        <!-- Image 7 -->
-        <figure>
-            <img src="../assets/img/minerva-left.jpg" alt="LEFT SIDE · NILLHA BINOOJ" loading="lazy">
-            <figcaption>LEFT SIDE · NILLHA BINOOJ</figcaption>
-        </figure>
-        <!-- Image 8 -->
-        <figure>
-            <img src="../assets/img/minerva-button.jpg" alt="BUTTON · LAYLA HARVEY" loading="lazy">
-            <figcaption>BUTTON · LAYLA HARVEY</figcaption>
-        </figure>
-    </div>
 
-    <!-- TEXT SECTION: My Contribution (each <li> is one bullet point) -->
-    <h2>My Contribution</h2>
-    <ul>
-        <li>Designed the handle cap in SolidWorks and produced its dimensioned PEEK engineering drawing with ±0.01 in tolerances.</li>
-        <li>Assisted with drawing preparation and background research on cervical screening and existing devices.</li>
-    </ul>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- TEXT SECTION: Design and Development (<b> makes text bold) -->
-    <h2>Design and Development</h2>
-    <ul>
-        <li><b>Prototype:</b> 9 parts. <b>Development cost:</b> $109.74 against a $215 budget. <b>Estimated unit cost:</b> $48.10.</li>
-        <li><b>Material:</b> PEEK, 3.90 GPa modulus.</li>
-    </ul>
+        <!-- Explain the design objective without implying
+             that the prototype demonstrated clinical benefits.
 
-    <!-- TEXT SECTION: Testing and Results -->
-    <h2>Testing and Results</h2>
-    <p>Team finite element simulations assessed blade response to 1,177 Pa pressure. The report states all three modeled blade components met stress and displacement criteria.</p>
+             PEEK was the intended material for the design.
+             PLA was used for the printed academic prototype.
 
-    <!-- TEXT SECTION: Limitations -->
-    <h2>Limitations</h2>
-    <p>Academic prototype only. More mechanical testing, usability assessment, and formal verification are needed.</p>
+             Keeping those materials separate is important
+             because their mechanical properties differ. -->
+        <section class="case-section">
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="eeg.html"><span>← PREV</span>EEG Seizure-Pattern Analysis</a>
-        <a href="aesop.html" class="r"><span>NEXT →</span>Parallel AESOP Cell Engineering</a>
-    </div>
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                An academic mechanical prototype intended
+                to improve cervical visibility and comfort.
+                The team designed a four-blade assembly
+                with an adjustable locking mechanism,
+                with PEEK as the intended material and
+                PLA for the printed prototype.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- This is one of the most important sections
+             for demonstrating my mechanical design experience.
+
+             My handle-cap model and engineering drawing
+             should remain clearly identified as my work.
+
+             Other components and analyses are credited to
+             the appropriate team members later on the page. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <ul>
+
+                <!-- Highlight the specific component I designed,
+                     the software used, the intended material,
+                     and the drawing tolerance.
+
+                     The ±0.01 in value is a specified drawing
+                     tolerance, not a measured manufacturing
+                     accuracy claim. -->
+                <li>
+                    Designed the handle cap in SolidWorks
+                    and produced its dimensioned PEEK
+                    engineering drawing with ±0.01 in
+                    tolerances.
+                </li>
+
+                <!-- Include my additional contributions to
+                     documentation and background research. -->
+                <li>
+                    Assisted with drawing preparation and
+                    background research on cervical screening
+                    and existing devices.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- Include the documented team-level design details.
+
+             The prototype cost and estimated unit cost
+             represent different figures and should not
+             be combined or treated as interchangeable. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <ul>
+
+                <!-- Team assembly and cost information.
+
+                     These figures describe the overall
+                     project rather than my individual
+                     component alone. -->
+                <li>
+                    <b>Prototype:</b> 9 parts.
+                    <b>Development cost:</b> $109.74
+                    against a $215 budget.
+                    <b>Estimated unit cost:</b> $48.10.
+                </li>
+
+                <!-- Documented material property used
+                     for the intended PEEK design. -->
+                <li>
+                    <b>Material:</b>
+                    PEEK, 3.90 GPa modulus.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             MAIN PROJECT GALLERY
+             ================================================== -->
+
+        <!-- These four images summarize the major aspects
+             of the mechanical design project:
+
+             1. Physical prototype.
+             2. Team finite element analysis.
+             3. My individual handle-cap design.
+             4. Complete team assembly.
+
+             Additional engineering drawings are placed in
+             their own section below to keep this first
+             gallery from becoming overcrowded.
+
+             Every image can be enlarged using gallery.js. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- ==========================================
+                     PHYSICAL PROTOTYPE
+                     ========================================== -->
+
+                <!-- This image is also used as the Minerva
+                     thumbnail on the homepage. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-hero.jpg"
+                        alt="3D-PRINTED PROTOTYPE"
+                        loading="lazy">
+
+                    <figcaption>
+                        3D-PRINTED PROTOTYPE
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     TEAM FINITE ELEMENT ANALYSIS
+                     ========================================== -->
+
+                <!-- Keep the TEAM label because this analysis
+                     was part of the overall group project.
+
+                     It should not be presented as an analysis
+                     that I independently performed. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-fea.jpg"
+                        alt="TEAM FEA · TOP BILL"
+                        loading="lazy">
+
+                    <figcaption>
+                        TEAM FEA · TOP BILL
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     MY HANDLE-CAP DESIGN
+                     ========================================== -->
+
+                <!-- This is the component that I designed.
+
+                     Keep my name in the caption so recruiters
+                     can distinguish my individual SolidWorks
+                     work from the other team drawings.
+
+                     This image also appears in the homepage
+                     Design Gallery. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-cap.jpg"
+                        alt="HANDLE CAP · LILLIAN MADRID"
+                        loading="lazy">
+
+                    <figcaption>
+                        HANDLE CAP · LILLIAN MADRID
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     COMPLETE ASSEMBLY
+                     ========================================== -->
+
+                <!-- The assembly shows how the individual
+                     components fit together.
+
+                     Preserve the original drawing credit. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-assembly.jpg"
+                        alt="ASSEMBLY · XIAN RONDARES"
+                        loading="lazy">
+
+                    <figcaption>
+                        ASSEMBLY · XIAN RONDARES
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             TEAM ENGINEERING DRAWINGS
+             ================================================== -->
+
+        <!-- I separated the individual component drawings
+             from the main project gallery.
+
+             This gives visitors a more detailed look at the
+             assembly without distracting from the main
+             prototype and my individual contribution.
+
+             Each drawing includes its original author.
+
+             Keep object-fit set to contain in style.css so
+             drawing borders, dimensions, and annotations
+             are not cropped.
+
+             The shared viewer allows the drawings to be
+             enlarged when their text is too small to read. -->
+        <section class="case-section">
+
+            <h2>Team Engineering Drawings</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- Handle bottom designed by Layla Harvey. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-handle-bottom.jpg"
+                        alt="HANDLE BOTTOM · LAYLA HARVEY"
+                        loading="lazy">
+
+                    <figcaption>
+                        HANDLE BOTTOM · LAYLA HARVEY
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Rack component designed by Eve Wang. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-rack.jpg"
+                        alt="RACK · EVE WANG"
+                        loading="lazy">
+
+                    <figcaption>
+                        RACK · EVE WANG
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Top back component.
+                     Keep this separate from the top front. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-top-back.jpg"
+                        alt="TOP BACK · XIAN RONDARES"
+                        loading="lazy">
+
+                    <figcaption>
+                        TOP BACK · XIAN RONDARES
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Top front component designed by Xian. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-top-front.jpg"
+                        alt="TOP FRONT · XIAN RONDARES"
+                        loading="lazy">
+
+                    <figcaption>
+                        TOP FRONT · XIAN RONDARES
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Upper handle component designed by Lian Xu. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-handle-top.jpg"
+                        alt="HANDLE TOP · LIAN XU"
+                        loading="lazy">
+
+                    <figcaption>
+                        HANDLE TOP · LIAN XU
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Right-side component.
+                     Both side drawings are credited to Nillha. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-right.jpg"
+                        alt="RIGHT SIDE · NILLHA BINOOJ"
+                        loading="lazy">
+
+                    <figcaption>
+                        RIGHT SIDE · NILLHA BINOOJ
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Left-side component.
+                     Placed directly after the right-side drawing. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-left.jpg"
+                        alt="LEFT SIDE · NILLHA BINOOJ"
+                        loading="lazy">
+
+                    <figcaption>
+                        LEFT SIDE · NILLHA BINOOJ
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Button component designed by Layla Harvey. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/minerva-button.jpg"
+                        alt="BUTTON · LAYLA HARVEY"
+                        loading="lazy">
+
+                    <figcaption>
+                        BUTTON · LAYLA HARVEY
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RESULTS AND PERFORMANCE
+             ================================================== -->
+
+        <!-- Report the team's simulation findings as documented
+             in the project report.
+
+             Simulation results are not the same as physical
+             verification or clinical validation.
+
+             Keep the distinction clear when discussing
+             the prototype's mechanical performance. -->
+        <section class="case-section">
+
+            <h2>Results &amp; Performance</h2>
+
+            <p>
+                Team finite element simulations assessed
+                blade response to 1,177 Pa pressure.
+                The report states all three modeled blade
+                components met stress and displacement
+                criteria.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             LIMITATIONS AND FUTURE IMPROVEMENTS
+             ================================================== -->
+
+        <!-- This section explains the additional evaluation
+             that would be required beyond the scope of
+             the academic project.
+
+             Do not describe the prototype as approved,
+             clinically validated, or ready for patient use. -->
+        <section class="case-section">
+
+            <h2>Limitations &amp; Future Improvements</h2>
+
+            <p>
+                Academic prototype only.
+                More mechanical testing, usability assessment,
+                and formal verification are needed.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Full team names.
+
+             The shorter names in the image captions are
+             used to keep the gallery labels readable. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Eve Jiayan Wang,
+                Layla Mariela Harvey,
+                Lian Xu,
+                Lillian Marie Madrid,
+                Nillha Binooj,
+                Xian Genevie Pascual Rondares
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PREVIOUS AND NEXT PROJECTS
+             ================================================== -->
+
+        <!-- Minerva is the first project on the homepage.
+
+             The previous button loops back to the final
+             project, Automated Cell Counter.
+
+             The next button continues to EYE-Chip. -->
+        <div class="pn">
+
+            <a href="cell-counter.html">
+                <span>← PREV</span>
+                Automated Cell Counter and Viability
+            </a>
+
+            <a class="r" href="eye-chip.html">
+                <span>NEXT →</span>
+                EYE-Chip Optical Sensor
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
+    <!-- Keep this footer consistent with the other projects. -->
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- ======================================================
+         SHARED IMAGE VIEWER
+         ====================================================== -->
+
+    <!-- Particularly important for this project because
+         engineering drawings contain small dimensions,
+         annotations, and component details.
+
+         The script automatically includes images from both
+         the main gallery and the team drawing gallery.
+
+         Visitors can zoom in, move between drawings,
+         reset the zoom, or close the viewer. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

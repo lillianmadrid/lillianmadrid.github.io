@@ -1,92 +1,291 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- ==========================================================
+     LILLIAN MADRID
+     ENGINEERING PORTFOLIO
+
+     Main homepage
+
+     This website documents my engineering projects,
+     undergraduate research, technical skills, and
+     professional development at UC Irvine.
+
+     My current areas of interest are:
+
+     - Mechanical design
+     - Medical-device product development
+     - CAD and prototyping
+     - Engineering testing
+     - Material characterization
+
+     I organized the homepage to introduce my background
+     briefly, show my engineering work, and then provide
+     more information about my education and experience.
+
+     ==========================================================
+
+     WEBSITE FILE STRUCTURE
+
+     index.html
+         Main homepage.
+
+     css/style.css
+         Shared styling for the entire website.
+
+     js/gallery.js
+         Shared image enlargement and zoom functionality.
+
+     projects/
+         Individual engineering project pages.
+
+     assets/img/
+         Project images, CAD models, engineering drawings,
+         laboratory photographs, and video preview images.
+
+     assets/video/
+         Engineering project demonstration videos.
+
+     assets/Lillian_Madrid_Resume.pdf
+         Current resume.
+
+     Keeping these files organized in separate folders
+     makes the website easier to maintain and update.
+
+     ========================================================== -->
+
 <head>
 
+    <!-- ======================================================
+         PAGE METADATA
+         ====================================================== -->
+
+    <!-- UTF-8 allows scientific symbols, arrows, accented
+         characters, and other special characters to display
+         correctly throughout the website. -->
     <meta charset="utf-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <!-- This is important for responsive design.
 
+         Without the viewport setting, mobile browsers may
+         display the desktop layout at a very small scale. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- This title appears in the browser tab and may also
+         appear in search engine results. -->
     <title>Lillian Madrid — Biomedical Engineering</title>
 
-    <meta name="description"
-          content="Engineering portfolio of Lillian Madrid, a Biomedical Engineering student at UC Irvine focused on biomaterials, medical-device prototyping, and biomedical signal processing.">
+    <!-- A short description of my portfolio.
 
+         Keep this updated if my main engineering interests
+         or professional direction change. -->
+    <meta name="description" content="Engineering portfolio of Lillian Madrid, UC Irvine Biomedical Engineering student focused on mechanical design, medical device development, CAD and prototyping.">
+
+    <!-- Match the browser's theme color to the dark brown
+         used throughout the website. -->
     <meta name="theme-color" content="#382b25">
 
+    <!-- ======================================================
+         SHARED STYLESHEET
+         ====================================================== -->
+
+    <!-- All website styling is kept in one CSS file.
+
+         To change the overall color palette, edit the
+         variables at the beginning of css/style.css.
+
+         To change the primary font, edit the --font variable.
+
+         The homepage is in the root directory, so its path
+         does not need the ../ used on individual project pages. -->
     <link rel="stylesheet" href="css/style.css">
 
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- ======================================================
+         MAIN WEBSITE NAVIGATION
+         ====================================================== -->
 
+    <!-- The nav class controls the full-width brown header.
+
+         On larger screens, the header remains visible
+         while visitors scroll through the homepage.
+
+         The responsive CSS adjusts its behavior on mobile. -->
     <header class="nav">
 
+        <!-- Clicking the portfolio name returns to the
+             beginning of the homepage. -->
         <a class="brand" href="index.html">
             LM &nbsp; Lillian Madrid / Engineering portfolio
         </a>
 
+        <!-- These links use section IDs rather than
+             opening separate HTML pages.
+
+             For example, #projects scrolls directly to
+             the section with id="projects".
+
+             If I rename a section ID, I also need to
+             update the corresponding navigation link. -->
         <nav>
 
-            <a href="#projects">PROJECTS</a>
-            <a href="#about">BACKGROUND</a>
-            <a href="#contact">CONTACT</a>
+            <a href="#design-gallery">
+                DESIGN GALLERY
+            </a>
+
+            <a href="#projects">
+                PROJECTS
+            </a>
+
+            <a href="#about">
+                BACKGROUND
+            </a>
+
+            <a href="#contact">
+                CONTACT
+            </a>
 
         </nav>
 
     </header>
 
+
+    <!-- ======================================================
+         MAIN HOMEPAGE CONTENT
+         ====================================================== -->
+
+    <!-- The main element contains the primary website content.
+
+         The navigation and contact footer remain outside
+         this element because they serve the entire page. -->
     <main>
 
-        <!-- FULL-WIDTH HERO -->
 
+        <!-- ==================================================
+             HERO / HOMEPAGE INTRODUCTION
+             ================================================== -->
+
+        <!-- The hero is the first section visitors see.
+
+             I want it to communicate my name, university,
+             engineering focus, and important links without
+             requiring visitors to scroll.
+
+             The brown background extends across the full
+             screen, while hero-inner limits the width of
+             the actual text and photograph. -->
         <section class="hero">
 
             <div class="hero-inner">
 
+
+                <!-- ==========================================
+                     HERO TEXT
+                     ========================================== -->
+
                 <div class="hero-content">
 
+                    <!-- Short academic introduction above
+                         my name.
+
+                         The eyebrow class gives this line
+                         its smaller uppercase appearance. -->
                     <p class="hero-eyebrow">
                         Biomedical Engineering · UC Irvine
                     </p>
 
+                    <!-- Main page heading.
+
+                         Keep only one primary h1 on the
+                         homepage for a clear document structure. -->
                     <h1>Lillian Madrid</h1>
 
+                    <!-- My current engineering emphasis.
+
+                         This should reflect the type of
+                         engineering work and internships
+                         I am interested in pursuing.
+
+                         The ampersand is written as &amp;
+                         because it is a reserved HTML character. -->
                     <p class="hero-description">
 
                         <strong>EMPHASIS:</strong>
 
-                        Biomaterials · Medical-device prototyping · Biomedical signal processing
+                        Mechanical Design ·
+                        Medical Device Development ·
+                        CAD &amp; Prototyping
 
                     </p>
 
+
+                    <!-- ======================================
+                         HERO QUICK-LINK BUTTONS
+                         ====================================== -->
+
+                    <!-- The cta class arranges these links
+                         in a flexible horizontal row.
+
+                         On smaller screens, the buttons
+                         can wrap onto additional lines. -->
                     <div class="cta">
 
-                        <a href="#projects" class="btn btn-primary">
+                        <!-- The primary button highlights
+                             my engineering project showcase. -->
+                        <a class="btn btn-primary" href="#projects">
                             Projects ▾
                         </a>
 
-                        <a href="#about" class="btn">
+                        <!-- Jump to my academic and
+                             professional background. -->
+                        <a class="btn" href="#about">
                             Background
                         </a>
 
-                        <a href="#contact" class="btn">
+                        <!-- Jump to the contact footer. -->
+                        <a class="btn" href="#contact">
                             Contact
+                        </a>
+
+                        <!-- Open my current resume.
+
+                             When updating my resume, I can
+                             replace the existing PDF while
+                             keeping the same filename.
+
+                             This avoids having to change
+                             the resume link on every page. -->
+                        <a class="btn" href="assets/Lillian_Madrid_Resume.pdf">
+                            Resume (PDF)
                         </a>
 
                     </div>
 
                 </div>
 
+
+                <!-- ==========================================
+                     PROFESSIONAL HEADSHOT
+                     ========================================== -->
+
+                <!-- The hero-photo class controls the
+                     photograph's border, width, and placement.
+
+                     The image is not included in the zoom
+                     gallery because it is a profile photo,
+                     not an engineering image.
+
+                     If I update my headshot, I can replace
+                     headshot.jpg with the new photograph. -->
                 <div class="hero-photo">
 
                     <img
                         src="assets/img/headshot.jpg"
-                        alt="Lillian Madrid"
-                    >
+                        alt="Lillian Madrid">
 
                 </div>
 
@@ -94,66 +293,164 @@
 
         </section>
 
-        <!-- QUICK FACTS -->
 
+        <!-- ==================================================
+             QUICK ACADEMIC FACTS
+             ================================================== -->
+
+        <!-- This narrow section gives visitors a quick
+             overview of my academic background.
+
+             On desktop, the facts appear in four columns.
+             On mobile, the CSS rearranges them into two.
+
+             Remember to update the GPA and graduation
+             information when necessary.
+
+             These details also appear in the Background
+             section, so update both locations together. -->
         <div class="quick-facts">
 
             <div class="facts-inner">
 
-                <span>B.S. Biomedical Engineering</span>
+                <span>
+                    B.S. Biomedical Engineering
+                </span>
 
-                <span>Biological Sciences Minor</span>
+                <span>
+                    Biological Sciences Minor
+                </span>
 
-                <span>June 2028</span>
+                <span>
+                    June 2028
+                </span>
 
-                <span>GPA 3.686</span>
+                <span>
+                    GPA 3.686
+                </span>
 
             </div>
 
         </div>
 
-        <!-- ENGINEERING PROJECTS -->
 
+        <!-- ==================================================
+             ENGINEERING PROJECT SHOWCASE
+             ================================================== -->
+
+        <!-- This is the main collection of engineering
+             projects and undergraduate research.
+
+             The order is intentional rather than chronological.
+
+             Projects involving mechanical design, device
+             development, prototyping, and testing appear
+             before the more computational projects.
+
+             Current order:
+
+             01. Minerva Four-Blade Speculum
+             02. EYE-Chip Optical Sensor
+             03. Parallel AESOP Cell Engineering
+             04. Polymer Sterilization Research
+             05. Rock 'n' Rover
+             06. Morse Code Learning Device
+             07. EEG Seizure-Pattern Analysis
+             08. Automated Cell Counter and Viability
+
+             IMPORTANT WHEN REORDERING:
+
+             Update the project numbers here.
+             Update the REC numbers on individual pages.
+             Update the previous and next project links.
+             Update the total project count below. -->
         <section id="projects">
 
             <div class="section-inner">
+
+
+                <!-- ==========================================
+                     PROJECT SECTION HEADING
+                     ========================================== -->
 
                 <div class="projects-heading">
 
                     <div>
 
+                        <!-- Small editorial-style section label. -->
                         <p class="rec">
                             SELECTED ENGINEERING WORK
                         </p>
 
                         <h2>Projects &amp; Research</h2>
 
+                        <!-- Brief description of the types
+                             of work represented below. -->
                         <p class="mut">
                             Design · Development · Experimentation
                         </p>
 
                     </div>
 
+                    <!-- Update the ending number whenever
+                         another project is added. -->
                     <span class="project-count">
                         01—08
                     </span>
 
                 </div>
 
+
+                <!-- ==========================================
+                     PROJECT LIST
+                     ========================================== -->
+
+                <!-- Each project entry contains:
+
+                     A thumbnail image.
+                     A project number.
+                     An engineering category.
+                     A project title.
+                     A short overview.
+                     A measurable or technical highlight.
+                     A link to the full project page.
+
+                     The entire entry is an anchor element,
+                     so visitors can click anywhere on the
+                     card to open the corresponding project.
+
+                     Do not add separate buttons or links
+                     inside the project-entry anchor.
+
+                     CSS automatically alternates the image
+                     placement between the left and right.
+
+                     On mobile, the images appear above
+                     the project descriptions. -->
                 <div class="project-list">
 
-                    <!-- PROJECT 1 -->
 
-                    <a class="project-entry"
-                       href="projects/rover.html">
+                    <!-- ======================================
+                         PROJECT 01
+                         MINERVA FOUR-BLADE SPECULUM
+                         ====================================== -->
+
+                    <!-- Minerva appears first because it
+                         directly demonstrates mechanical
+                         design and medical-device development.
+
+                         The tolerance metric refers to my
+                         individual handle-cap drawing,
+                         not the entire team's manufacturing
+                         accuracy. -->
+                    <a class="project-entry" href="projects/minerva.html">
 
                         <div class="project-image">
 
                             <img
-                                src="assets/img/rover-course.jpg"
-                                alt="Rock ’n’ Rover"
-                                loading="lazy"
-                            >
+                                src="assets/img/minerva-hero.jpg"
+                                alt="Minerva Four-Blade Speculum"
+                                loading="lazy">
 
                         </div>
 
@@ -164,14 +461,22 @@
                             </span>
 
                             <p class="rec">
-                                ROBOTICS · PROTOTYPE
+                                MECHANICAL · CAD
                             </p>
 
-                            <h3>Rock ’n’ Rover</h3>
+                            <h3>Minerva Four-Blade Speculum</h3>
 
                             <p>
-                                Remote-controlled rover built
-                                for a timed obstacle course.
+                                An academic mechanical prototype
+                                intended to improve cervical
+                                visibility and comfort.
+                            </p>
+
+                            <!-- Highlight a specific engineering
+                                 drawing requirement associated
+                                 with my SolidWorks contribution. -->
+                            <p class="project-metric">
+                                ±0.01 in handle-cap drawing tolerance
                             </p>
 
                             <span class="more">
@@ -182,18 +487,27 @@
 
                     </a>
 
-                    <!-- PROJECT 2 -->
 
-                    <a class="project-entry"
-                       href="projects/eye-chip.html">
+                    <!-- ======================================
+                         PROJECT 02
+                         EYE-CHIP OPTICAL SENSOR
+                         ====================================== -->
+
+                    <!-- This project demonstrates the
+                         combination of microfluidics,
+                         fabrication, electronics, optical
+                         sensing, and experimental testing.
+
+                         The thumbnail belongs to the
+                         fabricated microfluidic chip. -->
+                    <a class="project-entry" href="projects/eye-chip.html">
 
                         <div class="project-image">
 
                             <img
                                 src="assets/img/eye-chip.jpg"
                                 alt="EYE-Chip Optical Sensor"
-                                loading="lazy"
-                            >
+                                loading="lazy">
 
                         </div>
 
@@ -215,6 +529,13 @@
                                 fluorescein concentration.
                             </p>
 
+                            <!-- Describe the team's experimental
+                                 evaluation without implying that
+                                 every measurement was accurate. -->
+                            <p class="project-metric">
+                                4 concentrations · triplicate measurements
+                            </p>
+
                             <span class="more">
                                 Explore project →
                             </span>
@@ -223,18 +544,30 @@
 
                     </a>
 
-                    <!-- PROJECT 3 -->
 
-                    <a class="project-entry"
-                       href="projects/morse.html">
+                    <!-- ======================================
+                         PROJECT 03
+                         PARALLEL AESOP CELL ENGINEERING
+                         ====================================== -->
+
+                    <!-- This research project highlights my
+                         AutoCAD experience and involvement
+                         in microfluidic device development.
+
+                         The three prototypes are a concrete
+                         example of my individual CAD work.
+
+                         Throughput improvement remains the
+                         research objective rather than an
+                         unsupported performance claim. -->
+                    <a class="project-entry" href="projects/aesop.html">
 
                         <div class="project-image">
 
                             <img
-                                src="assets/img/morse-wiring.jpg"
-                                alt="Morse Code Learning Device"
-                                loading="lazy"
-                            >
+                                src="assets/img/aesop-setup.jpg"
+                                alt="Parallel AESOP Cell Engineering"
+                                loading="lazy">
 
                         </div>
 
@@ -242,131 +575,6 @@
 
                             <span class="project-number">
                                 03
-                            </span>
-
-                            <p class="rec">
-                                EMBEDDED SYSTEMS
-                            </p>
-
-                            <h3>Morse Code Learning Device</h3>
-
-                            <p>
-                                An Arduino-based device that teaches
-                                Morse code and supports two-person
-                                communication.
-                            </p>
-
-                            <span class="more">
-                                Explore project →
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <!-- PROJECT 4 -->
-
-                    <a class="project-entry"
-                       href="projects/eeg.html">
-
-                        <div class="project-image">
-
-                            <img
-                                src="assets/img/eeg-pca-non.jpg"
-                                alt="EEG Seizure-Pattern Analysis"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-info">
-
-                            <span class="project-number">
-                                04
-                            </span>
-
-                            <p class="rec">
-                                SIGNAL ANALYSIS · NEURO
-                            </p>
-
-                            <h3>EEG Seizure-Pattern Analysis</h3>
-
-                            <p>
-                                A MATLAB workflow that analyzes
-                                annotated seizure and non-seizure
-                                EEG recordings in one-second epochs,
-                                using filtering, band power, PCA,
-                                K-means clustering, and wavelet analysis.
-                            </p>
-
-                            <span class="more">
-                                Explore project →
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <!-- PROJECT 5 -->
-
-                    <a class="project-entry"
-                       href="projects/minerva.html">
-
-                        <div class="project-image">
-
-                            <img
-                                src="assets/img/minerva-hero.jpg"
-                                alt="Minerva Four-Blade Speculum"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-info">
-
-                            <span class="project-number">
-                                05
-                            </span>
-
-                            <p class="rec">
-                                MECHANICAL · CAD
-                            </p>
-
-                            <h3>Minerva Four-Blade Speculum</h3>
-
-                            <p>
-                                An academic mechanical prototype
-                                intended to improve cervical
-                                visibility and comfort.
-                            </p>
-
-                            <span class="more">
-                                Explore project →
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <!-- PROJECT 6 -->
-
-                    <a class="project-entry"
-                       href="projects/aesop.html">
-
-                        <div class="project-image">
-
-                            <img
-                                src="assets/img/aesop-setup.jpg"
-                                alt="Parallel AESOP Cell Engineering"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-info">
-
-                            <span class="project-number">
-                                06
                             </span>
 
                             <p class="rec">
@@ -385,47 +593,8 @@
                                 molecules into cells.
                             </p>
 
-                            <span class="more">
-                                Explore project →
-                            </span>
-
-                        </div>
-
-                    </a>
-
-                    <!-- PROJECT 7 -->
-
-                    <a class="project-entry"
-                       href="projects/cell-counter.html">
-
-                        <div class="project-image">
-
-                            <img
-                                src="assets/img/cell-overview.jpg"
-                                alt="Automated Cell Counter and Viability"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-info">
-
-                            <span class="project-number">
-                                07
-                            </span>
-
-                            <p class="rec">
-                                IMAGE PROCESSING · MATLAB
-                            </p>
-
-                            <h3>Automated Cell Counter and Viability</h3>
-
-                            <p>
-                                MATLAB image processing that counts
-                                live and dead cells in Trypan
-                                Blue-stained hemocytometer images
-                                and reports viability, running on
-                                a CPU only.
+                            <p class="project-metric">
+                                3 parallel-channel CAD prototypes
                             </p>
 
                             <span class="more">
@@ -436,25 +605,37 @@
 
                     </a>
 
-                    <!-- PROJECT 8 -->
 
-                    <a class="project-entry"
-                       href="projects/polymer.html">
+                    <!-- ======================================
+                         PROJECT 04
+                         POLYMER STERILIZATION RESEARCH
+                         ====================================== -->
+
+                    <!-- This project demonstrates my
+                         biomaterials research, mechanical
+                         testing, material characterization,
+                         and experimental analysis experience.
+
+                         Only the general research scope
+                         is included on the homepage.
+
+                         Unpublished material-specific results
+                         should remain confidential. -->
+                    <a class="project-entry" href="projects/polymer.html">
 
                         <div class="project-image">
 
                             <img
                                 src="assets/img/poly-uv.jpg"
                                 alt="Polymer Sterilization Research"
-                                loading="lazy"
-                            >
+                                loading="lazy">
 
                         </div>
 
                         <div class="project-info">
 
                             <span class="project-number">
-                                08
+                                04
                             </span>
 
                             <p class="rec">
@@ -471,6 +652,12 @@
                                 polymeric heart valves.
                             </p>
 
+                            <!-- Quantify the study scope without
+                                 revealing unpublished outcomes. -->
+                            <p class="project-metric">
+                                11 candidate polymers · 4 treatments
+                            </p>
+
                             <span class="more">
                                 Explore project →
                             </span>
@@ -479,15 +666,464 @@
 
                     </a>
 
+
+                    <!-- ======================================
+                         PROJECT 05
+                         ROCK 'N' ROVER
+                         ====================================== -->
+
+                    <!-- Although this project is not directly
+                         biomedical, it demonstrates early
+                         experience with mechanical assembly,
+                         prototyping, and design constraints.
+
+                         The competition metrics describe
+                         the complete team-built rover. -->
+                    <a class="project-entry" href="projects/rover.html">
+
+                        <div class="project-image">
+
+                            <img
+                                src="assets/img/rover-course.jpg"
+                                alt="Rock ’n’ Rover"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <span class="project-number">
+                                05
+                            </span>
+
+                            <p class="rec">
+                                ROBOTICS · PROTOTYPE
+                            </p>
+
+                            <h3>Rock ’n’ Rover</h3>
+
+                            <p>
+                                Remote-controlled rover built
+                                for a timed obstacle course.
+                            </p>
+
+                            <p class="project-metric">
+                                38 s course time · 22nd of 56 teams
+                            </p>
+
+                            <span class="more">
+                                Explore project →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- ======================================
+                         PROJECT 06
+                         MORSE CODE LEARNING DEVICE
+                         ====================================== -->
+
+                    <!-- This project highlights Arduino,
+                         electronics, embedded programming,
+                         and physical prototyping.
+
+                         My individual contribution was
+                         primarily Stage 0 input and feedback.
+
+                         Keep the wiring diagram as the
+                         thumbnail rather than screenshots
+                         of the Arduino code. -->
+                    <a class="project-entry" href="projects/morse.html">
+
+                        <div class="project-image">
+
+                            <img
+                                src="assets/img/morse-wiring.jpg"
+                                alt="Morse Code Learning Device"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <span class="project-number">
+                                06
+                            </span>
+
+                            <p class="rec">
+                                EMBEDDED SYSTEMS
+                            </p>
+
+                            <h3>Morse Code Learning Device</h3>
+
+                            <p>
+                                An Arduino-based device that teaches
+                                Morse code and supports two-person
+                                communication.
+                            </p>
+
+                            <p class="project-metric">
+                                Arduino · Stage 0 input and feedback
+                            </p>
+
+                            <span class="more">
+                                Explore project →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- ======================================
+                         PROJECT 07
+                         EEG SEIZURE-PATTERN ANALYSIS
+                         ====================================== -->
+
+                    <!-- This project demonstrates my
+                         biomedical signal-processing and
+                         MATLAB experience.
+
+                         The homepage highlights the technical
+                         workflow rather than using the selected
+                         recording accuracy as a generalized
+                         clinical performance claim. -->
+                    <a class="project-entry" href="projects/eeg.html">
+
+                        <div class="project-image">
+
+                            <img
+                                src="assets/img/eeg-pca-non.jpg"
+                                alt="EEG Seizure-Pattern Analysis"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <span class="project-number">
+                                07
+                            </span>
+
+                            <p class="rec">
+                                SIGNAL ANALYSIS · NEURO
+                            </p>
+
+                            <h3>EEG Seizure-Pattern Analysis</h3>
+
+                            <p>
+                                A MATLAB workflow that analyzes
+                                annotated seizure and non-seizure
+                                EEG recordings in one-second epochs,
+                                using filtering, band power, PCA,
+                                K-means clustering, and wavelet analysis.
+                            </p>
+
+                            <p class="project-metric">
+                                0.5–40 Hz filtering · 1-second epochs
+                            </p>
+
+                            <span class="more">
+                                Explore project →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- ======================================
+                         PROJECT 08
+                         AUTOMATED CELL COUNTER
+                         ====================================== -->
+
+                    <!-- This project demonstrates biomedical
+                         image processing, MATLAB programming,
+                         algorithm testing, and data analysis.
+
+                         The CPU-only description highlights
+                         that the workflow does not require
+                         a dedicated graphics processor. -->
+                    <a class="project-entry" href="projects/cell-counter.html">
+
+                        <div class="project-image">
+
+                            <img
+                                src="assets/img/cell-overview.jpg"
+                                alt="Automated Cell Counter and Viability"
+                                loading="lazy">
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <span class="project-number">
+                                08
+                            </span>
+
+                            <p class="rec">
+                                IMAGE PROCESSING · MATLAB
+                            </p>
+
+                            <h3>
+                                Automated Cell Counter and Viability
+                            </h3>
+
+                            <p>
+                                MATLAB image processing that counts
+                                live and dead cells in Trypan
+                                Blue-stained hemocytometer images
+                                and reports viability, running on
+                                a CPU only.
+                            </p>
+
+                            <!-- Dataset size describes the
+                                 scope of the team's evaluation. -->
+                            <p class="project-metric">
+                                25 evaluation images · CPU-only workflow
+                            </p>
+
+                            <span class="more">
+                                Explore project →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- ======================================
+                         ADDING FUTURE PROJECTS
+                         ====================================== -->
+
+                    <!-- When I complete another engineering
+                         project, I can duplicate one of the
+                         project-entry blocks above.
+
+                         Update the following:
+
+                         - Link to the new project page.
+                         - Thumbnail image path.
+                         - Image alternative text.
+                         - Project number.
+                         - Engineering category.
+                         - Project title.
+                         - Short description.
+                         - Technical or measurable highlight.
+
+                         Then create the corresponding HTML
+                         file inside the projects folder.
+
+                         Remember to update the total project
+                         count and the previous/next links. -->
+
                 </div>
 
             </div>
 
         </section>
 
-        <!-- FULL-WIDTH BACKGROUND SECTION -->
 
-        <section id="about" class="about">
+        <!-- ==================================================
+             DESIGN GALLERY
+             ================================================== -->
+
+        <!-- This section provides a quick look at selected
+             CAD models and engineering drawings.
+
+             A visitor interested specifically in mechanical
+             design can inspect these images without opening
+             every individual project page.
+
+             Some images are intentionally reused from the
+             full project pages because this is a separate,
+             condensed showcase of design-related work.
+
+             Individual and team contributions are identified
+             separately in the captions.
+
+             The gallery.js script recognizes this section
+             through the design-gallery ID. -->
+        <section id="design-gallery">
+
+            <div class="section-inner">
+
+                <h2>Design Gallery</h2>
+
+                <p class="mut">
+                    Selected CAD and engineering drawings.
+                    Click any image to enlarge.
+                    Team work is identified separately.
+                </p>
+
+
+                <!-- The figs and small classes connect this
+                     gallery to the shared image styling.
+
+                     Each figure contains an image and its
+                     corresponding caption.
+
+                     New figures added here automatically
+                     receive the shared zoom functionality. -->
+                <div class="figs small">
+
+
+                    <!-- ======================================
+                         MY SOLIDWORKS HANDLE-CAP DESIGN
+                         ====================================== -->
+
+                    <!-- This is my individual contribution
+                         to the Minerva mechanical design.
+
+                         Keep it first because it is a clear
+                         example of my own CAD work. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/minerva-cap.jpg"
+                            alt="Handle cap · my SolidWorks design"
+                            loading="lazy">
+
+                        <figcaption>
+                            Handle cap · my SolidWorks design
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         MINERVA ASSEMBLY DRAWING
+                         ====================================== -->
+
+                    <!-- Show how the individual components
+                         fit into the complete assembly.
+
+                         Preserve Xian's original drawing credit. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/minerva-assembly.jpg"
+                            alt="Minerva assembly · Xian Rondares"
+                            loading="lazy">
+
+                        <figcaption>
+                            Minerva assembly · Xian Rondares
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         EYE-CHIP ENGINEERING DRAWING
+                         ====================================== -->
+
+                    <!-- Include the team's dimensioned
+                         microfluidic chip drawing.
+
+                         The image viewer is particularly
+                         useful for reading small dimensions
+                         and annotations. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/eye-drawing.jpg"
+                            alt="EYE-Chip · team engineering drawing"
+                            loading="lazy">
+
+                        <figcaption>
+                            EYE-Chip · team engineering drawing
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         OPTICAL SENSOR ENCLOSURE
+                         ====================================== -->
+
+                    <!-- IMPORTANT:
+                         This enclosure belongs to the
+                         EYE-Chip optical sensing project.
+
+                         It is not part of the Morse Code
+                         Learning Device. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/eye-enclosure.jpg"
+                            alt="EYE-Chip · team optical enclosure"
+                            loading="lazy">
+
+                        <figcaption>
+                            EYE-Chip · team optical enclosure
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         ROVER CAD MODEL
+                         ====================================== -->
+
+                    <!-- This is a team CAD model from the
+                         Rock 'n' Rover engineering project.
+
+                         Keep the team designation in the
+                         caption to preserve accurate credit. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/rover-cad.jpg"
+                            alt="Rover · team CAD model"
+                            loading="lazy">
+
+                        <figcaption>
+                            Rover · team CAD model
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- FUTURE DESIGN GALLERY ADDITIONS
+
+                         As I complete more independent CAD
+                         projects, I can add their drawings
+                         and models here.
+
+                         Prioritize clear, high-resolution
+                         images that demonstrate different
+                         engineering skills.
+
+                         Avoid adding several nearly identical
+                         screenshots of the same component.
+
+                         Only include research-related CAD
+                         files when approved for public release. -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             BACKGROUND / ABOUT ME
+             ================================================== -->
+
+        <!-- This section uses the full-width brown background.
+
+             The abt class creates a two-column layout for
+             my written profile and laboratory photograph.
+
+             On mobile, the text and image stack vertically.
+
+             The background extends to the edges of the
+             browser, while section-inner keeps the content
+             within a comfortable reading width. -->
+        <section class="about" id="about">
 
             <div class="section-inner">
 
@@ -495,61 +1131,82 @@
 
                 <div class="abt">
 
+
+                    <!-- ======================================
+                         PERSONAL ENGINEERING PROFILE
+                         ====================================== -->
+
                     <div>
 
-                        <p class="rec">PROFILE</p>
+                        <p class="rec">
+                            PROFILE
+                        </p>
 
+                        <!-- Start with my current engineering
+                             interests and academic background.
+
+                             The profile-intro class makes
+                             this paragraph slightly larger
+                             than the remaining profile text. -->
                         <p class="profile-intro">
-
-                            <b>
-                                I’m a Biomedical Engineering
-                                student at UC Irvine
-                            </b>
-
-                            who likes the research, development,
-                            and quality side of engineering,
-                            and making devices that help people
-                            and serve the greater good.
-
+                            I am a Biomedical Engineering student
+                            at UC Irvine interested in mechanical
+                            design, medical-device product
+                            development, prototyping, and
+                            engineering testing.
                         </p>
 
+                        <!-- Explain how my research and
+                             engineering experiences connect
+                             to these professional interests. -->
                         <p>
-
-                            I have worked in two labs: the
-                            Kheradvar Research Group, screening
-                            and sterilizing polymer biomaterials
-                            for heart-valve applications, and
-                            previously the BioMiNT Lab, designing
-                            microfluidic prototypes for
-                            acoustic-electric cell poration.
-
+                            My experience combines cardiovascular
+                            biomaterials, mechanical performance
+                            evaluation, CAD-based component and
+                            fixture design, and microfluidic device
+                            development. Through research and
+                            engineering projects, I have worked
+                            with SolidWorks, AutoCAD, 3D printing,
+                            laser cutting, material characterization,
+                            and experimental analysis.
                         </p>
 
+                        <!-- End with the type of engineering
+                             work I am particularly interested
+                             in pursuing. -->
                         <p>
-
-                            My toolset spans
-
-                            <b>CAD and fabrication</b>
-                            (SolidWorks, AutoCAD, 3D printing,
-                            laser cutting),
-
-                            <b>mechanical and chemical characterization</b>
-                            (Instron, FTIR, DMA, STA), and
-
-                            <b>data analysis and embedded prototyping</b>
-                            (MATLAB, Arduino).
-
+                            I am particularly interested in
+                            translating engineering concepts
+                            into functional prototypes through
+                            iterative design, fabrication,
+                            and performance evaluation.
                         </p>
 
-                        <!-- EDUCATION AND HONORS -->
 
+                        <!-- ==================================
+                             EDUCATION AND ACADEMIC DETAILS
+                             ================================== -->
+
+                        <!-- A description list is used here
+                             because each academic label has
+                             a corresponding value.
+
+                             dt = description term.
+                             dd = description details.
+
+                             CSS displays these in a grid.
+
+                             Update these details as my
+                             academic background changes. -->
                         <dl>
 
                             <div>
 
                                 <dt>DEGREE</dt>
 
-                                <dd>B.S. Biomedical Eng.</dd>
+                                <dd>
+                                    B.S. Biomedical Eng.
+                                </dd>
 
                             </div>
 
@@ -557,7 +1214,9 @@
 
                                 <dt>MINOR</dt>
 
-                                <dd>Biological Sciences</dd>
+                                <dd>
+                                    Biological Sciences
+                                </dd>
 
                             </div>
 
@@ -565,7 +1224,9 @@
 
                                 <dt>SCHOOL</dt>
 
-                                <dd>UC Irvine</dd>
+                                <dd>
+                                    UC Irvine
+                                </dd>
 
                             </div>
 
@@ -573,24 +1234,40 @@
 
                                 <dt>GRAD</dt>
 
-                                <dd>June 2028</dd>
+                                <dd>
+                                    June 2028
+                                </dd>
 
                             </div>
 
+                            <!-- Update this after new grades
+                                 are finalized.
+
+                                 The GPA also appears in the
+                                 quick-facts section above. -->
                             <div>
 
                                 <dt>GPA</dt>
 
-                                <dd>3.686</dd>
+                                <dd>
+                                    3.686
+                                </dd>
 
                             </div>
 
+                            <!-- Include academic honors that
+                                 have already been earned.
+
+                                 Update the number of Dean's
+                                 Honors List quarters when
+                                 additional honors are received. -->
                             <div>
 
                                 <dt>HONORS</dt>
 
                                 <dd>
-                                    Alpha Eta Mu Beta · Dean’s Honors List (6 quarters)
+                                    Alpha Eta Mu Beta ·
+                                    Dean’s Honors List (6 quarters)
                                 </dd>
 
                             </div>
@@ -599,53 +1276,119 @@
 
                     </div>
 
+
+                    <!-- ======================================
+                         BACKGROUND LAB PHOTOGRAPH
+                         ====================================== -->
+
+                    <!-- This photograph complements the
+                         written profile with an example of
+                         my laboratory experience.
+
+                         Keep its original proportions rather
+                         than stretching it to fill the column. -->
                     <img
                         src="assets/img/about.jpg"
                         alt="Lillian working in the lab"
-                        loading="lazy"
-                    >
+                        loading="lazy">
 
                 </div>
 
-                <!-- TECHNICAL TOOLKIT -->
 
-                <h3 id="skills" class="toolkit-title">
+                <!-- ==========================================
+                     TECHNICAL TOOLKIT
+                     ========================================== -->
+
+                <!-- Group my technical skills according
+                     to their engineering applications.
+
+                     This is more informative than a single
+                     long list of unrelated software and
+                     laboratory techniques.
+
+                     Only add skills that I have actually
+                     developed through coursework, research,
+                     employment, or completed training. -->
+                <h3 class="toolkit-title" id="skills">
                     Technical toolkit
                 </h3>
 
+                <!-- The skills class creates the grid of
+                     technical skill categories.
+
+                     Each category has its own heading
+                     and collection of skill tags.
+
+                     Individual span elements are styled
+                     as small bordered labels through CSS. -->
                 <div class="skills">
 
-                    <!-- CAD AND PROTOTYPING -->
 
+                    <!-- ======================================
+                         MECHANICAL DESIGN AND PROTOTYPING
+                         ====================================== -->
+
+                    <!-- Place mechanical design first because
+                         it is a major focus of my portfolio.
+
+                         This category combines CAD software,
+                         engineering documentation, and
+                         physical fabrication techniques. -->
                     <div>
 
-                        <h4>CAD and prototyping</h4>
+                        <h4>
+                            Mechanical design &amp; prototyping
+                        </h4>
 
                         <p class="tags">
 
+                            <!-- CAD and design software. -->
                             <span>SolidWorks</span>
                             <span>AutoCAD</span>
+
+                            <!-- Physical fabrication methods. -->
                             <span>3D printing</span>
                             <span>Laser cutting</span>
                             <span>Polymer casting</span>
+
+                            <!-- Mechanical design documentation
+                                 and research component design. -->
+                            <span>Engineering drawings</span>
+                            <span>Dimensional tolerancing</span>
+                            <span>Fixture design</span>
 
                         </p>
 
                     </div>
 
-                    <!-- TESTING AND CHARACTERIZATION -->
 
+                    <!-- ======================================
+                         TESTING AND CHARACTERIZATION
+                         ====================================== -->
+
+                    <!-- Include the mechanical and material
+                         characterization techniques used
+                         during my research experience. -->
                     <div>
 
-                        <h4>Testing and characterization</h4>
+                        <h4>
+                            Testing and characterization
+                        </h4>
 
                         <p class="tags">
 
+                            <!-- Mechanical testing methods. -->
                             <span>Tensile testing</span>
                             <span>Tear testing</span>
                             <span>Cyclic testing</span>
+
+                            <!-- Chemical and surface
+                                 characterization methods. -->
                             <span>FTIR</span>
                             <span>Contact angle</span>
+
+                            <!-- Additional material
+                                 characterization techniques. -->
                             <span>DMA</span>
                             <span>STA</span>
 
@@ -653,11 +1396,23 @@
 
                     </div>
 
-                    <!-- MANUFACTURING AND QUALITY -->
 
+                    <!-- ======================================
+                         MANUFACTURING AND QUALITY
+                         ====================================== -->
+
+                    <!-- This category highlights experience
+                         with material inspection and
+                         engineering documentation.
+
+                         Do not add formal quality-system
+                         qualifications unless I have
+                         completed the relevant training. -->
                     <div>
 
-                        <h4>Manufacturing and quality</h4>
+                        <h4>
+                            Manufacturing and quality
+                        </h4>
 
                         <p class="tags">
 
@@ -669,11 +1424,19 @@
 
                     </div>
 
-                    <!-- BIOMEDICAL RESEARCH -->
 
+                    <!-- ======================================
+                         BIOMEDICAL RESEARCH
+                         ====================================== -->
+
+                    <!-- Include the research techniques
+                         that complement my mechanical and
+                         product-development experience. -->
                     <div>
 
-                        <h4>Biomedical research</h4>
+                        <h4>
+                            Biomedical research
+                        </h4>
 
                         <p class="tags">
 
@@ -687,17 +1450,29 @@
 
                     </div>
 
-                    <!-- PROGRAMMING AND ANALYSIS -->
 
+                    <!-- ======================================
+                         PROGRAMMING AND ANALYSIS
+                         ====================================== -->
+
+                    <!-- Include programming tools and
+                         computational analysis methods
+                         used in my engineering projects. -->
                     <div>
 
-                        <h4>Programming and analysis</h4>
+                        <h4>
+                            Programming and analysis
+                        </h4>
 
                         <p class="tags">
 
+                            <!-- Programming and analysis tools. -->
                             <span>MATLAB</span>
                             <span>Arduino</span>
                             <span>Excel</span>
+
+                            <!-- Biomedical signal processing
+                                 and data-analysis techniques. -->
                             <span>Signal processing</span>
                             <span>PCA</span>
                             <span>K-means</span>
@@ -706,11 +1481,19 @@
 
                     </div>
 
-                    <!-- LAB SOFTWARE -->
 
+                    <!-- ======================================
+                         LABORATORY SOFTWARE
+                         ====================================== -->
+
+                    <!-- Include the laboratory software
+                         and instrument platforms associated
+                         with my research experience. -->
                     <div>
 
-                        <h4>Lab software</h4>
+                        <h4>
+                            Lab software
+                        </h4>
 
                         <p class="tags">
 
@@ -723,12 +1506,52 @@
 
                 </div>
 
+
+                <!-- ==========================================
+                     FUTURE CERTIFICATIONS
+                     ========================================== -->
+
+                <!-- A separate certifications section can
+                     be added here as I earn credentials.
+
+                     Possible future additions include CAD,
+                     engineering drawing, quality-system,
+                     and other relevant technical training.
+
+                     Only list completed certifications or
+                     courses, and distinguish professional
+                     certifications from course-completion
+                     certificates.
+
+                     Do not add unfinished certifications
+                     as if they have already been earned. -->
+
             </div>
 
         </section>
 
-        <!-- LAB PHOTO GALLERY -->
 
+        <!-- ==================================================
+             IN THE LAB
+             ================================================== -->
+
+        <!-- This section provides additional photographs
+             of my hands-on research and engineering work.
+
+             Unlike the individual project galleries, this
+             section includes broader laboratory experience.
+
+             The images should demonstrate different skills
+             and activities rather than repeat several
+             photographs of the same task.
+
+             The lab ID is recognized by gallery.js, so
+             visitors can click any of these photographs
+             to enlarge them.
+
+             The lab gallery remains separate from the
+             homepage Design Gallery when using the
+             previous and next image controls. -->
         <section id="lab">
 
             <div class="section-inner">
@@ -739,103 +1562,169 @@
                     Hands-on research and engineering
                 </p>
 
+                <!-- Desktop styling uses three columns.
+                     Mobile styling reduces this to two.
+
+                     The shared CSS uses object-fit: contain
+                     to preserve the original image proportions. -->
                 <div class="figs small">
 
-                    <!-- LAB PHOTO 1 -->
 
-                    <figure>
+                    <!-- ======================================
+                         LASER CUTTING
+                         ====================================== -->
 
-                        <img
-                            src="assets/img/lab-cells.jpg"
-                            alt="Counting cells"
-                            loading="lazy"
-                        >
+                    <!-- Document research component fabrication.
 
-                        <figcaption>
-                            COUNTING CELLS
-                        </figcaption>
+                         Keep the caption associated with
+                         the actual fabrication activity.
 
-                    </figure>
-
-                    <!-- LAB PHOTO 2 -->
-
-                    <figure>
-
-                        <img
-                            src="assets/img/lab-samples.jpg"
-                            alt="Polymer samples"
-                            loading="lazy"
-                        >
-
-                        <figcaption>
-                            POLYMER SAMPLES
-                        </figcaption>
-
-                    </figure>
-
-                    <!-- LAB PHOTO 3 -->
-
-                    <figure>
-
-                        <img
-                            src="assets/img/lab-silicone.jpg"
-                            alt="Silicone casting"
-                            loading="lazy"
-                        >
-
-                        <figcaption>
-                            SILICONE CASTING
-                        </figcaption>
-
-                    </figure>
-
-                    <!-- LAB PHOTO 4 -->
-
-                    <figure>
-
-                        <img
-                            src="assets/img/lab-angle.jpg"
-                            alt="Contact angle measurements"
-                            loading="lazy"
-                        >
-
-                        <figcaption>
-                            CONTACT ANGLE MEASUREMENTS
-                        </figcaption>
-
-                    </figure>
-
-                    <!-- LAB PHOTO 5 -->
-
-                    <figure>
-
-                        <img
-                            src="assets/img/lab-silicone2.jpg"
-                            alt="Silicone casting"
-                            loading="lazy"
-                        >
-
-                        <figcaption>
-                            SILICONE CASTING
-                        </figcaption>
-
-                    </figure>
-
-                    <!-- LAB PHOTO 6 -->
-
+                         Do not describe a laser-cutting
+                         fixture as a casting mold. -->
                     <figure>
 
                         <img
                             src="assets/img/lab-laser.jpg"
                             alt="Laser cutting"
-                            loading="lazy"
-                        >
+                            loading="lazy">
 
                         <figcaption>
-                            LASER CUTTING
+                            Research component fabrication · laser cutting
                         </figcaption>
 
                     </figure>
+
+
+                    <!-- ======================================
+                         SILICONE CASTING
+                         ====================================== -->
+
+                    <!-- Show an example of polymer-related
+                         fabrication work performed in
+                         the research laboratory. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/lab-silicone.jpg"
+                            alt="Silicone casting"
+                            loading="lazy">
+
+                        <figcaption>
+                            Polymer film fabrication · silicone casting
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         POLYMER BIOMATERIAL SAMPLES
+                         ====================================== -->
+
+                    <!-- Represent the biomaterials portion
+                         of my cardiovascular research.
+
+                         Keep material-specific research
+                         information confidential unless
+                         approved for public release. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/lab-samples.jpg"
+                            alt="Polymer samples"
+                            loading="lazy">
+
+                        <figcaption>
+                            Candidate cardiovascular biomaterials
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         SURFACE CHARACTERIZATION
+                         ====================================== -->
+
+                    <!-- Include a photograph associated
+                         with contact-angle measurements.
+
+                         This demonstrates material
+                         characterization experience. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/lab-angle.jpg"
+                            alt="Contact angle measurements"
+                            loading="lazy">
+
+                        <figcaption>
+                            Surface wettability characterization
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         ADDITIONAL SILICONE CASTING
+                         ====================================== -->
+
+                    <!-- A second photograph documenting
+                         silicone casting work.
+
+                         This image can be replaced in the
+                         future with another approved
+                         fabrication or testing photograph
+                         if I want more variety. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/lab-silicone2.jpg"
+                            alt="Silicone casting"
+                            loading="lazy">
+
+                        <figcaption>
+                            Additional silicone casting work
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- ======================================
+                         CELL PREPARATION
+                         ====================================== -->
+
+                    <!-- This photograph represents the
+                         biological research portion of
+                         my microfluidics experience. -->
+                    <figure>
+
+                        <img
+                            src="assets/img/lab-cells.jpg"
+                            alt="Counting cells"
+                            loading="lazy">
+
+                        <figcaption>
+                            Cell preparation for microfluidic experiments
+                        </figcaption>
+
+                    </figure>
+
+
+                    <!-- FUTURE LAB GALLERY UPDATES
+
+                         Prioritize photographs demonstrating
+                         mechanical testing, CAD-related
+                         fabrication, fixture development,
+                         material inspection, and prototyping.
+
+                         Keep the captions accurate.
+
+                         Avoid blurry or stretched images.
+
+                         Only use photographs that are
+                         appropriate for a public portfolio.
+
+                         New figures will automatically
+                         receive the shared zoom functionality. -->
 
                 </div>
 
@@ -845,38 +1734,67 @@
 
     </main>
 
-    <!-- FULL-WIDTH CONTACT FOOTER -->
 
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
+    <!-- The footer provides professional contact links.
+
+         Its brown background extends across the entire
+         browser width, matching the navigation, hero,
+         and Background sections.
+
+         The contact ID is used by the navigation and
+         hero Contact button. -->
     <footer id="contact">
 
         <div class="section-inner">
 
             <h2>Contact</h2>
 
+
+            <!-- ==============================================
+                 GENERAL LOCATION
+                 ============================================== -->
+
+            <!-- Only include the general city and state.
+
+                 A small inline SVG creates the location
+                 pin without requiring another image file. -->
             <p class="contact-location">
 
+                <!-- The SVG is decorative because the
+                     location is also written as text.
+
+                     aria-hidden prevents screen readers
+                     from announcing an unnecessary icon.
+
+                     currentColor allows the icon to use
+                     the text color defined in CSS. -->
                 <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
+                    aria-hidden="true"
                     fill="none"
+                    height="18"
                     stroke="currentColor"
-                    stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    aria-hidden="true"
-                >
+                    stroke-width="1.5"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    xmlns="http://www.w3.org/2000/svg">
 
+                    <!-- Outer location-pin outline. -->
                     <path
-                        d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
-                    />
+                        d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z">
+                    </path>
 
+                    <!-- Small circle inside the location pin. -->
                     <circle
                         cx="12"
                         cy="10"
-                        r="3"
-                    />
+                        r="3">
+                    </circle>
 
                 </svg>
 
@@ -884,12 +1802,24 @@
 
             </p>
 
+
+            <!-- ==============================================
+                 PROFESSIONAL LINKS
+                 ============================================== -->
+
+            <!-- Keep these links consistent with the
+                 contact information on the project pages. -->
             <p class="links">
 
+                <!-- LinkedIn professional profile. -->
                 <a href="https://www.linkedin.com/in/lillian-madrid/">
                     LinkedIn ↗
                 </a>
 
+                <!-- Current resume.
+
+                     Keep the filename consistent when
+                     uploading a revised version. -->
                 <a href="assets/Lillian_Madrid_Resume.pdf">
                     Resume (PDF) ↗
                 </a>
@@ -900,6 +1830,106 @@
 
     </footer>
 
+
+    <!-- ======================================================
+         SHARED IMAGE GALLERY JAVASCRIPT
+         ====================================================== -->
+
+    <!-- Load the shared image viewer after the homepage
+         has been parsed.
+
+         The script automatically finds images inside:
+
+         #design-gallery .figs
+         #lab .figs
+
+         It wraps these images in accessible buttons so
+         visitors can click or use their keyboard to open
+         the enlarged image viewer.
+
+         Available controls include:
+
+         Previous image.
+         Next image.
+         Zoom in.
+         Zoom out.
+         Fit image.
+         Close viewer.
+
+         The headshot and project thumbnails are intentionally
+         excluded because they serve different purposes.
+
+         Project thumbnails should continue opening their
+         corresponding project pages instead of opening
+         the image viewer. -->
+    <script defer src="js/gallery.js"></script>
+
 </body>
 
 </html>
+
+
+<!-- ==========================================================
+     WEBSITE MAINTENANCE CHECKLIST
+     ==========================================================
+
+     WHEN UPDATING MY RESUME:
+
+     Replace assets/Lillian_Madrid_Resume.pdf.
+     Keep the same filename so existing links still work.
+
+
+     WHEN UPDATING MY GPA:
+
+     Change the GPA in the quick-facts section.
+     Change the GPA in the Background section.
+     Update the resume if necessary.
+
+
+     WHEN ADDING A PROJECT:
+
+     Create a new HTML file inside projects/.
+     Add the project images inside assets/img/.
+     Add any demonstration videos inside assets/video/.
+     Duplicate a project-entry block on this homepage.
+     Update the project count and numbering.
+     Update previous and next links on related pages.
+
+
+     WHEN ADDING AN IMAGE:
+
+     Upload the image to assets/img/.
+     Check that the filename matches the HTML exactly.
+     Include meaningful alternative text.
+     Include an accurate caption.
+     Preserve individual and team credits.
+
+
+     WHEN CHANGING THE WEBSITE APPEARANCE:
+
+     Edit css/style.css.
+     Change the root color variables for a new palette.
+     Change the root font variable for a new font.
+     Check both desktop and mobile layouts.
+
+
+     WHEN CHANGING IMAGE ZOOM FUNCTIONALITY:
+
+     Edit js/gallery.js.
+     Edit the corresponding viewer styles in style.css.
+     Test the viewer on both desktop and mobile.
+
+
+     BEFORE PUBLISHING AN UPDATE:
+
+     Check the homepage navigation.
+     Open every project page.
+     Check previous and next project links.
+     Check image paths.
+     Test the image enlargement controls.
+     Test video playback.
+     Open the resume PDF.
+     Check the mobile layout.
+     Review research confidentiality and team credits.
+
+     ========================================================== -->

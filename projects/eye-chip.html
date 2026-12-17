@@ -1,107 +1,423 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     EYE-CHIP OPTICAL SENSOR
+     ENGR 7B | February – March 2025
+
+     This project combines microfluidic design, optical sensing,
+     physical fabrication, electronics, and Arduino programming.
+
+     I want this page to emphasize the hands-on engineering
+     involved in assembling and troubleshooting the prototype,
+     as well as the team's experimental evaluation.
+
+     The optical sensor enclosure belongs to this project,
+     not the Morse Code Learning Device.
+     ========================================================== -->
+
 <head>
+
+    <!-- Character encoding for scientific symbols such as µ. -->
     <meta charset="utf-8">
+
+    <!-- Allow the layout to respond to the visitor's screen size. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>EYE-Chip Optical Sensor — Lillian Madrid</title>
+
+    <!-- Describe the overall device and its main components. -->
     <meta name="description" content="A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Keep the browser theme consistent with the portfolio. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources. Main typography is set in CSS. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Shared stylesheet for all engineering project pages. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         SHARED WEBSITE NAVIGATION
+         ====================================================== -->
+
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Return to the homepage by clicking the portfolio name. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         PROJECT HEADER
+         ====================================================== -->
+
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <!-- Quick link back to the project showcase. -->
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-02 · MICROFLUIDICS · OPTICAL SENSING</p>
-    <h1>EYE-Chip Optical Sensor</h1>
-    <p class="sub">ENGR 7B · Feb–Mar 2025 · Team project</p>
-    <p class="lead">A microfluidic chip with an LED and RGB sensor that measures fluorescein concentration. Four staging wells feed a central detection well, and capillary check valves reduce backflow.</p>
+        <!-- EYE-Chip is the second featured engineering project.
 
-    <!-- ============================================================
-         MAIN IMAGES: 3 across.
-         class "figs"  = gallery grid (defined in css/style.css)
-         class "three" = 3 across
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs three">
-        <!-- Image 1 (left) -->
-        <figure>
-            <img src="../assets/img/eye-chip.jpg" alt="MICROFLUIDIC CHIP" loading="lazy">
-            <figcaption>MICROFLUIDIC CHIP</figcaption>
-        </figure>
-        <!-- Image 2 (middle) -->
-        <figure>
-            <img src="../assets/img/eye-drawing.jpg" alt="CHIP ENGINEERING DRAWING" loading="lazy">
-            <figcaption>CHIP ENGINEERING DRAWING</figcaption>
-        </figure>
-        <!-- Image 3 (right) -->
-        <figure>
-            <img src="../assets/img/eye-enclosure.jpg" alt="OPTICAL SENSOR ENCLOSURE" loading="lazy">
-            <figcaption>OPTICAL SENSOR ENCLOSURE</figcaption>
-        </figure>
-    </div>
+             I placed it near the beginning because it combines
+             device development, fabrication, and testing. -->
+        <p class="rec">
+            REC-02 · MICROFLUIDICS · OPTICAL SENSING
+        </p>
 
-    <!-- TEXT SECTION: My Contribution -->
-    <h2>My Contribution</h2>
-    <p>Fabricated the chip, assisted with Arduino programming, checked fluid flow, and assembled the optical sensing system, with plenty of trial and error to make sure the chip worked properly.</p>
+        <h1>EYE-Chip Optical Sensor</h1>
 
-    <!-- TEXT SECTION: Design and Fabrication (each <li> is one bullet point; <b> makes text bold) -->
-    <h2>Design and Fabrication</h2>
-    <ul>
-        <li><b>Chip:</b> 200 µm channel depth, 3 µL detection well, 275/400 µm channels.</li>
-        <li><b>Sensing:</b> the RGB sensor reads green emission from fluorescein excited by the LED.</li>
-    </ul>
+        <p class="sub">
+            ENGR 7B · Feb–Mar 2025 · Team project
+        </p>
 
-    <!-- TEXT SECTION: Testing and Results -->
-    <h2>Testing and Results</h2>
-    <ul>
-        <li>Four known concentrations were tested three times each, with water flushes between trials.</li>
-        <li>Calibration error was <b>3.45%</b> for the darker sample and <b>30%</b> for the lighter sample.</li>
-    </ul>
 
-    <!-- TEXT SECTION: Limitations -->
-    <h2>Limitations</h2>
-    <p>Residual moisture, light leakage, and the linear calibration model may contribute to error.</p>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="rover.html"><span>← PREV</span>Rock ’n’ Rover</a>
-        <a href="morse.html" class="r"><span>NEXT →</span>Morse Code Learning Device</a>
-    </div>
+        <!-- Introduce the physical device and explain how
+             the microfluidic and optical components work
+             together at a high level.
+
+             The staging wells feed the detection region,
+             where the optical measurements are collected. -->
+        <section class="case-section">
+
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                A microfluidic chip with an LED and RGB sensor
+                that measures fluorescein concentration.
+                Four staging wells feed a central detection well,
+                and capillary check valves reduce backflow.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- This section highlights my hands-on involvement.
+
+             I contributed to fabrication, assembly, programming
+             assistance, and troubleshooting.
+
+             Keep these contributions separate from the
+             engineering drawings and CAD work completed
+             collectively by the team. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <p>
+                Fabricated the chip, assisted with Arduino
+                programming, checked fluid flow, and assembled
+                the optical sensing system, with plenty of
+                trial and error to make sure the chip worked
+                properly.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- Include the actual chip dimensions to demonstrate
+             the scale and physical design of the device.
+
+             The second item explains the optical sensing
+             principle used to evaluate fluorescein concentration. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <ul>
+
+                <!-- Documented dimensions from the team design.
+
+                     Keep the original units when updating
+                     this section or referencing the drawings. -->
+                <li>
+                    <b>Chip:</b>
+                    200 µm channel depth,
+                    3 µL detection well,
+                    275/400 µm channels.
+                </li>
+
+                <!-- The green channel was used for the
+                     fluorescein sensing measurements. -->
+                <li>
+                    <b>Sensing:</b>
+                    the RGB sensor reads green emission
+                    from fluorescein excited by the LED.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT GALLERY
+             ================================================== -->
+
+        <!-- I selected three images that show different
+             aspects of the engineering project:
+
+             1. The fabricated microfluidic chip.
+             2. The dimensioned engineering drawing.
+             3. The optical sensor enclosure.
+
+             These are more useful together than several
+             nearly identical photographs of the same part.
+
+             The shared image viewer allows visitors to zoom
+             into the engineering drawing and enclosure. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- Photograph of the physical chip.
+                     This is also used as the homepage thumbnail. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eye-chip.jpg"
+                        alt="MICROFLUIDIC CHIP"
+                        loading="lazy">
+
+                    <figcaption>
+                        MICROFLUIDIC CHIP
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Team engineering drawing.
+
+                     Preserve the original image proportions
+                     so dimensions and annotations are not
+                     stretched or cropped. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eye-drawing.jpg"
+                        alt="CHIP ENGINEERING DRAWING"
+                        loading="lazy">
+
+                    <figcaption>
+                        CHIP ENGINEERING DRAWING
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- Optical sensor enclosure.
+
+                     IMPORTANT:
+                     This casing belongs to the EYE-Chip
+                     optical sensing project.
+
+                     Do not move this image into the Morse
+                     Code Learning Device gallery. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eye-enclosure.jpg"
+                        alt="OPTICAL SENSOR ENCLOSURE"
+                        loading="lazy">
+
+                    <figcaption>
+                        OPTICAL SENSOR ENCLOSURE
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RESULTS AND PERFORMANCE
+             ================================================== -->
+
+        <!-- Include the experimental evaluation rather than
+             only showing the finished prototype.
+
+             The reported calibration errors are specific
+             to the samples evaluated during this project. -->
+        <section class="case-section">
+
+            <h2>Results &amp; Performance</h2>
+
+            <ul>
+
+                <!-- Four concentrations with three trials each
+                     provided repeated measurements for the
+                     team's calibration work. -->
+                <li>
+                    Four known concentrations were tested
+                    three times each, with water flushes
+                    between trials.
+                </li>
+
+                <!-- Preserve both error values.
+
+                     The lighter sample had a considerably
+                     larger error, which is important when
+                     discussing the limitations of the design. -->
+                <li>
+                    Calibration error was <b>3.45%</b>
+                    for the darker sample and <b>30%</b>
+                    for the lighter sample.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             LIMITATIONS AND FUTURE IMPROVEMENTS
+             ================================================== -->
+
+        <!-- This section shows that the team considered
+             possible sources of measurement error.
+
+             These are potential contributing factors,
+             not experimentally confirmed causes of every
+             observed calibration error. -->
+        <section class="case-section">
+
+            <h2>Limitations &amp; Future Improvements</h2>
+
+            <p>
+                Residual moisture, light leakage, and the
+                linear calibration model may contribute
+                to error.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Full team credits for the EYE-Chip project.
+             Keep the names consistent with the project records. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Kaylyn Nguyen, Arianna Sotudeh,
+                Alexis Natividad, Lillian Madrid,
+                Dasha Volkova, Anna Cheng,
+                Ximena Jimenez
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PREVIOUS AND NEXT PROJECTS
+             ================================================== -->
+
+        <!-- Current portfolio sequence:
+             Minerva → EYE-Chip → Parallel AESOP.
+
+             Keep the navigation order consistent with the
+             numbered project entries on the homepage. -->
+        <div class="pn">
+
+            <a href="minerva.html">
+                <span>← PREV</span>
+                Minerva Four-Blade Speculum
+            </a>
+
+            <a class="r" href="aesop.html">
+                <span>NEXT →</span>
+                Parallel AESOP Cell Engineering
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
+    <!-- The footer uses the shared full-width brown styling. -->
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <!-- Replacing the resume PDF with the same filename
+                 automatically updates this link. -->
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- ======================================================
+         IMAGE ZOOM FUNCTIONALITY
+         ====================================================== -->
+
+    <!-- Load the same viewer used by the other project pages.
+
+         Visitors can enlarge the chip, engineering drawing,
+         and optical enclosure without leaving the page. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

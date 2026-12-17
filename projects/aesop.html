@@ -1,110 +1,321 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ======================================================
+     PARALLEL AESOP CELL ENGINEERING
+     BioMiNT Research Lab
+     May 2025 – November 2026
+
+     This page documents my undergraduate research involving
+     parallel microfluidic channels and cell engineering.
+
+     I want this page to highlight my CAD design experience,
+     experimental contributions and research presentations
+     without overstating my individual contributions.
+     ====================================================== -->
+
 <head>
+
+    <!-- Basic browser settings. UTF-8 supports special
+         characters such as arrows and scientific symbols. -->
     <meta charset="utf-8">
+
+    <!-- Allows the page to adjust to phones and tablets. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title displayed in the browser tab. -->
     <title>Parallel AESOP Cell Engineering — Lillian Madrid</title>
+
+    <!-- Short description for search engines and link previews. -->
     <meta name="description" content="Research on parallel microfluidic channels to raise the throughput of acoustic-electric orbiting shear poration (AESOP), which uses acoustic-induced vortices and a mild electric field to deliver therapeutic molecules into cells.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Match the browser theme to the portfolio's brown palette. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources. The main website font is
+         currently controlled by the Georgia variable in CSS. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <!-- All project pages use the same stylesheet.
+         The ../ moves up from the projects folder. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ==================================================
+         NAVIGATION
+         ================================================== -->
+
+    <!-- Keep this navigation consistent across project pages.
+         These links return to specific homepage sections. -->
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Clicking the portfolio name returns to the homepage. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ==================================================
+         PROJECT HEADER
+         ================================================== -->
+
+    <!-- The proj class controls the width, spacing and
+         typography of individual project pages. -->
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <!-- Quick way to return to the complete project list. -->
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-06 · RESEARCH · MICROFLUIDICS</p>
-    <h1>Parallel AESOP Cell Engineering</h1>
-    <p class="sub">BioMiNT Lab · May 2025–Nov 2026</p>
-    <p class="lead">Research on parallel microfluidic channels to raise the throughput of acoustic-electric orbiting shear poration (AESOP), which uses acoustic-induced vortices and a mild electric field to deliver therapeutic molecules into cells.</p>
+        <!-- REC-03 corresponds to project 03 on the homepage.
+             Update this number if I rearrange the projects. -->
+        <p class="rec">REC-03 · RESEARCH · MICROFLUIDICS</p>
 
-    <!-- ============================================================
-         MAIN IMAGES: 2 across (2 on top, 2 on bottom).
-         class "figs"   = gallery grid (defined in css/style.css)
-         class "center" = every picture sits in the same-size frame,
-                          so the pictures in each row line up
-                          horizontally with each other
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs center">
-        <!-- Image 1 (top left) -->
-        <figure>
-            <img src="../assets/img/aesop-passage.jpg" alt="PASSAGING CELLS" loading="lazy">
-            <figcaption>PASSAGING CELLS</figcaption>
-        </figure>
-        <!-- Image 2 (top right) -->
-        <figure>
-            <img src="../assets/img/aesop-present.jpg" alt="RESEARCH PRESENTATION" loading="lazy">
-            <figcaption>RESEARCH PRESENTATION</figcaption>
-        </figure>
-        <!-- Image 3 (bottom left) -->
-        <figure>
-            <img src="../assets/img/aesop-urop.jpg" alt="UROP RESEARCH POSTER" loading="lazy">
-            <figcaption>UROP RESEARCH POSTER</figcaption>
-        </figure>
-        <!-- Image 4 (bottom right) -->
-        <figure>
-            <img src="../assets/img/aesop-bic.jpg" alt="BIC RESEARCH POSTER" loading="lazy">
-            <figcaption>BIC RESEARCH POSTER</figcaption>
-        </figure>
-    </div>
+        <h1>Parallel AESOP Cell Engineering</h1>
 
-    <!-- TEXT SECTION: My Contribution -->
-    <h2>My Contribution</h2>
-    <p>Designed three parallel-channel microfluidic prototypes in AutoCAD, supported experiments, and presented the work with the team.</p>
+        <!-- Research lab and dates of participation. -->
+        <p class="sub">BioMiNT Lab · May 2025–Nov 2026</p>
 
-    <!-- TEXT SECTION: Methodology (each <li> is one bullet point) -->
-    <h2>Methodology</h2>
-    <ul>
-        <li>Parallel channels aim to improve throughput and dose consistency for the acoustic-electric platform.</li>
-        <li>Experimental work included mammalian cell culture (T and K562), electrode and wafer fabrication, and microfluidic testing.</li>
-    </ul>
 
-    <!-- TEXT SECTION: Status -->
-    <h2>Status</h2>
-    <ul>
-        <li>Evaluation investigated acoustic parameters. Electric-field optimization and flow-cytometry assessment were ongoing.</li>
-        <li>Presented at the UCI Undergraduate Research Symposium and the Bioengineering Institute of California 2026 Symposium.</li>
-    </ul>
+        <!-- ==============================================
+             PROJECT OVERVIEW
+             ============================================== -->
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="minerva.html"><span>← PREV</span>Minerva Four-Blade Speculum</a>
-        <a href="cell-counter.html" class="r"><span>NEXT →</span>Automated Cell Counter and Viability</a>
-    </div>
+        <!-- Introduce AESOP before discussing my contributions.
+             Not every visitor will be familiar with microfluidics
+             or acoustic-electric cell engineering. -->
+        <section class="case-section">
+
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                Research on parallel microfluidic channels to raise
+                the throughput of acoustic-electric orbiting shear
+                poration (AESOP), which uses acoustic-induced
+                vortices and a mild electric field to deliver
+                therapeutic molecules into cells.
+            </p>
+
+        </section>
+
+
+        <!-- ==============================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ============================================== -->
+
+        <!-- This section focuses specifically on what I did.
+             Keep my three AutoCAD prototypes visible because
+             they demonstrate engineering design experience. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <p>
+                Designed three parallel-channel microfluidic
+                prototypes in AutoCAD, supported experiments,
+                and presented the work with the team.
+            </p>
+
+        </section>
+
+
+        <!-- ==============================================
+             ENGINEERING METHODOLOGY
+             ============================================== -->
+
+        <!-- Explain the purpose of parallelization and the
+             experimental methods associated with the research.
+             Throughput improvement is a research objective,
+             not a confirmed performance result. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <ul>
+                <li>
+                    Parallel channels aim to improve throughput
+                    and dose consistency for the acoustic-electric
+                    platform.
+                </li>
+
+                <li>
+                    Experimental work included mammalian cell
+                    culture (T and K562), electrode and wafer
+                    fabrication, and microfluidic testing.
+                </li>
+            </ul>
+
+        </section>
+
+
+        <!-- ==============================================
+             RESEARCH PHOTO GALLERY
+             ============================================== -->
+
+        <!-- The figs class provides the shared gallery styling.
+             case-gallery keeps the images in an aligned layout.
+
+             Each figure contains one image and its caption.
+             gallery.js automatically makes these images clickable.
+
+             Lazy loading avoids loading every photograph
+             immediately when someone opens the page. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- Laboratory experience involving cell culture. -->
+                <figure>
+                    <img
+                        src="../assets/img/aesop-passage.jpg"
+                        alt="PASSAGING CELLS"
+                        loading="lazy">
+
+                    <figcaption>PASSAGING CELLS</figcaption>
+                </figure>
+
+                <!-- Photograph documenting research communication. -->
+                <figure>
+                    <img
+                        src="../assets/img/aesop-present.jpg"
+                        alt="RESEARCH PRESENTATION"
+                        loading="lazy">
+
+                    <figcaption>RESEARCH PRESENTATION</figcaption>
+                </figure>
+
+                <!-- UCI Undergraduate Research Symposium poster. -->
+                <figure>
+                    <img
+                        src="../assets/img/aesop-urop.jpg"
+                        alt="UROP RESEARCH POSTER"
+                        loading="lazy">
+
+                    <figcaption>UROP RESEARCH POSTER</figcaption>
+                </figure>
+
+                <!-- Bioengineering Institute of California poster. -->
+                <figure>
+                    <img
+                        src="../assets/img/aesop-bic.jpg"
+                        alt="BIC RESEARCH POSTER"
+                        loading="lazy">
+
+                    <figcaption>BIC RESEARCH POSTER</figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================================
+             RESEARCH STATUS
+             ============================================== -->
+
+        <!-- Keep completed work separate from ongoing evaluation.
+             Do not add unpublished performance data or claim
+             that the platform achieved a particular improvement
+             unless the research supports that conclusion. -->
+        <section class="case-section">
+
+            <h2>Research Status</h2>
+
+            <ul>
+                <li>
+                    Evaluation investigated acoustic parameters.
+                    Electric-field optimization and flow-cytometry
+                    assessment were ongoing.
+                </li>
+
+                <li>
+                    Presented at the UCI Undergraduate Research
+                    Symposium and the Bioengineering Institute
+                    of California 2026 Symposium.
+                </li>
+            </ul>
+
+        </section>
+
+
+        <!-- ==============================================
+             PREVIOUS AND NEXT PROJECTS
+             ============================================== -->
+
+        <!-- The pn class creates two navigation cards.
+             The r class aligns the next-project card to the right.
+
+             Keep these links consistent with the homepage order:
+             EYE-Chip → AESOP → Polymer Sterilization. -->
+        <div class="pn">
+
+            <a href="eye-chip.html">
+                <span>← PREV</span>
+                EYE-Chip Optical Sensor
+            </a>
+
+            <a class="r" href="polymer.html">
+                <span>NEXT →</span>
+                Polymer Sterilization Research
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ==================================================
+         CONTACT FOOTER
+         ================================================== -->
+
+    <!-- The contact ID connects this footer to the shared
+         full-width brown footer styling in style.css. -->
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
+        <!-- Keep the resume filename consistent across the site. -->
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
+
+        <!-- Clicking the email opens the visitor's email application. -->
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
         <p class="mut">Irvine, California</p>
+
     </footer>
+
+
+    <!-- Load the shared image viewer after the HTML is parsed.
+         No project-specific gallery JavaScript is necessary. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

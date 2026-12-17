@@ -1,123 +1,488 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     EEG SEIZURE-PATTERN ANALYSIS
+     BME 60B | February – March 2026
+
+     This project focuses on biomedical signal processing
+     using annotated EEG recordings and MATLAB.
+
+     I arranged the images so that the seizure and non-seizure
+     examples appear next to one another. This makes it easier
+     to compare the corresponding plots.
+
+     The reported results are specific to the selected recordings
+     and should not be interpreted as clinical validation.
+     ========================================================== -->
+
 <head>
+
+    <!-- Support scientific notation and special characters. -->
     <meta charset="utf-8">
+
+    <!-- Keep the page readable on desktop and mobile devices. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Browser tab title. -->
     <title>EEG Seizure-Pattern Analysis — Lillian Madrid</title>
+
+    <!-- Summarize the signal-processing methods for search engines. -->
     <meta name="description" content="A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Use the same brown theme as the homepage. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources retained for consistency. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Shared project styling.
+         All layout and color changes should generally be
+         made in this stylesheet rather than in individual pages. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         SHARED NAVIGATION
+         ====================================================== -->
+
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Portfolio name doubles as a homepage link. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
+        <!-- Link directly to the relevant homepage sections. -->
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         PROJECT INTRODUCTION
+         ====================================================== -->
+
+    <!-- The proj class provides the same reading width
+         and typography used by the other engineering projects. -->
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-04 · SIGNAL ANALYSIS · NEURO</p>
-    <h1>EEG Seizure-Pattern Analysis</h1>
-    <p class="sub">BME 60B · Feb–Mar 2026 · MATLAB</p>
-    <p class="lead">A MATLAB workflow that analyzes annotated seizure and non-seizure EEG recordings in one-second epochs, using filtering, band power, PCA, K-means clustering, and wavelet analysis.</p>
+        <!-- Project 07 in the current homepage order. -->
+        <p class="rec">
+            REC-07 · SIGNAL ANALYSIS · NEURO
+        </p>
 
-    <!-- ============================================================
-         MAIN IMAGES: 2 across (3 rows of 2).
-         class "figs" = gallery grid (defined in css/style.css)
-         Left column = non-seizure, right column = seizure.
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs">
-        <!-- Image 1 (row 1, left) -->
-        <figure>
-            <img src="../assets/img/eeg-pca-non.jpg" alt="NON-SEIZURE · PCA" loading="lazy">
-            <figcaption>NON-SEIZURE · PCA</figcaption>
-        </figure>
-        <!-- Image 2 (row 1, right) -->
-        <figure>
-            <img src="../assets/img/eeg-pca-seiz.jpg" alt="SEIZURE · PCA" loading="lazy">
-            <figcaption>SEIZURE · PCA</figcaption>
-        </figure>
-        <!-- Image 3 (row 2, left) -->
-        <figure>
-            <img src="../assets/img/eeg-wav-non.jpg" alt="NON-SEIZURE · WAVELET" loading="lazy">
-            <figcaption>NON-SEIZURE · WAVELET</figcaption>
-        </figure>
-        <!-- Image 4 (row 2, right) -->
-        <figure>
-            <img src="../assets/img/eeg-wav-seiz.jpg" alt="SEIZURE · WAVELET" loading="lazy">
-            <figcaption>SEIZURE · WAVELET</figcaption>
-        </figure>
-        <!-- Image 5 (row 3, left) -->
-        <figure>
-            <img src="../assets/img/eeg-t7-non.jpg" alt="NON-SEIZURE · T7 SIGNAL" loading="lazy">
-            <figcaption>NON-SEIZURE · T7 SIGNAL</figcaption>
-        </figure>
-        <!-- Image 6 (row 3, right) -->
-        <figure>
-            <img src="../assets/img/eeg-t7-seiz.jpg" alt="SEIZURE · T7 SIGNAL" loading="lazy">
-            <figcaption>SEIZURE · T7 SIGNAL</figcaption>
-        </figure>
-    </div>
+        <h1>EEG Seizure-Pattern Analysis</h1>
 
-    <!-- TEXT SECTION: My Contribution -->
-    <h2>My Contribution</h2>
-    <p>Located the EEG data files and contributed to seizure detection, artifact cleaning, visualizations, debugging, and the project demonstration.</p>
+        <!-- Course, project dates, and primary software. -->
+        <p class="sub">
+            BME 60B · Feb–Mar 2026 · MATLAB
+        </p>
 
-    <!-- TEXT SECTION: Signal Processing -->
-    <h2>Signal Processing</h2>
-    <p>EDF import → 0.5–40 Hz bandpass → 1-second epochs → delta, theta, alpha, and beta power → PCA → K-means.</p>
 
-    <!-- TEXT SECTION: Interpretation (each <li> is one bullet point) -->
-    <h2>Interpretation</h2>
-    <ul>
-        <li>Cluster IDs are arbitrary, and even non-seizure recordings yield two clusters, so epoch assignments should be compared with the known annotations.</li>
-        <li>Selected-file accuracy was 97.42% for non-seizure and 100% for seizure. These are recording-specific figures, not clinical accuracy.</li>
-        <li>PCA axes and wavelet scales are fitted independently, so compare corresponding plots with care.</li>
-    </ul>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- VIDEO: file is assets/video/eeg-seizure-detection.mp4, preview picture is assets/img/eeg-seizure-detection-poster.jpg -->
-    <h2>Video Demonstration</h2>
-    <video controls preload="metadata" poster="../assets/img/eeg-seizure-detection-poster.jpg">
-        <source src="../assets/video/eeg-seizure-detection.mp4" type="video/mp4">
-    </video>
-    <p class="cap">Project demonstration.</p>
+        <!-- Introduce the signal-processing problem before
+             presenting the individual plots.
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="morse.html"><span>← PREV</span>Morse Code Learning Device</a>
-        <a href="minerva.html" class="r"><span>NEXT →</span>Minerva Four-Blade Speculum</a>
-    </div>
+             The recordings were already annotated, which
+             provided a reference for evaluating the analysis. -->
+        <section class="case-section">
+
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                A MATLAB workflow that analyzes annotated
+                seizure and non-seizure EEG recordings in
+                one-second epochs, using filtering, band power,
+                PCA, K-means clustering, and wavelet analysis.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- Describe my role separately from the overall
+             signal-processing pipeline developed by the team.
+
+             This includes finding the recordings, helping
+             clean and analyze the signals, troubleshooting
+             the program, and demonstrating the results. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <p>
+                Located the EEG data files and contributed to
+                seizure detection, artifact cleaning,
+                visualizations, debugging, and the project
+                demonstration.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- The arrows show the order of the main processing
+             stages without requiring a separate flowchart.
+
+             EDF import:
+             Load the recorded EEG data.
+
+             Bandpass filtering:
+             Retain the frequency range used for analysis.
+
+             Epoching:
+             Divide the recordings into one-second segments.
+
+             Band power:
+             Extract frequency-domain features.
+
+             PCA:
+             Reduce the dimensionality of the feature data.
+
+             K-means:
+             Group epochs according to feature similarity.
+
+             Cluster labels still need to be interpreted using
+             the reference annotations. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <p>
+                EDF import → 0.5–40 Hz bandpass →
+                1-second epochs → delta, theta, alpha,
+                and beta power → PCA → K-means.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             EEG COMPARISON GALLERY
+             ================================================== -->
+
+        <!-- Keep the images in pairs.
+
+             Row 1: PCA results
+             Row 2: Wavelet results
+             Row 3: T7 signal plots
+
+             The non-seizure image should appear first in each
+             pair, followed by its seizure counterpart.
+
+             This ordering makes the comparison more intuitive.
+
+             All images can be enlarged through gallery.js,
+             which is useful for reading plot axes and labels. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- ==========================================
+                     ROW 1: PCA COMPARISON
+                     ========================================== -->
+
+                <!-- Non-seizure recording projected into
+                     principal-component space. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-pca-non.jpg"
+                        alt="NON-SEIZURE · PCA"
+                        loading="lazy">
+
+                    <figcaption>
+                        NON-SEIZURE · PCA
+                    </figcaption>
+
+                </figure>
+
+                <!-- Corresponding PCA visualization for
+                     the selected seizure recording. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-pca-seiz.jpg"
+                        alt="SEIZURE · PCA"
+                        loading="lazy">
+
+                    <figcaption>
+                        SEIZURE · PCA
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     ROW 2: WAVELET COMPARISON
+                     ========================================== -->
+
+                <!-- Wavelet analysis provides a time-frequency
+                     representation of the non-seizure recording. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-wav-non.jpg"
+                        alt="NON-SEIZURE · WAVELET"
+                        loading="lazy">
+
+                    <figcaption>
+                        NON-SEIZURE · WAVELET
+                    </figcaption>
+
+                </figure>
+
+                <!-- Keep the corresponding seizure wavelet
+                     directly beside the non-seizure example. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-wav-seiz.jpg"
+                        alt="SEIZURE · WAVELET"
+                        loading="lazy">
+
+                    <figcaption>
+                        SEIZURE · WAVELET
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     ROW 3: T7 SIGNAL COMPARISON
+                     ========================================== -->
+
+                <!-- Time-domain signal from the T7 channel. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-t7-non.jpg"
+                        alt="NON-SEIZURE · T7 SIGNAL"
+                        loading="lazy">
+
+                    <figcaption>
+                        NON-SEIZURE · T7 SIGNAL
+                    </figcaption>
+
+                </figure>
+
+                <!-- Corresponding T7 signal from the
+                     selected seizure recording. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/eeg-t7-seiz.jpg"
+                        alt="SEIZURE · T7 SIGNAL"
+                        loading="lazy">
+
+                    <figcaption>
+                        SEIZURE · T7 SIGNAL
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RESULTS AND PERFORMANCE
+             ================================================== -->
+
+        <!-- This section includes both the numerical results
+             and the interpretation issues encountered during
+             the project.
+
+             Keep the accuracy figures tied to the selected
+             recordings rather than presenting them as
+             generalized diagnostic performance. -->
+        <section class="case-section">
+
+            <h2>Results &amp; Performance</h2>
+
+            <ul>
+
+                <!-- K-means cluster numbers are arbitrary.
+
+                     Cluster 1 does not automatically mean
+                     non-seizure, and cluster 2 does not
+                     automatically mean seizure.
+
+                     The labels need to be interpreted using
+                     the known annotations. -->
+                <li>
+                    Cluster IDs are arbitrary, and even
+                    non-seizure recordings yield two clusters,
+                    so epoch assignments should be compared
+                    with the known annotations.
+                </li>
+
+                <!-- These percentages describe the selected
+                     recordings used in the project.
+
+                     Do not remove the recording-specific
+                     qualification when updating this page. -->
+                <li>
+                    Selected-file accuracy was 97.42% for
+                    non-seizure and 100% for seizure.
+                    These are recording-specific figures,
+                    not clinical accuracy.
+                </li>
+
+                <!-- Independently calculated PCA axes and
+                     wavelet scales may differ between plots. -->
+                <li>
+                    PCA axes and wavelet scales are fitted
+                    independently, so compare corresponding
+                    plots with care.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             VIDEO DEMONSTRATION
+             ================================================== -->
+
+        <!-- The video provides a more complete demonstration
+             of the MATLAB workflow than the static plots. -->
+        <section class="case-section">
+
+            <h2>Video Demonstration</h2>
+
+            <!-- Use the browser's native playback controls.
+
+                 The poster is displayed before playback.
+                 Metadata loading keeps the initial page
+                 from unnecessarily downloading the full video. -->
+            <video
+                controls
+                poster="../assets/img/eeg-seizure-detection-poster.jpg"
+                preload="metadata">
+
+                <source
+                    src="../assets/video/eeg-seizure-detection.mp4"
+                    type="video/mp4">
+
+            </video>
+
+            <p class="cap">
+                Project demonstration.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Preserve the full team credits. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Devin Ponciano, Mankaran Singh,
+                Lillian Madrid, Makaila Purser
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT NAVIGATION
+             ================================================== -->
+
+        <!-- Homepage order:
+             Morse Code → EEG → Automated Cell Counter.
+
+             Update both links if the project order changes. -->
+        <div class="pn">
+
+            <a href="morse.html">
+                <span>← PREV</span>
+                Morse Code Learning Device
+            </a>
+
+            <a class="r" href="cell-counter.html">
+                <span>NEXT →</span>
+                Automated Cell Counter and Viability
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
+        <!-- These links should match the rest of the portfolio. -->
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- Load the shared viewer so visitors can enlarge
+         the EEG plots and inspect smaller graph details.
+
+         No separate zoom code is needed for each plot. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

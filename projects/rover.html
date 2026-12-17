@@ -1,107 +1,552 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     ROCK 'N' ROVER
+     ENGR 7A | October – November 2024
+
+     This was an early engineering design project involving
+     a remote-controlled rover built for an obstacle course.
+
+     The project introduced me to physical prototyping,
+     mechanical assembly, engineering documentation,
+     design constraints, and collaborative problem-solving.
+
+     I included this project because it demonstrates the
+     mechanical side of my engineering experience, even
+     though it is not specifically a biomedical device.
+
+     The CAD models and overall rover design were team
+     contributions. My individual responsibilities focused
+     on documentation and assembly.
+     ========================================================== -->
+
 <head>
+
+    <!-- Support special characters and engineering symbols. -->
     <meta charset="utf-8">
+
+    <!-- Keep the page responsive on different devices. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Rock ’n’ Rover — Lillian Madrid</title>
+
+    <!-- Include the main mechanical design features and
+         documented competition performance in the description. -->
     <meta name="description" content="Remote-controlled rover built for a timed obstacle course. The team designed a custom plywood chassis with parallel steering and extended front wheels to avoid chassis interference, and finished in 38 seconds, placing 22nd of 56 teams.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Match the portfolio's brown theme. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources retained for consistency.
+
+         The primary website font is set in style.css. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Shared stylesheet for all engineering projects. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         WEBSITE NAVIGATION
+         ====================================================== -->
+
+    <!-- Keep this header consistent with the other projects. -->
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Clicking my name returns to the homepage. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
+        <!-- Direct links to the main homepage sections. -->
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         PROJECT HEADER
+         ====================================================== -->
+
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <!-- Return to the complete list of engineering work. -->
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-01 · ROBOTICS · PROTOTYPE</p>
-    <h1>Rock ’n’ Rover</h1>
-    <p class="sub">ENGR 7A · Oct–Nov 2024 · Team project</p>
-    <p class="lead">Remote-controlled rover built for a timed obstacle course. The team designed a custom plywood chassis with parallel steering and extended front wheels to avoid chassis interference, and finished in 38 seconds, placing 22nd of 56 teams.</p>
+        <!-- The rover is project 05 in the current portfolio.
 
-    <!-- ============================================================
-         MAIN IMAGES: 3 across.
-         class "figs"  = gallery grid (defined in css/style.css)
-         class "three" = 3 across
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs three">
-        <!-- Image 1 (left) -->
-        <figure>
-            <img src="../assets/img/rover-cad.jpg" alt="TEAM CAD MODEL" loading="lazy">
-            <figcaption>TEAM CAD MODEL</figcaption>
-        </figure>
-        <!-- Image 2 (middle) -->
-        <figure>
-            <img src="../assets/img/rover-built.jpg" alt="ASSEMBLED ROVER" loading="lazy">
-            <figcaption>ASSEMBLED ROVER</figcaption>
-        </figure>
-        <!-- Image 3 (right) -->
-        <figure>
-            <img src="../assets/img/rover-course.jpg" alt="OBSTACLE COURSE" loading="lazy">
-            <figcaption>OBSTACLE COURSE</figcaption>
-        </figure>
-    </div>
+             Its placement highlights mechanical prototyping
+             before the more computational projects. -->
+        <p class="rec">
+            REC-05 · ROBOTICS · PROTOTYPE
+        </p>
 
-    <!-- TEXT SECTION: My Contribution -->
-    <h2>My Contribution</h2>
-    <p>Contributed to project documentation and helped assemble the remote-controlled rover for the obstacle-course challenge.</p>
+        <h1>Rock ’n’ Rover</h1>
 
-    <!-- TEXT SECTION: Design Requirements (each <li> is one bullet point; <b> makes text bold) -->
-    <h2>Design Requirements</h2>
-    <ul>
-        <li><b>Size:</b> final rover is 7 × 10 in (width × length) with 85 mm wheels; design envelope was under 10 × 16 in excluding off-the-shelf chassis parts.</li>
-        <li><b>Chassis:</b> chamfered plywood with parallel steering and extended front wheels.</li>
-    </ul>
+        <!-- Original course and project completion dates. -->
+        <p class="sub">
+            ENGR 7A · Oct–Nov 2024 · Team project
+        </p>
 
-    <!-- TEXT SECTION: Results -->
-    <h2>Results</h2>
-    <ul>
-        <li><b>Course time:</b> 38 s.</li>
-        <li><b>Placement:</b> 22nd of 56 teams.</li>
-    </ul>
 
-    <!-- TEXT SECTION: Team -->
-    <h2>Team</h2>
-    <p>Lillian: documentation and assembly. Dylan: budget, testing, fabrication. Malia: budget, video, assembly. Oscar and Andrea: CAD. Enoch: electronics and team lead.</p>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="polymer.html"><span>← PREV</span>Polymer Sterilization Research</a>
-        <a href="eye-chip.html" class="r"><span>NEXT →</span>EYE-Chip Optical Sensor</a>
-    </div>
+        <!-- Introduce the engineering challenge and the
+             team's general mechanical design approach.
+
+             The rover needed to navigate an obstacle course
+             while satisfying the project constraints.
+
+             The final competition time and placement provide
+             a measurable outcome for the completed prototype. -->
+        <section class="case-section">
+
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                Remote-controlled rover built for a timed
+                obstacle course. The team designed a custom
+                plywood chassis with parallel steering and
+                extended front wheels to avoid chassis
+                interference, and finished in 38 seconds,
+                placing 22nd of 56 teams.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- Describe my actual responsibilities separately
+             from the team's overall mechanical design.
+
+             The CAD model is included later in the gallery,
+             but it should remain identified as team work. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <p>
+                Contributed to project documentation and
+                helped assemble the remote-controlled rover
+                for the obstacle-course challenge.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- Include the physical dimensions and the team's
+             main mechanical design decisions.
+
+             These details help demonstrate how the team
+             considered the available space, steering,
+             and chassis configuration. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <ul>
+
+                <!-- Distinguish the actual final rover size
+                     from the maximum permitted design envelope.
+
+                     These are two separate measurements.
+
+                     The wheel diameter is documented in
+                     millimeters, while the overall rover
+                     dimensions are documented in inches. -->
+                <li>
+                    <b>Size:</b>
+                    final rover is 7 × 10 in (width × length)
+                    with 85 mm wheels; design envelope was
+                    under 10 × 16 in excluding off-the-shelf
+                    chassis parts.
+                </li>
+
+                <!-- The chassis description summarizes the
+                     team's mechanical configuration.
+
+                     The extended front wheels were intended
+                     to reduce interference with the chassis
+                     during steering. -->
+                <li>
+                    <b>Chassis:</b>
+                    chamfered plywood with parallel steering
+                    and extended front wheels.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT GALLERY
+             ================================================== -->
+
+        <!-- Arrange the images to show the progression
+             from design to fabrication to evaluation.
+
+             First: the team's CAD model.
+             Second: the assembled physical rover.
+             Third: the obstacle-course environment.
+
+             This sequence tells a clearer engineering story
+             than simply displaying unrelated photographs.
+
+             gallery.js automatically adds zoom functionality
+             to all three images. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- ==========================================
+                     TEAM CAD MODEL
+                     ========================================== -->
+
+                <!-- Keep TEAM in the caption because the
+                     original CAD work was completed by
+                     other members of the project group.
+
+                     This image also appears in the homepage
+                     Design Gallery. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/rover-cad.jpg"
+                        alt="TEAM CAD MODEL"
+                        loading="lazy">
+
+                    <figcaption>
+                        TEAM CAD MODEL
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     ASSEMBLED PHYSICAL ROVER
+                     ========================================== -->
+
+                <!-- Show the actual prototype after assembly.
+
+                     This allows visitors to compare the
+                     physical rover with the original CAD model. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/rover-built.jpg"
+                        alt="ASSEMBLED ROVER"
+                        loading="lazy">
+
+                    <figcaption>
+                        ASSEMBLED ROVER
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     OBSTACLE COURSE
+                     ========================================== -->
+
+                <!-- Show the environment in which the
+                     rover was evaluated.
+
+                     This image is also used as the project
+                     thumbnail on the homepage. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/rover-course.jpg"
+                        alt="OBSTACLE COURSE"
+                        loading="lazy">
+
+                    <figcaption>
+                        OBSTACLE COURSE
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RESULTS AND PERFORMANCE
+             ================================================== -->
+
+        <!-- Include the documented competition outcome.
+
+             These figures represent the performance of the
+             complete team-built rover, not my individual
+             contribution alone.
+
+             Keeping both the time and placement provides
+             context for evaluating the prototype. -->
+        <section class="case-section">
+
+            <h2>Results &amp; Performance</h2>
+
+            <ul>
+
+                <!-- Recorded obstacle-course completion time. -->
+                <li>
+                    <b>Course time:</b> 38 s.
+                </li>
+
+                <!-- Final placement relative to all teams. -->
+                <li>
+                    <b>Placement:</b> 22nd of 56 teams.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             LIMITATIONS AND FUTURE IMPROVEMENTS
+             ================================================== -->
+
+        <!-- This section is especially useful for showing
+             the engineering design process.
+
+             Instead of only presenting the final prototype,
+             it explains what did not work consistently,
+             what could be changed, and what the team learned.
+
+             The proposed improvements were not necessarily
+             implemented or tested during the original project,
+             so they are identified as potential changes. -->
+        <section class="case-section">
+
+            <h2>Limitations &amp; Future Improvements</h2>
+
+
+            <!-- ==============================================
+                 OBSERVED CHALLENGES
+                 ============================================== -->
+
+            <!-- Document the actual issues encountered
+                 during operation of the rover. -->
+            <h3>Challenges</h3>
+
+            <ul>
+
+                <!-- Steering performance was not equally
+                     consistent in both directions. -->
+                <li>
+                    Inconsistent right turns.
+                </li>
+
+                <!-- The rover experienced difficulty
+                     navigating some of the course obstacles. -->
+                <li>
+                    Difficulty clearing cones.
+                </li>
+
+            </ul>
+
+
+            <!-- ==============================================
+                 POTENTIAL DESIGN IMPROVEMENTS
+                 ============================================== -->
+
+            <!-- These suggestions address the mechanical
+                 issues identified during the project.
+
+                 Keep them separate from completed changes
+                 so the portfolio does not imply that a
+                 second prototype was built and validated. -->
+            <h3>Potential Design Improvements</h3>
+
+            <ul>
+
+                <!-- Better alignment could help address
+                     inconsistent steering behavior. -->
+                <li>
+                    Improve axle-mount alignment.
+                </li>
+
+                <!-- Increasing ground clearance could help
+                     reduce interference between the chassis
+                     and obstacles on the course. -->
+                <li>
+                    Increase chassis ground clearance.
+                </li>
+
+            </ul>
+
+
+            <!-- ==============================================
+                 ENGINEERING LESSONS LEARNED
+                 ============================================== -->
+
+            <!-- These observations connect the team's
+                 practical experience to broader mechanical
+                 design considerations. -->
+            <h3>Lessons Learned</h3>
+
+            <ul>
+
+                <!-- Motor torque is only one factor in
+                     successful obstacle navigation.
+
+                     Geometry, traction, and clearance
+                     also influence overall performance. -->
+                <li>
+                    High torque alone does not guarantee
+                    obstacle clearance.
+                </li>
+
+                <!-- A design that is straightforward to
+                     implement may still present challenges
+                     during real-world operation. -->
+                <li>
+                    Parallel steering is easy to implement
+                    but can be cumbersome to steer.
+                </li>
+
+                <!-- Chassis rigidity and obstacle clearance
+                     need to be considered together. -->
+                <li>
+                    A rigid rover body limits clearance
+                    on the track.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Include the original division of responsibilities.
+
+             This makes it clear that the project combined
+             contributions from multiple engineering roles.
+
+             Do not attribute the team's CAD or electronics
+             work entirely to myself. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Lillian: documentation and assembly.
+                Dylan: budget, testing, fabrication.
+                Malia: budget, video, assembly.
+                Oscar and Andrea: CAD.
+                Enoch: electronics and team lead.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PREVIOUS AND NEXT PROJECTS
+             ================================================== -->
+
+        <!-- Current homepage sequence:
+
+             Polymer Sterilization Research
+                         ↓
+             Rock 'n' Rover
+                         ↓
+             Morse Code Learning Device
+
+             Keep these links synchronized with the
+             project ordering on the homepage. -->
+        <div class="pn">
+
+            <a href="polymer.html">
+                <span>← PREV</span>
+                Polymer Sterilization Research
+            </a>
+
+            <a class="r" href="morse.html">
+                <span>NEXT →</span>
+                Morse Code Learning Device
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
+        <!-- Use the same professional links as the other
+             engineering project pages. -->
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- ======================================================
+         SHARED IMAGE VIEWER
+         ====================================================== -->
+
+    <!-- Load the shared gallery script so visitors can
+         enlarge the CAD model, assembled rover, and
+         obstacle-course photograph.
+
+         There is no separate video section on this page
+         because a video is not currently included. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

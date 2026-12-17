@@ -1,104 +1,411 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     AUTOMATED CELL COUNTER AND VIABILITY
+     BME 130 | December 2026
+
+     This page documents our MATLAB image-processing project.
+
+     The main goal was to automate cell counting and viability
+     calculations using images collected from a hemocytometer.
+
+     I organized this page to explain the processing methodology,
+     my individual contributions, and how the team evaluated
+     the algorithm.
+     ========================================================== -->
+
 <head>
+
+    <!-- UTF-8 allows scientific symbols and special characters
+         to display correctly throughout the page. -->
     <meta charset="utf-8">
+
+    <!-- Make sure the layout adjusts to different screen sizes. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- This title appears in the browser tab. -->
     <title>Automated Cell Counter and Viability — Lillian Madrid</title>
+
+    <!-- A short project description for search engines. -->
     <meta name="description" content="MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Match the browser color to the rest of my portfolio. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Existing font resources.
+         Georgia is currently the main font in style.css. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Use the shared stylesheet instead of creating separate
+         CSS for every engineering project.
+
+         The ../ takes us out of the projects folder. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         WEBSITE NAVIGATION
+         ====================================================== -->
+
+    <!-- This header is shared across the individual projects.
+         Keep the links consistent whenever the homepage changes. -->
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Clicking my name takes the visitor to the homepage. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
+        <!-- These links go directly to homepage sections. -->
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         MAIN PROJECT CONTENT
+         ====================================================== -->
+
+    <!-- The proj class sets the maximum page width and keeps
+         the spacing consistent with the other project pages. -->
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <!-- Visitors can return to the full project list without
+             needing to scroll back to the main navigation. -->
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-07 · IMAGE PROCESSING · MATLAB</p>
-    <h1>Automated Cell Counter and Viability</h1>
-    <p class="sub">BME 130 · Dec 2026 · Team project</p>
-    <p class="lead">MATLAB image processing that counts live and dead cells in Trypan Blue-stained hemocytometer images and reports viability, running on a CPU only.</p>
+        <!-- This is project 08 in my current portfolio order.
+             Change this number if the homepage order changes. -->
+        <p class="rec">
+            REC-08 · IMAGE PROCESSING · MATLAB
+        </p>
 
-    <!-- ============================================================
-         MAIN IMAGE: one extra-large picture.
-         class "figs"   = gallery grid (defined in css/style.css)
-         class "single" = 1 picture, up to 760px wide
-         To make it bigger or smaller, change ".figs.single" in css/style.css.
-         ============================================================ -->
-    <div class="figs single">
-        <!-- Image 1 -->
-        <figure>
-            <img src="../assets/img/cell-overview.jpg" alt="PROJECT OVERVIEW" loading="lazy">
-            <figcaption>PROJECT OVERVIEW</figcaption>
-        </figure>
-    </div>
+        <h1>Automated Cell Counter and Viability</h1>
 
-    <!-- TEXT SECTION: My Contribution -->
-    <h2>My Contribution</h2>
-    <p>Helped write the preliminary MATLAB code, ran exploratory testing and troubleshooting, and wrote and presented the project summary covering methodology, validation, applications, and limitations.</p>
+        <!-- Course information and project completion date. -->
+        <p class="sub">
+            BME 130 · Dec 2026 · Team project
+        </p>
 
-    <!-- TEXT SECTION: Methodology (each <li> is one bullet point; <b> makes text bold) -->
-    <h2>Methodology</h2>
-    <ul>
-        <li>Pipeline: Difference of Gaussians filtering, grid suppression, adaptive thresholds, watershed segmentation, intensity and geometry classification, and boundary exclusion.</li>
-        <li><b>Output:</b> live count, dead count, and viability = live / (live + dead) × 100%.</li>
-    </ul>
 
-    <!-- TEXT SECTION: Testing and Validation -->
-    <h2>Testing and Validation</h2>
-    <ul>
-        <li>25 evaluation images (16 lab, 9 external) and two cell types.</li>
-        <li>Nested cross-validation tuned six parameters, with MAE and RMSE comparing predicted counts against reference counts.</li>
-    </ul>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- TEXT SECTION: Team -->
-    <h2>Team</h2>
-    <p>Eve Wang, Breanne De La Pena, Lillian Madrid, Madeline Chu, Maryam Alfares, and Elvira Solano.</p>
+        <!-- Start by explaining what the program actually does.
 
-    <!-- VIDEO: file is assets/video/cell-counter-demo.mp4, preview picture is assets/img/cell-counter-demo-poster.jpg -->
-    <h2>Video Demonstration</h2>
-    <video controls preload="metadata" poster="../assets/img/cell-counter-demo-poster.jpg">
-        <source src="../assets/video/cell-counter-demo.mp4" type="video/mp4">
-    </video>
-    <p class="cap">Project demonstration.</p>
+             The CPU-only detail is important because the
+             workflow does not require a dedicated GPU. -->
+        <section class="case-section">
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="aesop.html"><span>← PREV</span>Parallel AESOP Cell Engineering</a>
-        <a href="polymer.html" class="r"><span>NEXT →</span>Polymer Sterilization Research</a>
-    </div>
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                MATLAB image processing that counts live and
+                dead cells in Trypan Blue-stained hemocytometer
+                images and reports viability, running on a
+                CPU only.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- Keep this section focused on the parts of the
+             project that I personally worked on.
+
+             The final algorithm was a team effort, so I do
+             not want to imply that I developed every stage
+             of the final processing pipeline independently. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <p>
+                Helped write the preliminary MATLAB code,
+                ran exploratory testing and troubleshooting,
+                and wrote and presented the project summary
+                covering methodology, validation, applications,
+                and limitations.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- Summarize the processing pipeline in the order
+             that the image passes through the algorithm.
+
+             The first stages improve image quality.
+             Later stages separate and classify individual cells.
+
+             This section describes the team's final workflow. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <ul>
+
+                <!-- Image preprocessing and segmentation:
+                     filtering helps identify relevant features,
+                     while grid suppression reduces interference
+                     from the hemocytometer grid.
+
+                     Watershed segmentation helps separate
+                     neighboring or overlapping cell regions. -->
+                <li>
+                    Pipeline: Difference of Gaussians filtering,
+                    grid suppression, adaptive thresholds,
+                    watershed segmentation, intensity and
+                    geometry classification, and boundary
+                    exclusion.
+                </li>
+
+                <!-- The final output includes both cell counts
+                     and the percentage of cells classified as live. -->
+                <li>
+                    <b>Output:</b>
+                    live count, dead count, and viability =
+                    live / (live + dead) × 100%.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT GALLERY
+             ================================================== -->
+
+        <!-- I am keeping one main overview image here instead
+             of displaying several repetitive screenshots.
+
+             The shared CSS automatically centers a gallery
+             containing only one figure.
+
+             Visitors can click the image to enlarge it using
+             the gallery.js script at the bottom of this page. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- Keep the original image filename unless
+                     the actual asset is renamed in GitHub.
+
+                     Lazy loading prevents the browser from
+                     loading images before they are needed. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/cell-overview.jpg"
+                        alt="PROJECT OVERVIEW"
+                        loading="lazy">
+
+                    <!-- The image viewer also reads this caption
+                         when the visitor opens the image. -->
+                    <figcaption>
+                        PROJECT OVERVIEW
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             RESULTS AND PERFORMANCE
+             ================================================== -->
+
+        <!-- Include the dataset size and evaluation approach
+             rather than making unsupported accuracy claims.
+
+             MAE and RMSE describe differences between the
+             predicted counts and the reference counts. -->
+        <section class="case-section">
+
+            <h2>Results &amp; Performance</h2>
+
+            <ul>
+
+                <!-- The evaluation dataset combines images
+                     collected in the lab and external images. -->
+                <li>
+                    25 evaluation images (16 lab, 9 external)
+                    and two cell types.
+                </li>
+
+                <!-- Nested cross-validation was used as part
+                     of the parameter-selection and evaluation
+                     process. -->
+                <li>
+                    Nested cross-validation tuned six parameters,
+                    with MAE and RMSE comparing predicted counts
+                    against reference counts.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             VIDEO DEMONSTRATION
+             ================================================== -->
+
+        <!-- This section is optional on other project pages.
+
+             I included it here because a video helps show
+             the program's functionality more clearly than
+             a static screenshot alone. -->
+        <section class="case-section">
+
+            <h2>Video Demonstration</h2>
+
+            <!-- controls enables the browser's playback buttons.
+
+                 poster displays a preview image before playback.
+
+                 preload="metadata" avoids downloading the
+                 entire video immediately when the page opens. -->
+            <video
+                controls
+                poster="../assets/img/cell-counter-demo-poster.jpg"
+                preload="metadata">
+
+                <!-- Keep the original video path.
+                     No autoplay is needed. -->
+                <source
+                    src="../assets/video/cell-counter-demo.mp4"
+                    type="video/mp4">
+
+            </video>
+
+            <!-- The cap class keeps video captions consistent
+                 across the different project pages. -->
+            <p class="cap">
+                Project demonstration.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Credit everyone involved in the project.
+             My individual contributions are described separately
+             near the beginning of the page. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Eve Wang, Breanne De La Pena, Lillian Madrid,
+                Madeline Chu, Maryam Alfares, and Elvira Solano.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PREVIOUS AND NEXT PROJECT NAVIGATION
+             ================================================== -->
+
+        <!-- This is the final project in the homepage list.
+
+             The previous button goes to EEG.
+             The next button loops back to Minerva, allowing
+             visitors to continue browsing all eight projects. -->
+        <div class="pn">
+
+            <a href="eeg.html">
+                <span>← PREV</span>
+                EEG Seizure-Pattern Analysis
+            </a>
+
+            <!-- The r class right-aligns the next-project card. -->
+            <a class="r" href="minerva.html">
+                <span>NEXT →</span>
+                Minerva Four-Blade Speculum
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
+    <!-- Use the same footer styling as the other project pages.
+         The brown background extends across the entire screen. -->
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
+        <!-- Keep the resume filename consistent throughout
+             the portfolio when uploading an updated resume. -->
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- ======================================================
+         SHARED IMAGE VIEWER
+         ====================================================== -->
+
+    <!-- Load the gallery script after the HTML has been parsed.
+
+         This automatically adds zoom functionality to the
+         project overview image without needing separate
+         JavaScript for this particular project. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

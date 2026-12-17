@@ -1,102 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
+<!-- ==========================================================
+     MORSE CODE LEARNING DEVICE
+     BME 60A | October – December 2025
+     Group 14
+
+     This project combines Arduino programming, electronics,
+     embedded systems, and physical prototyping.
+
+     My main responsibility was developing Stage 0, which
+     involved interpreting button presses and providing
+     visual and audible feedback.
+
+     I am keeping this page focused on the physical device
+     and its functionality rather than displaying screenshots
+     of the original Arduino code.
+     ========================================================== -->
+
 <head>
+
+    <!-- UTF-8 supports arrows and other special characters. -->
     <meta charset="utf-8">
+
+    <!-- Make the page responsive on phones and tablets. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title displayed in the browser tab. -->
     <title>Morse Code Learning Device — Lillian Madrid</title>
+
+    <!-- Brief description used by search engines.
+
+         Include my specific contribution so the description
+         distinguishes my work from the complete team project. -->
     <meta name="description" content="An Arduino-based device that teaches Morse code and supports two-person communication. I developed Stage 0: reading button presses and turning them into dots and dashes with LED and buzzer feedback.">
-    <meta name="theme-color" content="#0d1117">
 
-    <!-- Fonts (Inter for text, JetBrains Mono for small labels) -->
+    <!-- Match the browser theme to the brown website palette. -->
+    <meta name="theme-color" content="#382b25">
+
+    <!-- Original font resources.
+
+         The primary font is currently Georgia, which is
+         controlled through the font variable in style.css. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Site styles: all colors, spacing, and image layouts live in css/style.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <!-- Use the shared stylesheet so this page looks like
+         the rest of my engineering portfolio.
+
+         The ../ moves up one directory from projects. -->
     <link rel="stylesheet" href="../css/style.css">
+
 </head>
+
 <body>
 
-    <!-- ===== TOP NAVIGATION BAR (same on every page) ===== -->
+    <!-- ======================================================
+         WEBSITE NAVIGATION
+         ====================================================== -->
+
+    <!-- Keep the header consistent across all project pages.
+         Any future changes to the navigation should also
+         be reflected on the other project pages. -->
     <header class="nav">
-        <a class="brand" href="../index.html">LILLIAN MADRID // PORTFOLIO</a>
+
+        <!-- Clicking my name returns to the homepage. -->
+        <a class="brand" href="../index.html">
+            LM · Lillian Madrid / Engineering portfolio
+        </a>
+
+        <!-- These links take visitors directly to the
+             corresponding sections of the homepage. -->
         <nav>
             <a href="../index.html#projects">PROJECTS</a>
             <a href="../index.html#about">ABOUT</a>
             <a href="../index.html#contact">CONTACT</a>
         </nav>
+
     </header>
 
-    <!-- ===== PAGE CONTENT (everything between <main> and </main>) ===== -->
+
+    <!-- ======================================================
+         PROJECT HEADER
+         ====================================================== -->
+
+    <!-- The proj class controls the reading width, spacing,
+         headings, and general layout of the project page. -->
     <main class="proj">
 
-    <!-- BACK LINK: returns to the project cards on the home page -->
-    <a class="back" href="../index.html#projects">← All projects</a>
+        <!-- Provide an easy way to return to the project list. -->
+        <a class="back" href="../index.html#projects">
+            ← All projects
+        </a>
 
-    <!-- PROJECT NUMBER + TAGS, TITLE, SUBTITLE, SHORT SUMMARY -->
-    <p class="rec">REC-03 · EMBEDDED SYSTEMS</p>
-    <h1>Morse Code Learning Device</h1>
-    <p class="sub">BME 60A · Oct–Dec 2025 · Group 14</p>
-    <p class="lead">An Arduino-based device that teaches Morse code and supports two-person communication. I developed Stage 0: reading button presses and turning them into dots and dashes with LED and buzzer feedback.</p>
+        <!-- This is project 06 in the current homepage order.
 
-    <!-- ============================================================
-         MAIN IMAGES: class "three" (same size as the Rover and
-         EYE-Chip pictures). This page has 2 pictures, so they sit
-         in the first two of the three spots.
-         Cut/paste a <figure> block to reorder or delete it.
-         ============================================================ -->
-    <div class="figs three">
-        <!-- Image 1 (left) -->
-        <figure>
-            <img src="../assets/img/morse-wiring.jpg" alt="WIRING DIAGRAM" loading="lazy">
-            <figcaption>WIRING DIAGRAM</figcaption>
-        </figure>
-        <!-- Image 2 (middle) -->
-        <figure>
-            <img src="../assets/img/morse-proto.jpg" alt="PHYSICAL PROTOTYPE" loading="lazy">
-            <figcaption>PHYSICAL PROTOTYPE</figcaption>
-        </figure>
-    </div>
+             Update the REC number if the projects are
+             rearranged in the future. -->
+        <p class="rec">
+            REC-06 · EMBEDDED SYSTEMS
+        </p>
 
-    <!-- TEXT SECTION: My Contribution · Stage 0 (each <li> is one bullet point; <b> makes text bold) -->
-    <h2>My Contribution · Stage 0</h2>
-    <ul>
-        <li>Timed button presses with <b>millis()</b> and conditional logic to tell dots from dashes.</li>
-        <li>Red LED and buzzer feedback, checked through the Serial Monitor.</li>
-    </ul>
+        <h1>Morse Code Learning Device</h1>
 
-    <!-- TEXT SECTION: Team System -->
-    <h2>Team System</h2>
-    <p><b>Stage 1:</b> transcribes symbols. <b>Stage 2:</b> two-person communication. <b>Stage 3:</b> converts Serial Monitor text into audible Morse code.</p>
+        <!-- Course, project dates, and original group number. -->
+        <p class="sub">
+            BME 60A · Oct–Dec 2025 · Group 14
+        </p>
 
-    <!-- TEXT SECTION: Team -->
-    <h2>Team</h2>
-    <p>Breanne De La Pena, Arjan Gillan, Lillian Madrid, and Leo Tian.</p>
 
-    <!-- VIDEO: file is assets/video/morse-demo.mp4, preview picture is assets/img/morse-demo-poster.jpg -->
-    <h2>Video Demonstration</h2>
-    <video controls preload="metadata" poster="../assets/img/morse-demo-poster.jpg">
-        <source src="../assets/video/morse-demo.mp4" type="video/mp4">
-    </video>
-    <p class="cap">The demo is muted, so the buzzer feedback is not audible.</p>
+        <!-- ==================================================
+             PROJECT OVERVIEW
+             ================================================== -->
 
-    <!-- PREVIOUS / NEXT PROJECT LINKS (left = previous, right = next) -->
-    <div class="pn">
-        <a href="eye-chip.html"><span>← PREV</span>EYE-Chip Optical Sensor</a>
-        <a href="eeg.html" class="r"><span>NEXT →</span>EEG Seizure-Pattern Analysis</a>
-    </div>
+        <!-- Introduce the purpose of the device before
+             discussing the individual programming stages.
+
+             The complete device supports learning and
+             communication, while my main contribution
+             focused on interpreting the initial user input. -->
+        <section class="case-section">
+
+            <h2>Project Overview</h2>
+
+            <p class="lead">
+                An Arduino-based device that teaches Morse
+                code and supports two-person communication.
+                I developed Stage 0: reading button presses
+                and turning them into dots and dashes with
+                LED and buzzer feedback.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             MY INDIVIDUAL CONTRIBUTIONS
+             ================================================== -->
+
+        <!-- Stage 0 was my main responsibility.
+
+             This section explains how I handled button
+             input and feedback without implying that I
+             independently developed every project stage. -->
+        <section class="case-section">
+
+            <h2>My Contributions</h2>
+
+            <ul>
+
+                <!-- The millis() function measures elapsed
+                     time in milliseconds.
+
+                     In this project, button-press duration
+                     was used to distinguish short inputs
+                     from longer inputs.
+
+                     Conditional logic then interpreted the
+                     input as either a dot or a dash. -->
+                <li>
+                    Timed button presses with <b>millis()</b>
+                    and conditional logic to tell dots
+                    from dashes.
+                </li>
+
+                <!-- The LED and buzzer provided feedback
+                     to the user.
+
+                     The Serial Monitor was also useful
+                     for checking whether the program was
+                     interpreting the inputs correctly. -->
+                <li>
+                    Red LED and buzzer feedback, checked
+                    through the Serial Monitor.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- ==================================================
+             ENGINEERING METHODOLOGY
+             ================================================== -->
+
+        <!-- The complete device was divided into stages.
+
+             Stage 0:
+             Interprets the original button input.
+
+             Stage 1:
+             Transcribes the resulting Morse code symbols.
+
+             Stage 2:
+             Supports communication between two users.
+
+             Stage 3:
+             Converts text into audible Morse code.
+
+             Separating the project into stages made it
+             possible for the team to work on different
+             aspects of the overall system. -->
+        <section class="case-section">
+
+            <h2>Engineering Methodology</h2>
+
+            <p>
+                <b>Stage 1:</b> transcribes symbols.
+                <b>Stage 2:</b> two-person communication.
+                <b>Stage 3:</b> converts Serial Monitor
+                text into audible Morse code.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT GALLERY
+             ================================================== -->
+
+        <!-- Keep the gallery focused on two useful images:
+
+             1. The wiring diagram.
+             2. The assembled physical prototype.
+
+             I intentionally removed screenshots of the
+             Arduino code and the Squirtle-related images.
+
+             The SolidWorks optical sensor enclosure belongs
+             to the EYE-Chip project and should not appear here.
+
+             The shared gallery.js script automatically
+             makes both of these images clickable. -->
+        <section class="case-section">
+
+            <h2>Project Gallery</h2>
+
+            <div class="figs case-gallery">
+
+                <!-- ==========================================
+                     WIRING DIAGRAM
+                     ========================================== -->
+
+                <!-- Show how the electronic components
+                     are connected within the device.
+
+                     This image is also used as the project
+                     thumbnail on the homepage.
+
+                     Keep the original proportions so the
+                     wiring connections remain readable. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/morse-wiring.jpg"
+                        alt="WIRING DIAGRAM"
+                        loading="lazy">
+
+                    <!-- gallery.js also uses this caption
+                         when the enlarged image is opened. -->
+                    <figcaption>
+                        WIRING DIAGRAM
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- ==========================================
+                     PHYSICAL PROTOTYPE
+                     ========================================== -->
+
+                <!-- Include the assembled device so visitors
+                     can see how the electronic design was
+                     translated into a physical prototype. -->
+                <figure>
+
+                    <img
+                        src="../assets/img/morse-proto.jpg"
+                        alt="PHYSICAL PROTOTYPE"
+                        loading="lazy">
+
+                    <figcaption>
+                        PHYSICAL PROTOTYPE
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             VIDEO DEMONSTRATION
+             ================================================== -->
+
+        <!-- A video is particularly useful for this project
+             because the device responds to user input.
+
+             Static images show the hardware, but the video
+             provides a better demonstration of its behavior. -->
+        <section class="case-section">
+
+            <h2>Video Demonstration</h2>
+
+            <!-- controls:
+                 Display the browser's native video controls.
+
+                 poster:
+                 Show a preview image before playback.
+
+                 preload="metadata":
+                 Load basic video information without
+                 immediately downloading the entire file.
+
+                 Autoplay is intentionally disabled. -->
+            <video
+                controls
+                poster="../assets/img/morse-demo-poster.jpg"
+                preload="metadata">
+
+                <!-- Keep this path consistent with the video
+                     stored in the assets/video directory. -->
+                <source
+                    src="../assets/video/morse-demo.mp4"
+                    type="video/mp4">
+
+            </video>
+
+            <!-- Explain why the audible feedback cannot
+                 be heard in this particular recording. -->
+            <p class="cap">
+                The demo is muted, so the buzzer feedback
+                is not audible.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PROJECT TEAM
+             ================================================== -->
+
+        <!-- Credit the entire group while keeping my
+             individual responsibilities in the earlier
+             My Contributions section. -->
+        <section class="case-section">
+
+            <h2>Project Team</h2>
+
+            <p>
+                Breanne De La Pena, Arjan Gillan,
+                Lillian Madrid, and Leo Tian.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             PREVIOUS AND NEXT PROJECTS
+             ================================================== -->
+
+        <!-- Current homepage sequence:
+
+             Rock 'n' Rover
+                    ↓
+             Morse Code Learning Device
+                    ↓
+             EEG Seizure-Pattern Analysis
+
+             Update these links if I change the order
+             of the projects on index.html. -->
+        <div class="pn">
+
+            <a href="rover.html">
+                <span>← PREV</span>
+                Rock ’n’ Rover
+            </a>
+
+            <!-- The r class aligns the next-project
+                 navigation card to the right. -->
+            <a class="r" href="eeg.html">
+                <span>NEXT →</span>
+                EEG Seizure-Pattern Analysis
+            </a>
+
+        </div>
 
     </main>
 
-    <!-- ===== FOOTER / CONTACT (same on every page) ===== -->
+
+    <!-- ======================================================
+         CONTACT FOOTER
+         ====================================================== -->
+
+    <!-- Use the shared brown footer styling.
+
+         The contact ID also allows visitors to navigate
+         directly to this section through an anchor link. -->
     <footer id="contact">
+
         <h2>Get in Touch</h2>
+
         <p class="links">
-            <a href="https://www.linkedin.com/in/lillian-madrid/">LinkedIn ↗</a>
-            <a href="../assets/Lillian_Madrid_Resume.pdf">Resume (PDF) ↗</a>
+
+            <!-- Professional profile. -->
+            <a href="https://www.linkedin.com/in/lillian-madrid/">
+                LinkedIn ↗
+            </a>
+
+            <!-- Keep the resume filename the same whenever
+                 I upload a new version of my resume. -->
+            <a href="../assets/Lillian_Madrid_Resume.pdf">
+                Resume (PDF) ↗
+            </a>
+
         </p>
-        <p><a href="mailto:madridlillian0@gmail.com">madridlillian0@gmail.com</a></p>
-        <p class="mut">Irvine, California</p>
+
+        <!-- Opens the visitor's default email application. -->
+        <p>
+            <a href="mailto:madridlillian0@gmail.com">
+                madridlillian0@gmail.com
+            </a>
+        </p>
+
+        <p class="mut">
+            Irvine, California
+        </p>
+
     </footer>
+
+
+    <!-- ======================================================
+         SHARED IMAGE VIEWER
+         ====================================================== -->
+
+    <!-- Load the same image viewer used by the other projects.
+
+         This allows visitors to enlarge the wiring diagram
+         and inspect the physical prototype.
+
+         No additional JavaScript is needed for the video
+         because the browser provides its own controls. -->
+    <script defer src="../js/gallery.js"></script>
 
 </body>
 </html>

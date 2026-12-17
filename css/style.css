@@ -1,32 +1,119 @@
-/* LILLIAN MADRID — ENGINEERING PORTFOLIO */
+
+/* ==========================================================
+   LILLIAN MADRID — ENGINEERING PORTFOLIO
+   Main stylesheet
+   ==========================================================
+
+   This stylesheet controls the appearance of my homepage
+   and all of my individual engineering project pages.
+
+   I wanted to keep the portfolio consistent, professional,
+   and easy to navigate while still giving it some personality
+   through the brown color palette and Georgia typography.
+
+   Most of the styling is shared between pages so I don't
+   have to make the same changes in multiple HTML files.
+
+   General organization:
+   1. Colors and global settings
+   2. Navigation
+   3. Homepage and hero
+   4. Engineering projects
+   5. About and technical skills
+   6. Image galleries
+   7. Individual project pages
+   8. Contact and footer
+   9. Responsive layouts
+   10. Engineering case studies and image viewer
+*/
+
+
+/* ==========================================================
+   1. COLOR PALETTE AND SHARED VARIABLES
+   ========================================================== */
+
+/* I keep the main colors here so that changing the overall
+   theme doesn't require editing every section individually.
+
+   The darker browns are mainly used for backgrounds, while
+   cream and lighter brown tones provide contrast.
+
+   If I decide to change the color scheme later, this is
+   the first section I should edit. */
 
 :root {
+
+    /* Main brown used throughout the website */
     --brown: #382b25;
+
+    /* Slightly darker brown for additional contrast */
     --brown-dark: #2b211c;
+
+    /* Lighter brown for secondary elements */
     --brown-light: #594438;
+
+    /* Warm accent color for buttons and small details */
     --accent: #e6cbb0;
+
+    /* Cream used for text and lighter backgrounds */
     --cream: #f4e9dc;
+
+    /* Off-white instead of pure white for a softer appearance */
     --white: #fffdf9;
+
+    /* Main background color for lighter sections */
     --paper: #faf7f2;
+
+    /* Default text color */
     --ink: #382b25;
+
+    /* Secondary text, descriptions, and captions */
     --muted: #78695e;
+
+    /* Subtle borders and section dividers */
     --line: #d9cbbd;
+
+    /* Maximum width of the main homepage content.
+       Background colors can still extend across the screen. */
     --max-width: 1440px;
+
+    /* Project pages are slightly narrower to make longer
+       technical explanations easier to read. */
     --project-width: 1120px;
+
+    /* Georgia gives the portfolio a more editorial look.
+       Times New Roman is included as a fallback. */
     --font: Georgia, "Times New Roman", serif;
 }
 
-/* GLOBAL */
+
+/* ==========================================================
+   2. GLOBAL STYLING
+   ========================================================== */
+
+/* Include padding and borders when calculating element sizes.
+   This helps prevent unexpected width and alignment issues. */
 
 * {
     box-sizing: border-box;
 }
+
+
+/* Smooth scrolling makes navigation between homepage
+   sections feel less abrupt.
+
+   The extra scroll padding prevents section headings from
+   disappearing behind the sticky navigation bar. */
 
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 85px;
     font-family: var(--font);
 }
+
+
+/* Remove the browser's default margins so that the brown
+   backgrounds can extend all the way to the screen edges. */
 
 body {
     margin: 0;
@@ -38,11 +125,21 @@ body {
     line-height: 1.7;
 }
 
+
+/* Keep the main page container full width.
+   Individual sections control their own content widths. */
+
 main {
     width: 100%;
     margin: 0;
     padding: 0;
 }
+
+
+/* Images should never extend beyond their containers.
+
+   Keeping height automatic by default also prevents
+   photographs and CAD models from becoming distorted. */
 
 img {
     display: block;
@@ -50,10 +147,18 @@ img {
     height: auto;
 }
 
+
+/* Links inherit the surrounding text color instead of
+   using the browser's default blue and purple colors. */
+
 a {
     color: inherit;
     text-decoration: none;
 }
+
+
+/* Make sure interactive elements use the same font
+   as the rest of the portfolio. */
 
 button,
 input,
@@ -61,6 +166,10 @@ textarea,
 select {
     font-family: var(--font);
 }
+
+
+/* Keep all heading levels consistent.
+   Headings have tighter line spacing than body text. */
 
 h1,
 h2,
@@ -70,22 +179,45 @@ h4 {
     line-height: 1.2;
 }
 
+
+/* The clamp function allows headings to resize naturally
+   depending on the available screen width.
+
+   Minimum size: 30px
+   Preferred size: 3.5% of viewport width
+   Maximum size: 42px */
+
 h2 {
     font-size: clamp(30px, 3.5vw, 42px);
     margin: 0 0 25px;
 }
 
+
 h3 {
     font-size: 23px;
 }
+
+
+/* Consistent spacing between paragraphs. */
 
 p {
     margin: 0 0 18px;
 }
 
+
+/* Add a little extra room when navigating directly
+   to a particular section of the homepage. */
+
 section {
     scroll-margin-top: 20px;
 }
+
+
+/* Shared content wrapper.
+
+   This is what allows a section's background to extend
+   across the entire screen while keeping its text and
+   images centered within a reasonable width. */
 
 .section-inner {
     width: 100%;
@@ -93,6 +225,13 @@ section {
     margin: 0 auto;
     padding: 55px 5%;
 }
+
+
+/* Small uppercase labels used for categories, dates,
+   project types, and other supporting information.
+
+   These are intentionally smaller than the main headings
+   so they don't compete with the project titles. */
 
 .rec {
     font-size: 11px;
@@ -102,34 +241,63 @@ section {
     color: var(--muted);
 }
 
+
+/* Muted text is useful for descriptions that should
+   be visible without drawing too much attention. */
+
 .mut {
     color: var(--muted);
 }
 
-/* NAVIGATION */
+
+/* ==========================================================
+   3. NAVIGATION BAR
+   ========================================================== */
+
+/* The navigation stays at the top of the screen while
+   scrolling on desktop.
+
+   Flexbox keeps the portfolio name on one side and
+   navigation links on the other.
+
+   Wrapping is enabled so the links have room to move
+   onto another line on smaller screens. */
 
 .nav {
     position: sticky;
     top: 0;
+
+    /* Keep navigation above regular page content. */
     z-index: 100;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 18px;
+
     width: 100%;
     margin: 0;
     padding: 18px 4%;
+
     background: var(--brown);
     color: var(--white);
+
+    /* A subtle divider between navigation and the hero. */
     border-bottom: 1px solid rgba(230, 203, 176, 0.25);
 }
+
+
+/* Portfolio name in the upper-left corner. */
 
 .brand {
     font-size: 15px;
     font-weight: bold;
     color: var(--cream);
 }
+
+
+/* Arrange the navigation links horizontally. */
 
 .nav nav {
     display: flex;
@@ -138,6 +306,9 @@ section {
     gap: 28px;
 }
 
+
+/* Keep navigation labels compact and consistent. */
+
 .nav nav a {
     font-size: 12px;
     font-weight: bold;
@@ -145,17 +316,35 @@ section {
     color: var(--cream);
 }
 
+
+/* Slightly brighten links when the cursor is over them. */
+
 .nav nav a:hover {
     color: var(--white);
 }
 
-/* FULL-WIDTH HERO */
+
+/* ==========================================================
+   4. FULL-WIDTH HOMEPAGE HERO
+   ========================================================== */
+
+/* The hero is the first section visitors see.
+
+   I wanted the brown background to reach both edges
+   of the screen instead of appearing as a floating card.
+
+   The two gradients create a very subtle grid pattern,
+   which adds an engineering-inspired detail without
+   distracting from the main text. */
 
 .hero {
     width: 100%;
     margin: 0;
     padding: 0;
+
     background-color: var(--brown);
+
+    /* Horizontal and vertical lines form the background grid. */
     background-image:
         linear-gradient(
             rgba(255, 255, 255, 0.025) 1px,
@@ -166,27 +355,51 @@ section {
             rgba(255, 255, 255, 0.025) 1px,
             transparent 1px
         );
+
+    /* Adjust this value if the background grid needs
+       to be larger or smaller in the future. */
     background-size: 48px 48px;
+
     color: var(--white);
+
+    /* No rounded corners because this is a full-width section. */
     border: none;
     border-radius: 0;
 }
+
+
+/* Separate the introduction and headshot into two columns.
+
+   The text receives most of the available space, while
+   the photograph occupies approximately 30% of the width. */
 
 .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 30%;
     align-items: center;
     gap: 45px;
+
     width: 100%;
     max-width: var(--max-width);
     min-height: 510px;
+
     margin: 0 auto;
     padding: 48px 4%;
 }
 
+
+/* Prevent longer text from forcing the grid column
+   wider than the space available. */
+
 .hero-content {
     min-width: 0;
 }
+
+
+/* Small introduction above my name.
+
+   This is where the university and engineering focus
+   are introduced before the larger heading. */
 
 .hero-eyebrow {
     margin: 0 0 20px;
@@ -197,6 +410,13 @@ section {
     color: var(--accent);
 }
 
+
+/* Main homepage heading.
+
+   The name is intentionally the largest text on the site.
+   Clamp keeps it large on desktop without making it
+   excessively wide on smaller screens. */
+
 .hero h1 {
     margin: 0 0 28px;
     font-size: clamp(46px, 6.7vw, 100px);
@@ -206,6 +426,12 @@ section {
     color: var(--white);
 }
 
+
+/* Professional introduction below the main heading.
+
+   The maximum width prevents paragraphs from becoming
+   unnecessarily long on larger monitors. */
+
 .hero-description {
     max-width: 900px;
     margin: 0 0 32px;
@@ -214,12 +440,23 @@ section {
     color: var(--cream);
 }
 
+
+/* Highlight important labels such as my engineering focus. */
+
 .hero-description strong {
     color: var(--accent);
     margin-right: 12px;
 }
 
-/* HERO BUTTONS */
+
+/* ==========================================================
+   5. HERO BUTTONS
+   ========================================================== */
+
+/* Group the main homepage buttons together.
+
+   Flex wrapping allows the buttons to move onto a new
+   line if there isn't enough horizontal space. */
 
 .cta {
     display: flex;
@@ -228,21 +465,38 @@ section {
     gap: 12px;
 }
 
+
+/* Shared styling for the resume, project, and contact buttons.
+
+   The default button is transparent so that it blends
+   into the brown hero background. */
+
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     padding: 13px 23px;
+
     background: transparent;
     color: var(--white);
+
     border: 1px solid #998476;
     border-radius: 4px;
+
     font-family: var(--font);
     font-size: 17px;
     font-weight: normal;
+
     cursor: pointer;
+
+    /* Keep hover changes smooth rather than instantaneous. */
     transition: background 0.2s, color 0.2s;
 }
+
+
+/* Give the primary button a filled background so it
+   stands out from the secondary navigation buttons. */
 
 .btn-primary {
     background: var(--accent);
@@ -250,73 +504,137 @@ section {
     color: var(--brown);
 }
 
+
+/* Use the same hover appearance for all hero buttons. */
+
 .btn:hover {
     background: var(--cream);
     color: var(--brown);
     border-color: var(--cream);
 }
 
-/* HEADSHOT */
+
+/* ==========================================================
+   6. HOMEPAGE HEADSHOT
+   ========================================================== */
+
+/* Keep the photograph aligned to the right of the hero.
+
+   The maximum width prevents it from becoming too large
+   relative to the introduction. */
 
 .hero-photo {
     width: 100%;
     max-width: 390px;
     justify-self: end;
+
+    /* Small space between the photograph and outer frame. */
     padding: 5px;
+
     border: 1px solid #8b7668;
     border-radius: 5px;
+
     background: rgba(255, 255, 255, 0.035);
 }
+
+
+/* Preserve the original proportions of the photograph.
+
+   Object-fit contain is used instead of cover so the
+   image doesn't need to be cropped to fit the frame. */
 
 .hero-photo img {
     width: 100%;
     height: auto;
     object-fit: contain;
+
     border: 1px solid #a99485;
     border-radius: 1px;
 }
 
-/* QUICK FACTS */
+
+/* ==========================================================
+   7. QUICK FACTS
+   ========================================================== */
+
+/* The lighter strip below the hero gives visitors a quick
+   overview of important academic and professional details.
+
+   It also creates a visual transition between the dark
+   introduction and the lighter project section. */
 
 .quick-facts {
     width: 100%;
     margin: 0;
+
     background: var(--accent);
     color: var(--brown);
+
     border-bottom: 1px solid #c9ad92;
 }
+
+
+/* Display four equally sized columns on desktop. */
 
 .facts-inner {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+
     width: 100%;
     max-width: var(--max-width);
+
     margin: 0 auto;
     padding: 18px 4%;
 }
+
+
+/* Center each fact and separate it with a subtle border. */
 
 .facts-inner span {
     padding: 5px 18px;
     font-size: 14px;
     font-weight: bold;
     text-align: center;
+
     border-right: 1px solid rgba(56, 43, 37, 0.2);
 }
+
+
+/* The final fact doesn't need a divider on its right side. */
 
 .facts-inner span:last-child {
     border-right: none;
 }
 
-/* HOMEPAGE — EDITORIAL PROJECT SHOWCASE */
+
+/* ==========================================================
+   8. HOMEPAGE ENGINEERING PROJECT SHOWCASE
+   ========================================================== */
+
+/* This section contains the main engineering project list.
+
+   I wanted the projects to feel like individual case
+   studies rather than a collection of unrelated cards.
+
+   The project order itself is controlled in index.html,
+   not in this stylesheet. */
 
 #projects {
     width: 100%;
     background: var(--paper);
 }
 
+
+/* Keep the project showcase slightly narrower than
+   the full homepage content area. */
+
 #projects .section-inner {
     max-width: 1180px;
 }
+
+
+/* Place the section introduction and project count
+   on opposite sides of the heading area. */
 
 .projects-heading {
     display: flex;
@@ -326,18 +644,24 @@ section {
     margin-bottom: 25px;
 }
 
+
 .projects-heading .rec {
     color: #92735c;
     margin-bottom: 10px;
 }
 
+
 .projects-heading h2 {
     margin-bottom: 8px;
 }
 
+
 .projects-heading p {
     margin-bottom: 0;
 }
+
+
+/* Keep the number of projects on a single line. */
 
 .project-count {
     font-size: 28px;
@@ -345,57 +669,106 @@ section {
     white-space: nowrap;
 }
 
+
+/* Stack the projects vertically.
+
+   A thin border separates each project without needing
+   a heavy background or individual card around it. */
+
 .project-list {
     display: flex;
     flex-direction: column;
     border-top: 1px solid var(--line);
 }
 
+
+/* Each project has an image column and a description column.
+
+   The image takes up approximately 38% of the row,
+   leaving enough space for the technical explanation. */
+
 .project-entry {
     display: grid;
     grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
     align-items: center;
     gap: 35px;
+
     padding: 28px 0;
     border-bottom: 1px solid var(--line);
 }
+
+
+/* Alternate the image and text positions for every
+   second project.
+
+   This creates a more editorial layout and keeps the
+   homepage from looking too repetitive. */
 
 .project-entry:nth-child(even) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
 }
 
+
 .project-entry:nth-child(even) .project-image {
     order: 2;
 }
+
 
 .project-entry:nth-child(even) .project-info {
     order: 1;
 }
 
+
+/* The image container provides a consistent frame,
+   regardless of the original photograph dimensions. */
+
 .project-image {
     width: 100%;
     min-width: 0;
+
     background: #eee7df;
+
     border: 1px solid var(--line);
     border-radius: 4px;
+
+    /* Prevent the hover animation from extending
+       outside the image frame. */
     overflow: hidden;
 }
+
+
+/* Keep the project thumbnails the same height.
+
+   Contain is especially important for engineering drawings
+   because cropping could hide dimensions or annotations. */
 
 .project-image img {
     width: 100%;
     height: 230px;
+
     object-fit: contain;
     object-position: center;
+
     transition: transform 0.25s ease;
 }
+
+
+/* A small hover animation indicates that the project
+   can be opened without dramatically enlarging the image. */
 
 .project-entry:hover .project-image img {
     transform: scale(1.025);
 }
 
+
+/* Allow project descriptions to fit inside their grid column. */
+
 .project-info {
     min-width: 0;
 }
+
+
+/* Large project numbers help establish the reading order. */
 
 .project-number {
     display: block;
@@ -405,11 +778,17 @@ section {
     margin-bottom: 12px;
 }
 
+
+/* Engineering category above each project title. */
+
 .project-info .rec {
     color: #92735c;
     font-size: 10px;
     margin-bottom: 10px;
 }
+
+
+/* Project titles resize depending on the screen width. */
 
 .project-info h3 {
     font-size: clamp(23px, 2.5vw, 31px);
@@ -417,12 +796,22 @@ section {
     color: var(--brown);
 }
 
+
+/* Style regular project descriptions separately from
+   the small uppercase category labels. */
+
 .project-info p:not(.rec) {
     font-size: 15px;
     line-height: 1.7;
     color: var(--muted);
     margin-bottom: 15px;
 }
+
+
+/* Link that takes the visitor to the complete project page.
+
+   A small underline makes it recognizable as a link
+   without introducing another large button. */
 
 .more {
     display: inline-block;
@@ -433,11 +822,21 @@ section {
     border-bottom: 1px solid #b79a83;
 }
 
+
 .project-entry:hover .more {
     color: #92735c;
 }
 
-/* BACKGROUND — FULL-WIDTH BROWN */
+
+/* ==========================================================
+   9. ABOUT AND BACKGROUND SECTION
+   ========================================================== */
+
+/* Return to the full-width brown background for the
+   About section.
+
+   Alternating between light and dark sections helps
+   separate different parts of the homepage. */
 
 .about {
     width: 100%;
@@ -446,15 +845,27 @@ section {
     color: var(--cream);
 }
 
+
+/* Override the default heading colors so that they
+   remain readable against the darker background. */
+
 .about h2,
 .about h3,
 .about h4 {
     color: var(--white);
 }
 
+
 .about .rec {
     color: var(--accent);
 }
+
+
+/* Two-column layout for the personal introduction
+   and supporting photograph.
+
+   The text receives more space because this section
+   explains my academic background and engineering interests. */
 
 .abt {
     display: grid;
@@ -463,39 +874,70 @@ section {
     gap: 45px;
 }
 
+
+/* Slightly more line spacing makes longer paragraphs
+   easier to read. */
+
 .abt p {
     font-size: 16px;
     line-height: 1.8;
 }
 
+
 .abt b {
     color: var(--white);
 }
+
+
+/* Make the opening paragraph slightly more prominent
+   than the remaining background information. */
 
 .profile-intro {
     font-size: 19px !important;
 }
 
+
+/* Only target the image directly inside the About layout.
+
+   This avoids accidentally changing images in other
+   sections that might be nested within the same area. */
+
 .abt > img {
     width: 100%;
     height: auto;
     max-height: 560px;
+
     object-fit: contain;
+
     padding: 5px;
+
     border: 1px solid #998476;
     border-radius: 4px;
 }
 
-/* EDUCATION AND HONORS */
+
+/* ==========================================================
+   10. EDUCATION AND HONORS
+   ========================================================== */
+
+/* Definition lists are used for academic information
+   such as degree, graduation date, GPA, and honors.
+
+   Each label is paired with its corresponding value. */
 
 dl {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+
     margin: 30px 0 0;
     padding: 24px 0 0;
+
     border-top: 1px solid rgba(230, 203, 176, 0.3);
 }
+
+
+/* Small labels for each academic detail. */
 
 dt {
     font-size: 11px;
@@ -505,20 +947,38 @@ dt {
     margin-bottom: 4px;
 }
 
+
+/* Remove the browser's default indentation for values
+   so they align with their labels. */
+
 dd {
     margin: 0;
     font-size: 15px;
     color: var(--white);
 }
 
-/* TECHNICAL TOOLKIT */
+
+/* ==========================================================
+   11. TECHNICAL TOOLKIT
+   ========================================================== */
+
+/* Separate the technical skills from the personal
+   introduction with additional spacing and a divider. */
 
 .toolkit-title {
     font-size: 30px;
     margin: 48px 0 25px;
     padding-top: 30px;
+
     border-top: 1px solid rgba(230, 203, 176, 0.3);
 }
+
+
+/* Display three technical skill categories per row
+   on larger screens.
+
+   The categories and individual skills are written
+   in the homepage HTML. */
 
 .skills {
     display: grid;
@@ -526,17 +986,32 @@ dd {
     gap: 20px;
 }
 
+
+/* Give each skill category a subtle frame.
+
+   The transparent background keeps the cards visually
+   connected to the brown About section. */
+
 .skills > div {
     padding: 22px;
+
     background: rgba(255, 255, 255, 0.035);
+
     border: 1px solid rgba(230, 203, 176, 0.25);
     border-radius: 4px;
 }
+
+
+/* Technical skill category headings. */
 
 .skills h4 {
     font-size: 17px;
     margin: 0 0 15px;
 }
+
+
+/* Allow the individual skill labels to wrap naturally
+   instead of forcing them into fixed columns. */
 
 .tags {
     display: flex;
@@ -545,73 +1020,129 @@ dd {
     margin: 0;
 }
 
+
+/* Individual technical skill labels.
+
+   These are intentionally simple rather than using
+   proficiency bars or percentages. */
+
 .tags span {
     display: inline-block;
     padding: 5px 10px;
+
     font-size: 12px;
     line-height: 1.5;
+
     background: rgba(230, 203, 176, 0.08);
     color: var(--cream);
+
     border: 1px solid rgba(230, 203, 176, 0.25);
     border-radius: 3px;
 }
 
-/* SHARED IMAGE GALLERIES */
+
+/* ==========================================================
+   12. SHARED IMAGE GALLERIES
+   ========================================================== */
+
+/* The .figs class is used for most project photographs,
+   CAD screenshots, engineering drawings, and results.
+
+   Two columns are the default. Additional classes
+   below allow different gallery arrangements when needed. */
 
 .figs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 18px;
+
     margin: 24px 0 30px;
 }
+
+
+/* Each figure contains an image and its caption.
+
+   Removing the browser's default figure margins helps
+   keep all gallery elements aligned. */
 
 figure {
     min-width: 0;
     margin: 0;
     overflow: hidden;
+
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 4px;
 }
+
+
+/* Preserve the full image rather than cropping it.
+
+   This is particularly important for technical graphs,
+   engineering drawings, and detailed CAD screenshots. */
 
 figure img {
     display: block;
     width: 100%;
     height: auto;
+
     object-fit: contain;
     object-position: center;
+
     background: var(--white);
 }
 
+
+/* Captions explain what is shown and provide context
+   for the engineering work.
+
+   The border separates the caption from the image. */
+
 figcaption {
     padding: 11px 14px;
+
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 0.8px;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
     line-height: 1.5;
+
+    color: var(--muted);
+
+    border-top: 1px solid var(--line);
 }
 
-/* LAB PHOTO GALLERY */
+
+/* ==========================================================
+   13. IN THE LAB PHOTO GALLERY
+   ========================================================== */
+
+/* This section shows examples of hands-on engineering
+   and research work outside the individual project pages. */
 
 #lab {
     width: 100%;
     background: var(--paper);
 }
 
+
 #lab .section-inner {
     max-width: 1180px;
 }
+
 
 #lab h2 {
     margin-bottom: 10px;
 }
 
+
 #lab .mut {
     margin-bottom: 25px;
 }
+
+
+/* Display three lab photographs per row on desktop. */
 
 #lab .figs.small {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -619,31 +1150,64 @@ figcaption {
     gap: 18px;
 }
 
+
+/* Arrange each image and caption vertically.
+
+   Flexbox allows the caption area to fill the remaining
+   space when photographs have different descriptions. */
+
 #lab figure {
     display: flex;
     flex-direction: column;
 }
 
+
+/* All lab photographs have a consistent display height.
+
+   Contain keeps the original proportions so that
+   equipment and samples do not appear stretched. */
+
 #lab .figs.small figure img {
     width: 100%;
     height: 260px;
+
     object-fit: contain;
     object-position: center;
+
     background: #eee7df;
 }
+
+
+/* Let captions fill any remaining vertical space. */
 
 #lab figcaption {
     flex: 1;
 }
 
-/* INDIVIDUAL PROJECT PAGES */
+
+/* ==========================================================
+   14. INDIVIDUAL ENGINEERING PROJECT PAGES
+   ========================================================== */
+
+/* Every project page uses the same main container.
+
+   Sharing these rules helps the portfolio feel consistent
+   even though the projects cover different disciplines.
+
+   The narrower width makes technical explanations easier
+   to read and keeps images from becoming excessively large. */
 
 main.proj {
     width: calc(100% - 80px);
     max-width: var(--project-width);
+
     margin: 0 auto;
     padding: 35px 0 55px;
 }
+
+
+/* Link at the beginning of each project that returns
+   the visitor to the homepage or project list. */
 
 .proj .back {
     display: inline-block;
@@ -652,10 +1216,14 @@ main.proj {
     color: var(--muted);
 }
 
+
 .proj .back:hover {
     color: var(--brown);
     text-decoration: underline;
 }
+
+
+/* Project category or course information above the title. */
 
 .proj > .rec {
     font-size: 11px;
@@ -664,6 +1232,12 @@ main.proj {
     color: #92735c;
 }
 
+
+/* Main project title.
+
+   All projects use the same title styling so none
+   of the pages feels visually disconnected. */
+
 .proj h1 {
     font-size: clamp(32px, 4vw, 46px);
     letter-spacing: -0.5px;
@@ -671,11 +1245,20 @@ main.proj {
     line-height: 1.2;
 }
 
+
+/* Supporting information such as course, role, and date. */
+
 .proj .sub {
     font-size: 15px;
     color: var(--muted);
     margin: 0 0 20px;
 }
+
+
+/* Opening project summary.
+
+   Slightly larger text distinguishes the overview from
+   the more detailed engineering methodology below. */
 
 .proj .lead {
     font-size: 17px;
@@ -684,26 +1267,41 @@ main.proj {
     margin-bottom: 25px;
 }
 
+
+/* Main headings for contributions, methodology,
+   results, limitations, and other project sections. */
+
 .proj h2 {
     font-size: 25px;
     line-height: 1.3;
     margin: 30px 0 12px;
 }
 
+
+/* Smaller headings within a project section. */
+
 .proj h3 {
     font-size: 20px;
     margin: 24px 0 10px;
 }
+
+
+/* Consistent formatting for technical explanations. */
 
 .proj p {
     font-size: 16px;
     line-height: 1.75;
 }
 
+
+/* Lists are useful for individual contributions,
+   design requirements, and engineering limitations. */
+
 .proj ul {
     padding-left: 23px;
     margin: 10px 0 22px;
 }
+
 
 .proj li {
     padding-left: 3px;
@@ -711,7 +1309,13 @@ main.proj {
     line-height: 1.7;
 }
 
-/* PROJECT GALLERY — TWO COLUMNS */
+
+/* ==========================================================
+   15. PROJECT GALLERY — DEFAULT TWO-COLUMN LAYOUT
+   ========================================================== */
+
+/* Most project galleries use two columns because this
+   provides a good balance between image size and spacing. */
 
 .proj .figs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -719,23 +1323,41 @@ main.proj {
     margin: 25px 0 30px;
 }
 
+
+/* Preserve original image proportions by default. */
+
 .proj .figs figure img {
     width: 100%;
     height: auto;
     object-fit: contain;
 }
 
-/* ROVER, EYE-CHIP AND MORSE */
+
+/* ==========================================================
+   16. THREE-COLUMN PROJECT GALLERIES
+   Rover, EYE-Chip, and Morse Code
+   ========================================================== */
+
+/* Three columns are useful when displaying several
+   photographs of similar size or different prototype views.
+
+   This layout can also be reused for future projects. */
 
 .proj .figs.three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
 }
 
+
+/* Keep figures vertically aligned within each row. */
+
 .proj .figs.three figure {
     display: flex;
     flex-direction: column;
 }
+
+
+/* Give each photograph a consistent display area. */
 
 .proj .figs.three figure img {
     width: 100%;
@@ -744,21 +1366,36 @@ main.proj {
     background: #eee7df;
 }
 
+
 .proj .figs.three figcaption {
     flex: 1;
 }
 
-/* AESOP AND POLYMER — ALIGNED 2 BY 2 */
+
+/* ==========================================================
+   17. CENTERED TWO-COLUMN GALLERIES
+   AESOP and Polymer Sterilization
+   ========================================================== */
+
+/* These projects benefit from larger images because
+   they contain more detailed research and CAD photographs.
+
+   The two-column arrangement also makes comparisons
+   between different images easier. */
 
 .proj .figs.center {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
 }
 
+
 .proj .figs.center figure {
     display: flex;
     flex-direction: column;
 }
+
+
+/* Use a larger image height than the three-column gallery. */
 
 .proj .figs.center figure img {
     width: 100%;
@@ -767,11 +1404,22 @@ main.proj {
     background: #eee7df;
 }
 
+
 .proj .figs.center figcaption {
     flex: 1;
 }
 
-/* MINERVA — MEDIUM MAIN GALLERY */
+
+/* ==========================================================
+   18. MEDIUM PROJECT GALLERY
+   Minerva Four-Blade Speculum
+   ========================================================== */
+
+/* The medium variation prevents the main Minerva images
+   from becoming disproportionately large.
+
+   It still leaves enough room to examine the CAD assembly
+   and prototype photographs. */
 
 .proj .figs.center.medium {
     max-width: 900px;
@@ -779,12 +1427,21 @@ main.proj {
     margin-right: auto;
 }
 
+
 .proj .figs.center.medium figure img {
     height: 290px;
     object-fit: contain;
 }
 
-/* MINERVA — ENGINEERING DRAWINGS */
+
+/* ==========================================================
+   19. ENGINEERING DRAWING GALLERY
+   ========================================================== */
+
+/* Engineering drawings are displayed in a compact grid.
+
+   Visitors can open the image viewer if they need
+   to inspect dimensions, tolerances, or annotations. */
 
 .proj .figs.small {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -792,10 +1449,15 @@ main.proj {
     gap: 15px;
 }
 
+
 .proj .figs.small figure {
     display: flex;
     flex-direction: column;
 }
+
+
+/* White backgrounds work well for engineering drawings
+   because most drawing sheets already have white backgrounds. */
 
 .proj .figs.small figure img {
     width: 100%;
@@ -804,16 +1466,31 @@ main.proj {
     background: #fff;
 }
 
+
+/* Optional larger variation for drawings that need
+   additional space to remain readable. */
+
 .proj .figs.small.bigger figure img {
     height: 245px;
     object-fit: contain;
 }
 
+
 .proj .figs.small figcaption {
     flex: 1;
 }
 
-/* CELL COUNTER — SINGLE LARGE IMAGE */
+
+/* ==========================================================
+   20. SINGLE LARGE PROJECT IMAGE
+   Automated Cell Counter
+   ========================================================== */
+
+/* Some results are better displayed as one large image
+   instead of being divided into multiple columns.
+
+   This is useful for segmentation results, comparison
+   figures, and combined engineering diagrams. */
 
 .proj .figs.single {
     grid-template-columns: 1fr;
@@ -821,93 +1498,164 @@ main.proj {
     margin: 25px auto 30px;
 }
 
+
+/* Keep the full image visible at its original aspect ratio. */
+
 .proj .figs.single figure img {
     width: 100%;
     height: auto;
     object-fit: contain;
 }
 
-/* PROJECT VIDEOS */
+
+/* ==========================================================
+   21. PROJECT VIDEO DEMONSTRATIONS
+   ========================================================== */
+
+/* Videos are optional.
+
+   Only projects with an existing video demonstration
+   need to include a video element in their HTML.
+
+   These shared styles keep demonstrations consistent
+   without creating empty sections on other project pages. */
 
 .proj video {
     display: block;
     width: 100%;
     max-width: 800px;
     height: auto;
+
     margin: 18px auto 8px;
+
     background: #1e1916;
+
     border: 1px solid var(--line);
     border-radius: 4px;
 }
 
+
+/* Supporting description beneath a demonstration video. */
+
 .proj .cap {
     max-width: 800px;
     margin: 8px auto 20px;
+
     font-size: 13px;
     color: var(--muted);
 }
 
-/* PREVIOUS AND NEXT PROJECT BUTTONS */
+
+/* ==========================================================
+   22. PREVIOUS AND NEXT PROJECT NAVIGATION
+   ========================================================== */
+
+/* Navigation at the bottom of each project allows visitors
+   to continue browsing without returning to the homepage.
+
+   The actual project destinations are controlled by the
+   links in each project's HTML file. */
 
 .pn {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+
     margin-top: 40px;
     padding-top: 25px;
+
     border-top: 1px solid var(--line);
 }
+
+
+/* Give both navigation buttons the same minimum height
+   so they remain aligned even when project titles
+   have different lengths. */
 
 .pn a {
     display: flex;
     flex-direction: column;
     justify-content: center;
+
     min-height: 95px;
     padding: 16px 20px;
+
     background: var(--white);
+
     border: 1px solid var(--line);
     border-radius: 4px;
+
     font-size: 16px;
     font-weight: bold;
     line-height: 1.5;
+
     color: var(--brown);
+
     transition: background 0.2s, border-color 0.2s;
 }
+
+
+/* Smaller PREVIOUS PROJECT and NEXT PROJECT labels. */
 
 .pn a span {
     display: block;
     margin-bottom: 7px;
+
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 1.2px;
+
     color: var(--muted);
 }
+
+
+/* Right-align the next project button.
+
+   This makes the navigation direction visually clear. */
 
 .pn a.r {
     text-align: right;
     align-items: flex-end;
 }
 
+
+/* Highlight the navigation card when hovered. */
+
 .pn a:hover {
     background: var(--cream);
     border-color: #ad917a;
 }
 
-/* CONTACT — FULL-WIDTH BROWN */
+
+/* ==========================================================
+   23. CONTACT SECTION
+   ========================================================== */
+
+/* Finish the homepage with the same full-width brown
+   background used in the hero and About sections.
+
+   This ties the beginning and end of the site together. */
 
 #contact {
     width: 100%;
     margin: 0;
     padding: 0;
+
     background: var(--brown);
     color: var(--white);
+
     border-top: 1px solid #70594b;
 }
+
+
+/* The contact section doesn't need as much vertical
+   space as the main content sections. */
 
 #contact .section-inner {
     padding-top: 40px;
     padding-bottom: 40px;
 }
+
 
 #contact h2 {
     color: var(--white);
@@ -915,14 +1663,23 @@ main.proj {
     margin-bottom: 16px;
 }
 
+
+/* Align the location icon and text on the same line. */
+
 .contact-location {
     display: flex;
     align-items: center;
     gap: 8px;
+
     font-size: 16px;
     color: var(--accent);
+
     margin: 0 0 20px;
 }
+
+
+/* Keep the location icon from shrinking if the
+   surrounding text becomes longer. */
 
 .contact-location svg {
     width: 18px;
@@ -930,43 +1687,81 @@ main.proj {
     flex-shrink: 0;
 }
 
+
+/* Group professional contact links together.
+
+   Wrapping prevents the links from extending beyond
+   the screen on mobile devices. */
+
 .links {
     display: flex;
     flex-wrap: wrap;
     gap: 22px;
+
     margin: 0 0 15px;
 }
+
+
+/* Simple underlined links for contact information,
+   LinkedIn, and the resume. */
 
 .links a {
     display: inline-block;
     padding-bottom: 3px;
+
     color: var(--white);
+
     border-bottom: 1px solid var(--accent);
 }
+
 
 .links a:hover {
     color: var(--accent);
 }
 
+
+/* Use a lighter muted color in the dark footer. */
+
 #contact .mut {
     color: var(--accent);
 }
 
-/* FOOTER ON INDIVIDUAL PROJECT PAGES */
+
+/* ==========================================================
+   24. FOOTER ON INDIVIDUAL PROJECT PAGES
+   ========================================================== */
+
+/* The project footer uses the same brown background
+   but aligns its content with the narrower project page.
+
+   The max function ensures there is still enough
+   horizontal padding on smaller screens. */
 
 .proj + footer#contact {
     padding: 35px max(40px, calc((100% - 1120px) / 2));
 }
 
+
 .proj + footer#contact h2 {
     font-size: 28px;
 }
+
+
+/* Remove unnecessary space below the final footer paragraph. */
 
 .proj + footer#contact p:last-child {
     margin-bottom: 0;
 }
 
-/* TABLES AND ADDITIONAL CONTENT */
+
+/* ==========================================================
+   25. TABLES AND ADDITIONAL TECHNICAL CONTENT
+   ========================================================== */
+
+/* Shared table styling for engineering specifications,
+   design comparisons, and experimental results.
+
+   Collapsed borders prevent doubled lines between cells. */
 
 table {
     width: 100%;
@@ -975,6 +1770,10 @@ table {
     font-size: 14px;
 }
 
+
+/* Keep the spacing and alignment consistent throughout
+   both table headings and regular data cells. */
+
 th,
 td {
     padding: 12px;
@@ -982,31 +1781,59 @@ td {
     border: 1px solid var(--line);
 }
 
+
+/* Dark table headings help separate column labels
+   from the actual engineering data. */
+
 th {
     background: var(--brown);
     color: var(--white);
 }
 
+
 td {
     background: var(--white);
 }
+
+
+/* Monospace fonts are easier to read for technical
+   notation and code than the main Georgia font. */
 
 pre,
 code {
     font-family: Consolas, monospace;
 }
 
+
+/* Allow longer technical text to scroll horizontally
+   rather than extending outside the page. */
+
 pre {
     overflow-x: auto;
     padding: 20px;
+
     background: #eee6dc;
+
     border: 1px solid var(--line);
     border-radius: 4px;
 }
 
-/* TABLET */
+
+/* ==========================================================
+   26. TABLET AND SMALLER LAPTOP SCREENS
+   ========================================================== */
+
+/* These rules only apply when the screen width is
+   1000 pixels or less.
+
+   The overall desktop layout is preserved, but spacing,
+   image heights, and font sizes are reduced so that
+   the content has enough room to fit comfortably. */
 
 @media (max-width: 1000px) {
+
+    /* Give the headshot a little more proportional space
+       while reducing the gap between the columns. */
 
     .hero-inner {
         grid-template-columns: minmax(0, 1fr) 33%;
@@ -1014,67 +1841,112 @@ pre {
         min-height: 440px;
     }
 
+
+    /* Reduce the maximum size of the main heading. */
+
     .hero h1 {
         font-size: clamp(42px, 6.7vw, 75px);
     }
+
 
     .hero-description {
         font-size: 16px;
     }
 
+
     .hero-eyebrow {
         font-size: 13px;
     }
+
+
+    /* Two technical skill categories per row instead
+       of three when horizontal space becomes limited. */
 
     .skills {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+
     .abt {
         gap: 28px;
     }
+
+
+    /* Slightly smaller buttons to avoid crowding. */
 
     .btn {
         font-size: 15px;
         padding: 12px 18px;
     }
 
+
+    /* Reduce spacing between project images and descriptions. */
+
     .project-entry {
         gap: 25px;
     }
+
 
     .project-image img {
         height: 210px;
     }
 
+
+    /* Adjust the different gallery heights individually
+       so that they remain proportional on smaller screens. */
+
     .proj .figs.three figure img {
         height: 190px;
     }
+
 
     .proj .figs.center figure img {
         height: 280px;
     }
 
+
     .proj .figs.center.medium figure img {
         height: 240px;
     }
 
+
     .proj .figs.small.bigger figure img {
         height: 190px;
     }
+
 
     #lab .figs.small figure img {
         height: 210px;
     }
 }
 
-/* MOBILE */
+
+/* ==========================================================
+   27. MOBILE PHONES
+   ========================================================== */
+
+/* These rules apply to screens that are 650 pixels
+   wide or smaller.
+
+   The mobile layout uses the same colors and typography
+   as desktop, but rearranges the content vertically
+   wherever the two-column layout becomes too crowded.
+
+   Keeping these changes here avoids needing a separate
+   mobile version of the website. */
 
 @media (max-width: 650px) {
+
+    /* Less scroll padding is needed because the mobile
+       navigation is no longer sticky. */
 
     html {
         scroll-padding-top: 15px;
     }
+
+
+    /* Let the navigation scroll away naturally so it
+       doesn't take up too much of the mobile screen. */
 
     .nav {
         position: relative;
@@ -1082,17 +1954,24 @@ pre {
         gap: 12px;
     }
 
+
     .brand {
         font-size: 13px;
     }
+
 
     .nav nav {
         gap: 18px;
     }
 
+
     .nav nav a {
         font-size: 10px;
     }
+
+
+    /* Stack the introduction and headshot vertically
+       instead of placing them side by side. */
 
     .hero-inner {
         grid-template-columns: 1fr;
@@ -1101,26 +1980,39 @@ pre {
         gap: 30px;
     }
 
+
+    /* Keep the name prominent without allowing it
+       to extend beyond the screen. */
+
     .hero h1 {
         font-size: clamp(42px, 11vw, 64px);
         letter-spacing: -1px;
         margin-bottom: 24px;
     }
 
+
     .hero-eyebrow {
         font-size: 12px;
         letter-spacing: 0.8px;
     }
+
 
     .hero-description {
         font-size: 16px;
         margin-bottom: 25px;
     }
 
+
+    /* Prevent the headshot from taking up the entire
+       width of a mobile device. */
+
     .hero-photo {
         max-width: 290px;
         justify-self: start;
     }
+
+
+    /* Arrange the four quick facts in a two-by-two grid. */
 
     .facts-inner {
         grid-template-columns: repeat(2, 1fr);
@@ -1128,23 +2020,40 @@ pre {
         padding: 18px 6%;
     }
 
+
+    /* Remove the desktop dividers because the facts
+       are now arranged across multiple rows. */
+
     .facts-inner span {
         font-size: 12px;
         padding: 5px;
         border: none;
     }
 
+
+    /* Reduce section padding to make better use
+       of the available screen space. */
+
     .section-inner {
         padding: 38px 6%;
     }
+
 
     .projects-heading {
         align-items: flex-start;
     }
 
+
     .project-count {
         font-size: 20px;
     }
+
+
+    /* All project entries become single-column layouts.
+
+       The alternating desktop arrangement is removed
+       so that every project follows the same reading order:
+       image first, description second. */
 
     .project-entry,
     .project-entry:nth-child(even) {
@@ -1153,56 +2062,82 @@ pre {
         padding: 25px 0;
     }
 
+
     .project-entry:nth-child(even) .project-image {
         order: 0;
     }
+
 
     .project-entry:nth-child(even) .project-info {
         order: 1;
     }
 
+
+    /* Maintain a reasonable thumbnail size on mobile. */
+
     .project-image img {
         height: 230px;
     }
 
+
     .project-number {
         font-size: 27px;
     }
+
+
+    /* Stack the About section and technical skill cards
+       into single columns. */
 
     .abt,
     .skills {
         grid-template-columns: 1fr;
     }
 
+
     .abt > img {
         max-height: 440px;
     }
+
 
     dl {
         gap: 15px;
     }
 
+
     .toolkit-title {
         font-size: 26px;
     }
+
+
+    /* Reduce the margins around individual project pages
+       while keeping enough space around the text. */
 
     main.proj {
         width: calc(100% - 36px);
         padding: 25px 0 35px;
     }
 
+
     .proj h1 {
         font-size: 32px;
     }
+
 
     .proj h2 {
         font-size: 23px;
         margin-top: 25px;
     }
 
+
     .proj .lead {
         font-size: 16px;
     }
+
+
+    /* Most project galleries become two columns.
+
+       Visitors can still open individual images in the
+       full-screen viewer to inspect smaller details. */
 
     .proj .figs,
     .proj .figs.center,
@@ -1212,9 +2147,16 @@ pre {
         gap: 10px;
     }
 
+
+    /* Large standalone figures remain single-column. */
+
     .proj .figs.single {
         grid-template-columns: 1fr;
     }
+
+
+    /* Standardize the image heights across the different
+       gallery types on mobile. */
 
     .proj .figs.three figure img,
     .proj .figs.center figure img,
@@ -1225,20 +2167,32 @@ pre {
         object-fit: contain;
     }
 
+
+    /* Two lab photographs per row instead of three. */
+
     #lab .figs.small {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
+
 
     #lab .figs.small figure img {
         height: 180px;
         object-fit: contain;
     }
 
+
+    /* Slightly smaller captions help prevent the
+       image galleries from becoming too crowded. */
+
     figcaption {
         font-size: 9px;
         padding: 9px;
     }
+
+
+    /* Keep both previous and next project buttons
+       visible next to each other on mobile. */
 
     .pn {
         gap: 10px;
@@ -1246,17 +2200,428 @@ pre {
         padding-top: 20px;
     }
 
+
     .pn a {
         padding: 12px;
         font-size: 13px;
         min-height: 85px;
     }
 
+
     .pn a span {
         font-size: 9px;
     }
+
+
+    /* Match the project footer padding to the rest
+       of the mobile website. */
 
     .proj + footer#contact {
         padding: 30px 6%;
     }
 }
+
+
+/* ==========================================================
+   28. SHARED ENGINEERING CASE STUDY SECTIONS
+   ========================================================== */
+
+/* All engineering project pages use the same basic
+   section structure.
+
+   Individual projects may have different content,
+   but the spacing and visual hierarchy remain consistent.
+
+   Optional sections such as video demonstrations and
+   limitations are included only when they are relevant. */
+
+
+/* Separate the project overview, contributions,
+   methodology, results, and other major sections
+   with a subtle horizontal divider. */
+
+.case-section {
+    margin: 30px 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+
+/* Remove the additional heading margin because the
+   section already provides its own spacing. */
+
+.case-section h2 {
+    margin-top: 0;
+}
+
+
+/* Shared image gallery for the standardized project pages.
+
+   This class can be used for CAD models, engineering
+   drawings, experimental results, and prototype photos. */
+
+.proj .case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Reset figure margins so the images align properly
+   inside the shared gallery. */
+
+.proj .case-gallery figure {
+    margin: 0;
+    min-width: 0;
+}
+
+
+/* The image height adjusts with the screen width.
+
+   Minimum height: 180px
+   Preferred height: 30% of viewport width
+   Maximum height: 350px
+
+   Object-fit contain keeps the entire image visible,
+   especially when displaying technical drawings. */
+
+.proj .case-gallery figure img {
+    width: 100%;
+    height: clamp(180px, 30vw, 350px);
+    object-fit: contain;
+    background: var(--white);
+}
+
+
+/* If the gallery contains only one figure, center it
+   rather than leaving an empty second column.
+
+   This is useful for projects with one combined graph
+   or a single large engineering diagram. */
+
+.proj .case-gallery:has(figure:only-child) {
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+}
+
+
+/* ==========================================================
+   29. CAD AND ENGINEERING DESIGN GALLERY
+   ========================================================== */
+
+/* The design gallery brings together examples of
+   CAD modeling, engineering drawings, and prototyping.
+
+   It gives visitors a way to view technical design work
+   without opening every individual project page. */
+
+#design-gallery {
+    background: var(--cream);
+    padding: 48px 0;
+}
+
+
+/* Three equally sized columns on desktop. */
+
+#design-gallery .figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Keep the thumbnails consistent while preserving
+   the full contents of engineering drawings. */
+
+#design-gallery figure img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: var(--white);
+}
+
+
+/* ==========================================================
+   30. PROJECT METRICS
+   ========================================================== */
+
+/* Highlight a measurable engineering detail within
+   the project description.
+
+   Examples include the number of CAD prototypes,
+   drawing tolerances, or experimental sample counts.
+
+   The actual values are written in index.html. */
+
+.project-info .project-metric {
+    font-weight: bold;
+    color: var(--brown-light);
+    font-size: .9rem;
+}
+
+
+/* ==========================================================
+   31. CLICKABLE PROJECT AND LAB IMAGES
+   ========================================================== */
+
+/* The shared gallery.js file handles the actual
+   image enlargement and zoom functionality.
+
+   The following CSS controls how the clickable images
+   and full-screen image viewer look.
+
+   Keeping the functionality in one JavaScript file
+   means I don't need to repeat it on every project page. */
+
+
+/* The image-zoom class is applied to the clickable
+   image button.
+
+   Remove the browser's default button styling so
+   that the photograph still looks like a regular
+   gallery image. */
+
+.image-zoom {
+    display: block;
+    width: 100%;
+
+    border: 0;
+    padding: 0;
+    background: transparent;
+
+    /* Change the cursor to indicate that the image
+       can be enlarged. */
+    cursor: zoom-in;
+
+    /* Allows the small zoom icon to be positioned
+       relative to the image. */
+    position: relative;
+}
+
+
+/* Add a small plus symbol in the lower-right corner.
+
+   This provides a visible indication that the image
+   is interactive, including on touchscreen devices
+   where there is no hover cursor. */
+
+.image-zoom::after {
+    content: '＋';
+
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+
+    background: var(--brown-dark);
+    color: white;
+
+    border-radius: 50%;
+
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+
+    font-size: 20px;
+}
+
+
+/* Visible keyboard focus indicators.
+
+   These make it easier to navigate the gallery using
+   the Tab key instead of a mouse. */
+
+.image-zoom:focus-visible,
+.viewer-toolbar button:focus-visible {
+    outline: 3px solid #bd936c;
+    outline-offset: 3px;
+}
+
+
+/* Prevent the background page from scrolling while
+   the enlarged image viewer is open.
+
+   JavaScript adds and removes this class as needed. */
+
+.viewer-open {
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   32. FULL-SCREEN IMAGE VIEWER
+   ========================================================== */
+
+/* The viewer is displayed as a dialog above the page.
+
+   Its dimensions are based on the available viewport
+   space, with a maximum width for very large monitors.
+
+   The darker background helps photographs and technical
+   drawings stand out from the surrounding website. */
+
+.image-viewer {
+    width: min(96vw, 1400px);
+    height: 94dvh;
+
+    /* Override the browser's default dialog size limits. */
+    max-width: none;
+    max-height: none;
+
+    padding: 12px;
+
+    border: 1px solid #a68a71;
+    border-radius: 8px;
+
+    background: #241b17;
+    color: #fffdf9;
+}
+
+
+/* Only apply the flex layout when the dialog is open.
+
+   This allows the toolbar, image area, and caption
+   to be arranged vertically. */
+
+.image-viewer[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* Darken the page behind the image viewer so that
+   the enlarged image becomes the main focus. */
+
+.image-viewer::backdrop {
+    background: rgba(0, 0, 0, .84);
+}
+
+
+/* ==========================================================
+   33. IMAGE VIEWER CONTROLS
+   ========================================================== */
+
+/* The toolbar contains the image navigation, zoom,
+   fit, and close controls created by gallery.js.
+
+   Flex wrapping allows the controls to move onto
+   multiple lines if the screen is too narrow. */
+
+.viewer-toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+
+/* Keep the controls consistent with the portfolio's
+   existing brown color palette. */
+
+.viewer-toolbar button {
+    background: #594438;
+    color: white;
+
+    border: 1px solid #b59a80;
+    border-radius: 4px;
+
+    padding: 8px 14px;
+
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* ==========================================================
+   34. ENLARGED IMAGE DISPLAY AREA
+   ========================================================== */
+
+/* The stage is the area where the enlarged image appears.
+
+   Flex: 1 allows it to use the remaining space after
+   accounting for the toolbar and caption.
+
+   Overflow is enabled so visitors can scroll around
+   an image after zooming in. */
+
+.viewer-stage {
+    flex: 1;
+    min-height: 0;
+
+    overflow: auto;
+    display: block;
+
+    background: #171310;
+}
+
+
+/* Remove the normal image width restriction inside
+   the viewer.
+
+   This is necessary because the zoom functionality
+   may intentionally enlarge an image beyond the
+   visible display area.
+
+   JavaScript controls the enlarged image width,
+   while CSS preserves its aspect ratio. */
+
+.viewer-stage img {
+    max-width: none;
+    height: auto;
+    margin: 12px auto;
+}
+
+
+/* Display the original image caption beneath
+   the enlarged photograph or drawing. */
+
+.viewer-caption {
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   35. MOBILE IMAGE VIEWER AND CASE STUDY GALLERIES
+   ========================================================== */
+
+/* Additional adjustments for screens smaller than 600px.
+
+   These rules appear at the end of the stylesheet
+   because they override the default case study
+   and image viewer settings defined above. */
+
+@media (max-width: 600px) {
+
+    /* Display larger individual images on narrow screens.
+
+       A single-column layout is especially useful for
+       engineering drawings that contain small dimensions
+       or other technical details. */
+
+    .proj .case-gallery,
+    #design-gallery .figs {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Reduce the toolbar button padding so the zoom
+       controls fit more comfortably on mobile. */
+
+    .viewer-toolbar button {
+        padding: 6px 10px;
+    }
+
+
+    /* Use nearly the entire mobile viewport when an
+       image is opened.
+
+       A small margin is retained around the dialog. */
+
+    .image-viewer {
+        width: 98vw;
+        height: 96dvh;
+    }
+}
+
