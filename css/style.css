@@ -9,7 +9,7 @@
 
    I wanted to keep the portfolio consistent, professional,
    and easy to navigate while still giving it some personality
-   through the brown color palette and Georgia typography.
+   through the graphite color palette and Georgia typography.
 
    Most of the styling is shared between pages so I don't
    have to make the same changes in multiple HTML files.
@@ -28,61 +28,49 @@
 */
 
 
+
 /* ==========================================================
    1. COLOR PALETTE AND SHARED VARIABLES
+   Graphite — monochromatic engineering portfolio
    ========================================================== */
-
-/* I keep the main colors here so that changing the overall
-   theme doesn't require editing every section individually.
-
-   The darker browns are mainly used for backgrounds, while
-   cream and lighter brown tones provide contrast.
-
-   If I decide to change the color scheme later, this is
-   the first section I should edit. */
 
 :root {
 
-    /* Main brown used throughout the website */
-    --brown: #382b25;
+    /* Main graphite background */
+    --brown: #242424;
 
-    /* Slightly darker brown for additional contrast */
-    --brown-dark: #2b211c;
+    /* Darker graphite for additional contrast */
+    --brown-dark: #181818;
 
-    /* Lighter brown for secondary elements */
-    --brown-light: #594438;
+    /* Medium gray for secondary elements */
+    --brown-light: #505050;
 
-    /* Warm accent color for buttons and small details */
-    --accent: #e6cbb0;
+    /* Silver accent for buttons and highlights */
+    --accent: #bdbdbd;
 
-    /* Cream used for text and lighter backgrounds */
-    --cream: #f4e9dc;
+    /* Light gray text on dark backgrounds */
+    --cream: #e8e8e8;
 
-    /* Off-white instead of pure white for a softer appearance */
-    --white: #fffdf9;
+    /* White backgrounds and headings */
+    --white: #ffffff;
 
-    /* Main background color for lighter sections */
-    --paper: #faf7f2;
+    /* Main light page background */
+    --paper: #f5f5f5;
 
-    /* Default text color */
-    --ink: #382b25;
+    /* Primary text color */
+    --ink: #242424;
 
-    /* Secondary text, descriptions, and captions */
-    --muted: #78695e;
+    /* Secondary text and captions */
+    --muted: #666666;
 
-    /* Subtle borders and section dividers */
-    --line: #d9cbbd;
+    /* Subtle gray borders */
+    --line: #d4d4d4;
 
-    /* Maximum width of the main homepage content.
-       Background colors can still extend across the screen. */
+    /* Existing website dimensions */
     --max-width: 1440px;
-
-    /* Project pages are slightly narrower to make longer
-       technical explanations easier to read. */
     --project-width: 1120px;
 
-    /* Georgia gives the portfolio a more editorial look.
-       Times New Roman is included as a fallback. */
+    /* Preserve Georgia typography */
     --font: Georgia, "Times New Roman", serif;
 }
 
@@ -112,7 +100,7 @@ html {
 }
 
 
-/* Remove the browser's default margins so that the brown
+/* Remove the browser's default margins so that the graphite
    backgrounds can extend all the way to the screen edges. */
 
 body {
@@ -284,7 +272,7 @@ section {
     color: var(--white);
 
     /* A subtle divider between navigation and the hero. */
-    border-bottom: 1px solid rgba(230, 203, 176, 0.25);
+    border-bottom: 1px solid rgba(189, 189, 189, 0.25);
 }
 
 
@@ -330,7 +318,7 @@ section {
 
 /* The hero is the first section visitors see.
 
-   I wanted the brown background to reach both edges
+   I wanted the graphite background to reach both edges
    of the screen instead of appearing as a floating card.
 
    The two gradients create a very subtle grid pattern,
@@ -469,7 +457,7 @@ section {
 /* Shared styling for the resume, project, and contact buttons.
 
    The default button is transparent so that it blends
-   into the brown hero background. */
+   into the graphite hero background. */
 
 .btn {
     display: inline-flex;
@@ -481,7 +469,7 @@ section {
     background: transparent;
     color: var(--white);
 
-    border: 1px solid #998476;
+    border: 1px solid #858585;
     border-radius: 4px;
 
     font-family: var(--font);
@@ -531,7 +519,7 @@ section {
     /* Small space between the photograph and outer frame. */
     padding: 5px;
 
-    border: 1px solid #8b7668;
+    border: 1px solid #777777;
     border-radius: 5px;
 
     background: rgba(255, 255, 255, 0.035);
@@ -548,7 +536,7 @@ section {
     height: auto;
     object-fit: contain;
 
-    border: 1px solid #a99485;
+    border: 1px solid #969696;
     border-radius: 1px;
 }
 
@@ -570,7 +558,7 @@ section {
     background: var(--accent);
     color: var(--brown);
 
-    border-bottom: 1px solid #c9ad92;
+    border-bottom: 1px solid #b0b0b0;
 }
 
 
@@ -596,7 +584,7 @@ section {
     font-weight: bold;
     text-align: center;
 
-    border-right: 1px solid rgba(56, 43, 37, 0.2);
+    border-right: 1px solid rgba(36, 36, 36, 0.2);
 }
 
 
@@ -646,7 +634,7 @@ section {
 
 
 .projects-heading .rec {
-    color: #92735c;
+    color: #737373;
     margin-bottom: 10px;
 }
 
@@ -665,7 +653,7 @@ section {
 
 .project-count {
     font-size: 28px;
-    color: #92735c;
+    color: #737373;
     white-space: nowrap;
 }
 
@@ -726,7 +714,7 @@ section {
     width: 100%;
     min-width: 0;
 
-    background: #eee7df;
+    background: #e5e5e5;
 
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -774,7 +762,7 @@ section {
     display: block;
     font-size: 35px;
     line-height: 1;
-    color: #a88a73;
+    color: #929292;
     margin-bottom: 12px;
 }
 
@@ -782,7 +770,7 @@ section {
 /* Engineering category above each project title. */
 
 .project-info .rec {
-    color: #92735c;
+    color: #737373;
     font-size: 10px;
     margin-bottom: 10px;
 }
@@ -819,12 +807,12 @@ section {
     font-weight: bold;
     color: var(--brown);
     padding-bottom: 3px;
-    border-bottom: 1px solid #b79a83;
+    border-bottom: 1px solid #a4a4a4;
 }
 
 
 .project-entry:hover .more {
-    color: #92735c;
+    color: #737373;
 }
 
 
@@ -832,7 +820,7 @@ section {
    9. ABOUT AND BACKGROUND SECTION
    ========================================================== */
 
-/* Return to the full-width brown background for the
+/* Return to the full-width graphite background for the
    About section.
 
    Alternating between light and dark sections helps
@@ -911,7 +899,7 @@ section {
 
     padding: 5px;
 
-    border: 1px solid #998476;
+    border: 1px solid #858585;
     border-radius: 4px;
 }
 
@@ -933,7 +921,7 @@ dl {
     margin: 30px 0 0;
     padding: 24px 0 0;
 
-    border-top: 1px solid rgba(230, 203, 176, 0.3);
+    border-top: 1px solid rgba(189, 189, 189, 0.3);
 }
 
 
@@ -970,7 +958,7 @@ dd {
     margin: 48px 0 25px;
     padding-top: 30px;
 
-    border-top: 1px solid rgba(230, 203, 176, 0.3);
+    border-top: 1px solid rgba(189, 189, 189, 0.3);
 }
 
 
@@ -990,14 +978,14 @@ dd {
 /* Give each skill category a subtle frame.
 
    The transparent background keeps the cards visually
-   connected to the brown About section. */
+   connected to the graphite About section. */
 
 .skills > div {
     padding: 22px;
 
     background: rgba(255, 255, 255, 0.035);
 
-    border: 1px solid rgba(230, 203, 176, 0.25);
+    border: 1px solid rgba(189, 189, 189, 0.25);
     border-radius: 4px;
 }
 
@@ -1033,10 +1021,10 @@ dd {
     font-size: 12px;
     line-height: 1.5;
 
-    background: rgba(230, 203, 176, 0.08);
+    background: rgba(189, 189, 189, 0.08);
     color: var(--cream);
 
-    border: 1px solid rgba(230, 203, 176, 0.25);
+    border: 1px solid rgba(189, 189, 189, 0.25);
     border-radius: 3px;
 }
 
@@ -1174,7 +1162,7 @@ figcaption {
     object-fit: contain;
     object-position: center;
 
-    background: #eee7df;
+    background: #e5e5e5;
 }
 
 
@@ -1229,7 +1217,7 @@ main.proj {
     font-size: 11px;
     letter-spacing: 1.2px;
     margin: 0 0 12px;
-    color: #92735c;
+    color: #737373;
 }
 
 
@@ -1363,7 +1351,7 @@ main.proj {
     width: 100%;
     height: 245px;
     object-fit: contain;
-    background: #eee7df;
+    background: #e5e5e5;
 }
 
 
@@ -1401,7 +1389,7 @@ main.proj {
     width: 100%;
     height: 340px;
     object-fit: contain;
-    background: #eee7df;
+    background: #e5e5e5;
 }
 
 
@@ -1528,7 +1516,7 @@ main.proj {
 
     margin: 18px auto 8px;
 
-    background: #1e1916;
+    background: #1c1c1c;
 
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -1623,7 +1611,7 @@ main.proj {
 
 .pn a:hover {
     background: var(--cream);
-    border-color: #ad917a;
+    border-color: #989898;
 }
 
 
@@ -1631,7 +1619,7 @@ main.proj {
    23. CONTACT SECTION
    ========================================================== */
 
-/* Finish the homepage with the same full-width brown
+/* Finish the homepage with the same full-width graphite
    background used in the hero and About sections.
 
    This ties the beginning and end of the site together. */
@@ -1644,7 +1632,7 @@ main.proj {
     background: var(--brown);
     color: var(--white);
 
-    border-top: 1px solid #70594b;
+    border-top: 1px solid #626262;
 }
 
 
@@ -1731,7 +1719,7 @@ main.proj {
    24. FOOTER ON INDIVIDUAL PROJECT PAGES
    ========================================================== */
 
-/* The project footer uses the same brown background
+/* The project footer uses the same graphite background
    but aligns its content with the narrower project page.
 
    The max function ensures there is still enough
@@ -1812,7 +1800,7 @@ pre {
     overflow-x: auto;
     padding: 20px;
 
-    background: #eee6dc;
+    background: #e6e6e6;
 
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -2432,7 +2420,7 @@ pre {
 
 .image-zoom:focus-visible,
 .viewer-toolbar button:focus-visible {
-    outline: 3px solid #bd936c;
+    outline: 3px solid #aeaeae;
     outline-offset: 3px;
 }
 
@@ -2469,11 +2457,11 @@ pre {
 
     padding: 12px;
 
-    border: 1px solid #a68a71;
+    border: 1px solid #969696;
     border-radius: 8px;
 
-    background: #241b17;
-    color: #fffdf9;
+    background: #202020;
+    color: #ffffff;
 }
 
 
@@ -2516,13 +2504,13 @@ pre {
 
 
 /* Keep the controls consistent with the portfolio's
-   existing brown color palette. */
+   existing graphite color palette. */
 
 .viewer-toolbar button {
-    background: #594438;
+    background: #505050;
     color: white;
 
-    border: 1px solid #b59a80;
+    border: 1px solid #a5a5a5;
     border-radius: 4px;
 
     padding: 8px 14px;
@@ -2551,7 +2539,7 @@ pre {
     overflow: auto;
     display: block;
 
-    background: #171310;
+    background: #161616;
 }
 
 
@@ -2682,7 +2670,7 @@ pre {
    IMAGE VIEWER — SLIDER AND PERCENTAGE CONTROLS
 
    These styles extend the existing image viewer.
-   They use the same brown and cream colors as the rest
+   They use the same graphite and cream colors as the rest
    of the portfolio so the viewer feels like part of the site.
    ========================================================= */
 
@@ -2726,7 +2714,7 @@ pre {
     padding: 7px 8px;
     background: var(--brown-light);
     color: var(--white);
-    border: 1px solid #b59a80;
+    border: 1px solid #a5a5a5;
     border-radius: 4px;
     font-family: var(--font);
     font-size: 14px;
